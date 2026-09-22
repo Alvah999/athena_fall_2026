@@ -1,0 +1,112 @@
+<html>
+    <head>
+        <title>Day 2 Live Coding Session</title>
+    </head>
+    <body>
+        <header>
+            <h1>Web developer course</h1>
+            <nav>
+                <a href="#Schedule">Хуваарь</a> |
+                <a href="#Register">Бүртгүүлэх</a>
+            </nav>
+        </header> 
+        <hr>
+        <main>
+            <section>
+                <h2>Хичээлийн хуваарь</h2>
+                <!-- Table -->
+                 <table border="3">
+                    <thead>
+                        <tr>
+                            <th>Цаг</th>
+                            <th>Хугацаа</th>
+                            <th>Хэсэг</th>
+                            <th>Агуулга & Үйл ажиллагаа</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>09:30-09:50</th>
+                            <td>20 мин</td>
+                            <th>Өмнөх өдрийн бататгал</th>
+                            <td>Day_01 review</td>
+                        </tr>
+                        <tr>
+                            <th>09:50-10:40</th>
+                            <td>50 мин</td>
+                            <th>Шинэ лекц</th>
+                            <td>Form, Input types, Table & Semantic HTML</td>
+                        </tr>
+                        <tr>                           
+                            <th>10:40-10:50</th>
+                            <td>10 мин</td>
+                            <th>Break</th>
+                            <td></td>
+                        </tr>                        
+                            <th>10:50-12:30</th>
+                            <td>100 мин</td>
+                            <th>Өмнөх өдрийн бататгал</th>
+                            <td>Day_01 review</td>
+                    </tbody>
+                 </table>
+            </section>
+            <hr>
+            <section>
+                <h2>Бүртгэлийн форм</h2>
+                <!-- Form -->
+                 <form action="">
+                    <p>
+                        <label for="Fullname">Овог Нэр:</label>
+                        <input type="text" name="Fullname" id="Fullname" placeholder="Your name">
+                    </p>
+                    <p>
+                        <label for="email">Email address:</label>
+                        <input type="email" name="email" id="email" placeholder="name@example.com">
+                    </p>
+                    <p>
+                        <label for="password">Нууц үг:</label>
+                        <input type="password" name="password" id="password">
+                    </p>
+                    <p>
+                        <label for="Gender">Хүйс:</label>
+                        <input type="radio" name="Gender" id="male" value="male">
+                        <label for="male">Эрэгтэй</label>
+                        <input type="radio" name="Gender" id="female" value="female">
+                        <label for="female">Эмэгтэй</label>
+                    </p>
+                    <p><label for="course">Сургалт сонгох:</label>
+                    <select name="course" id="course">
+                        <option value="Frontend">Frontend development</option>
+                        <option value="backend">backend development</option>
+                    <option value="fullstack">fullstack development</option>
+                    </select>
+                    </p>
+                    <p>
+                        <label for=""Сонирхож буй технологиуд:></label><br>
+                        <input type="checkbox" name="skills" id="html" value="html">
+                        <label for="html">HTML/CSS</label><br>
+
+                        <input type="checkbox" name="skills " id="javascript" value="javascript">
+                        <label for="javascript">Javascript</label>
+
+                        <input type="checkbox" name="skills" id="python" value="python">
+                        <label for="python">python</label>
+                    </p>
+                    <p>
+                        <label for="bio">Өөрийн тухай товч бичих:</label> <br>
+                        <textarea name="bio" id="bio" rows=" 4" cols="40" placeholder="Share your passion"></textarea>
+                    </p>
+                    <p>
+                        <input type="checkbox" name="terms" id="terms">
+                        <label for="terms">Үйлчилгээний нөхцөлийг зөвшөөрч байна.</label>
+                    </p>
+                    <button type="submit">Илгээх</button>
+                   
+                 </form>
+            </section>
+        </main>
+        <footer>
+            &copy; 2026 iCode Academy
+        </footer>
+    </body>
+</html>
