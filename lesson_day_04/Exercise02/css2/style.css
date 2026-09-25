@@ -1,0 +1,52 @@
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: #6999c9;
+    color: #f8fafc;
+}
+
+main-header{
+    padding: 30px 20px;
+    border-bottom: 3px solid #7dd3fc;
+}
+
+.container{
+    margin: 40px auto; max-width: 700px;
+}
+
+.card{
+    border: 2px solid #bae6fd ;
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.badge{
+    display: inline-block;
+    padding: 6px 12px;
+    margin: bottom 12px;
+}
+.card-title{
+    display: inline-block;
+    margin-bottom: 3px;
+}
+
+.card-text{
+    background-color: #000102;
+    margin-bottom: 34px;
+    border: none
+    
+}
+
+.card.featured{
+    border-color: #e9d5ff;
+}
+
+.btn{
+    display:inline-block;
+    padding: 10 px 20px;
+    margin-right: 10px;
+}
