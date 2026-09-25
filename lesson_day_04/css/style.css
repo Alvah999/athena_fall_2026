@@ -7,3 +7,59 @@
 body{
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif; background-color: beige; color: saddlebrown;
 }
+
+#main-header{
+    background-color: rgb(64, 39, 7);
+    color: burlywood;
+    padding: 20;
+    text-align:center;
+}
+
+.container{
+    width: 450;
+    margin: 40 auto;
+}
+
+.card{
+    background-color: rgb(64, 39, 7);
+    padding: 24;
+    border: 4px solid beige;
+    border-top: 4px dotted white;
+    border-radius: 20px;
+    margin: 10px;
+}
+
+.tag{
+    display: inline-block;
+    background-color: blanchedalmond;
+    color: rgb(34, 23, 3);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 10px;
+    border_radius:12px;
+    margin-bottom: 20px;
+}
+
+.card-title{
+    font-size: 20 px;
+    margin-bottom: 10px;
+
+}
+
+.card-text{
+    color:antiquewhite;
+    margin-bottom: 20 px;
+    border-radius: 6px;
+}
+
+.btn{
+    background-color: burlywood;
+    color: black;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.btn:hover{
+    background-color: rgb(128, 98, 58);
+}
