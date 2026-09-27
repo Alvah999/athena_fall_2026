@@ -1,52 +1,102 @@
 *{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+    margin: 1px;;
+    padding: 1px;
+    box-sizing:border-box;
 }
-
 body{
-    background-color: #6999c9;
-    color: #f8fafc;
+    font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    background-color:white;
+    color:#333;
+    line-height:1.5;
 }
 
-main-header{
-    padding: 30px 20px;
-    border-bottom: 3px solid #7dd3fc;
+#main-header{
+    background-color:#eab9e1;
+    padding:30px 20px;
+    border-bottom:2px solid #642648;
+    text-align:center;
+
 }
 
 .container{
-    margin: 40px auto; max-width: 700px;
+    margin:40px auto; 
+    max-width: 700px;
 }
 
 .card{
-    border: 2px solid #bae6fd ;
-    padding: 24px;
-    margin-bottom: 24px;
+    background-color:#e6d9f2;
+    border:1px solid #7a5fb2;
+    border-radius:5px;
+    padding:20px;
+    margin-bottom:40px;
 }
 
 .badge{
-    display: inline-block;
-    padding: 6px 12px;
-    margin: bottom 12px;
+    display:inline-block;
+    margin-bottom:10px;
+    background-color:#c4b1ef;
+    color:#42287b;
+    padding:7px 10px;
+    border: 1px solid  #4b2c8e;
+    border-radius:7px;
 }
+
 .card-title{
-    display: inline-block;
-    margin-bottom: 3px;
+    font-size:large;
+    font-weight:bold;
+    margin-bottom:15px;
+}
+
+code{
+    background-color: #585db6;
+    color: rgb(225, 215, 215);
+    border:1px solid #190050;
 }
 
 .card-text{
-    background-color: #000102;
-    margin-bottom: 34px;
-    border: none
-    
+    margin-bottom: 15px;
+    font-size:medium;
+}
+.card-footer{
+    background-color: #deaaf1;
+    border: 1px solid;
+    font-size:small;
+    color:#42287b;
+    padding:10px 20px;
+}
+
+
+.btn{
+    padding:7px 10px;
+    border-radius:5px;
+    border:1px solid #4e0000;
+    background-color:#ab6262;
+    color:rgb(103, 0, 0);
+    cursor:pointer;
+
+}
+
+.btn:hover{
+    background-color:#c900c2;
 }
 
 .card.featured{
-    border-color: #e9d5ff;
+    background-color:#fdb7df;
+    border: 1px solid #c90072;
 }
 
-.btn{
-    display:inline-block;
-    padding: 10 px 20px;
-    margin-right: 10px;
+.badge.featured{
+    background-color:rgb(243, 155, 203);
+    border: 1px solid rgb(231, 0, 127);
+}
+
+.card-title.featured{
+    font-size:large;
+    font-weight:bold;
+}
+
+.card-text.featured{
+    margin-bottom:15px;
+    font-size:medium;
+    border: none;
 }
