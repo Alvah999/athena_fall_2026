@@ -103,6 +103,8 @@ body{
     border-radius: 30px;
     margin-bottom: 16px;
     align-self:flex-start;
+
+    
 }
 
 .card h2{
@@ -124,6 +126,7 @@ body{
     align-items: center;
     padding-top: 18px;
     border-top: 1px solid #f8fafc;
+    order:0;
 }
 
 .price{
