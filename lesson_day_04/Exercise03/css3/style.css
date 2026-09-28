@@ -15,9 +15,13 @@
 .card{
     background-color: rgb(255, 255, 255);
     border-radius: 5px;
-    border: 1px solid rgb(95, 0, 184);
+    border: 1px solid rgb(23, 12, 103);
     padding: 27px;
 
+}
+.card-header {
+    background-color: blueviolet;
+    
 }
 
 .badge{
@@ -28,7 +32,4 @@
     margin-bottom: 50px;
 }
 
-.header{
-    background-color: blueviolet;
-    padding-inline: 
 
