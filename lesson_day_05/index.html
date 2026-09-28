@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexbox Live Coding Session</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ==========================================
+         DEMO 1: NAVBAR LAYOUT
+         ========================================== -->
+    <header class="navbar">
+        <!-- Logo -->
+        <div class="logo">FlexCode</div>
+
+        <!-- Navigation Links -->
+        <ul class="nav-links">
+            <li><a href="#">Нүүр</a></li>
+            <li><a href="#">Хичээлүүд</a></li>
+            <li><a href="#">Бидний тухай</a></li>
+            <li><a href="#">Холбогдох</a></li>
+        </ul>
+
+        <!-- Action Button -->
+        <button class="btn-primary">Нэвтрэх</button>
+    </header>
+
+    <!-- ==========================================
+         DEMO 2: RESPONSIVE CARDS (FLEX-WRAP)
+         ========================================== -->
+    <main class="container">
+        <h1 class="title">Сүүлд нэмэгдсэн сургалтууд</h1>
+
+        <section class="card-wrapper">
+            <!-- Card 1 -->
+            <article class="card">
+                <div class="card-badge">Шинэ</div>
+                <h2>HTML5 & CSS3 Суурь</h2>
+                <p>Вэб хөгжүүлэлтийн анхан шатны мэдлэгийг системтэйгээр эзэмших.</p>
+                <div class="card-footer">
+                    <span class="price">Үнэгүй</span>
+                    <button class="btn-card">Эхлэх</button>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="card">
+                <div class="card-badge">Хамгийн их үзсэн</div>
+                <h2>CSS Flexbox Masterclass</h2>
+                <p>Орчин үеийн layout-ийг уян хатан, цэвэрхэн босгож сурах.</p>
+                <div class="card-footer">
+                    <span class="price">99,000₮</span>
+                    <button class="btn-card">Эхлэх</button>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="card">
+                <div class="card-badge">Ахисан шат</div>
+                <h2>JavaScript & DOM Logic</h2>
+                <p>Вэб хуудсанд динамик ажиллагаа ба логик залгах.</p>
+                <div class="card-footer">
+                    <span class="price">149,000₮</span>
+                    <button class="btn-card">Эхлэх</button>
+                </div>
+            </article>
+        </section>
+    </main>
+</body>
+
+</html>
