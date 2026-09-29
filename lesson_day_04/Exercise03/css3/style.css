@@ -1,35 +1,112 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    background-color: rgb(235, 233, 233);
 }
 
-.container{
-    background-color: rgb(221, 221, 221);
-    padding: 80px 90px;
-    margin: 90px 98px auto;
-    align-items: center;
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    padding: 40px;
 }
 
-.card{
-    background-color: rgb(255, 255, 255);
-    border-radius: 5px;
-    border: 1px solid rgb(23, 12, 103);
-    padding: 27px;
-
+.container {
+    max-width: 700px;
+    margin: 0 auto;
 }
+
+.card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+
 .card-header {
-    background-color: blueviolet;
-    
-}
-
-.badge{
-    background-color: rgb(222, 222, 221);  
+    background-color: #222;
     color: white;
-    border: 1px solid white;
-    border-radius: 15px;
-    margin-bottom: 50px;
+    padding: 25px;
+}
+
+.badge {
+    display: inline-block;
+    background-color: #2a9d8f;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.card-header h2 {
+    font-size: 28px;
 }
 
 
+/* Body */
+
+.card-body {
+    padding: 25px;
+}
+
+.text,
+.text2 {
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+
+/* Warning */
+
+.warning {
+    background-color: #fff3cd;
+    border-left: 5px solid #f9c74f;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+.warning p {
+    line-height: 1.6;
+    color: #555;
+}
+
+
+/* Divider */
+
+hr {
+    border: none;
+    border-top: 1px solid #ddd;
+}
+
+
+/* Footer */
+
+.card-footer {
+    padding: 20px 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.card-footer img {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.author {
+    font-size: 14px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.date {
+    font-size: 12px;
+    color: #888;
+}
