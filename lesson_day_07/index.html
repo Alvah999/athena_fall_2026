@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playwrite+AR:wght@100..400&family=Playwrite+CU+Guides&display=swap" rel="stylesheet">
+    </head>
+
+<body>
+    <header class="navbar">
+       
+        <ul class="nav-links" type="none">
+            <li><a href="">MON BEEF</a></li>
+            <li><a href="">About Us</a></li>
+            <li><a href="">Online Order</a></li>
+            <div class="logo">COW</div>
+            <li><a href="">Work With</a></li>
+            <li><a href="">🛒</a></li>
+            <li><a href="">☎︎</a></li>
+            <li><a href="">⚙</a></li>
+        </ul>
+        <button class="btn-login">Login</button>
+    </header>
+    <main class="container">
+        <h1 class="title">Healthy food</h1>
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQov31D7s_XfyUQoPzUE-oDIPYfRwTPOZNo_vzKPG3YyQ&s=10"
+            alt="meat">
+        <button class="order">Online order</button>
+    </main>
+
+</body>
+
+</html>
+
+
+
+
+
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 30px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #ddd;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+  flex-direction:row;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+/* Center Box Styles */
+.center-box {
+  background-color: #f0f0f0;
+  height: 200px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.center-box h2 {
+  background-color: lightcyan;
+  padding: 10px;
+}
+
+/* Search Form Styles */
+.search-form {
+  background-color: lightgoldenrodyellow;
+  display: flex;
+  gap: 8px;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.search-form input {
+  flex: 1;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.search-btn {
+  padding: 10px 18px;
+  background-color: #0066cc;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.search-btn:hover {
+  background-color: #005bb5;
+  padding: 10px 18px;
+  color:white;
+  border:0;
+  border-radius: 6px;
+  cursor:pointer;
+
+}
+
+.card-container{
+    display:flex;
+    gap:16px;
+    flex-wrap:wrap;
+    height: 200px;
+    background-color: #333;
+    align-items: center;
+}
+
+.card{
+    flex:1 1 200px;
+    background-color: #e3f2fd;
+    padding: 24px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.card-3{
+    order:-2;
+}
+
+.card-1{
+    order:1;
+    align-self: self-end;
+}
+
+.card-2{
+    order:-1;
+    align-self:self-start
+}
+
