@@ -1,0 +1,87 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    max-width: fit-content;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.container{
+    margin: 90px 90px;
+}
+
+.pricing-card{
+    display: flex;
+    flex-direction: column;
+    padding: 20px 30px;
+    border: 1px solid blueviolet;
+}
+
+.badge{
+    display: inline-block;
+    padding: 4px 12px;
+    align-self: flex-start;
+    background-color: rgb(208, 208, 252);
+    color: blueviolet;
+    border-radius: 15px;
+    margin-bottom: 12px;
+
+}
+
+
+.pricing-card h2{
+    padding:7px;
+    font-weight: 600;
+}
+
+.price{
+    font-weight:bolder;
+    font-size:xx-large;
+    color: blueviolet;
+    padding-bottom: 10px;
+}
+
+.price span{
+    color: grey;
+    font-size: small;
+    font-weight: normal;
+}
+
+
+.package-list{
+    line-height: 1.6;
+    margin-bottom: 90px;
+}
+
+.list-item{
+    color: rgb(90, 90, 90);
+}
+
+.check{
+    color: purple;
+}
+
+.btn{
+    background-color: blueviolet;
+    border-radius: 5px ;
+    border: none;
+    padding: 10px 17px ;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+.btn:hover{
+    background-color: blue;
+    transform:translateY(-3px);
+    box-shadow: 0 4px 8px rebeccapurple;
+    background-color: rgb(5, 5, 120);
+}
+
+.btn:active{
+    transform: translateY(0);
+    box-shadow: none;
+}
+
