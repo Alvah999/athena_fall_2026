@@ -1,0 +1,133 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: Lato, sans-serif;
+    background-color: #F7F7F7;
+
+}
+
+
+header{
+
+    display: flex;
+    padding: 7px 9px;
+    margin-bottom: 1px;
+    background-color: white;
+    align-items: center;
+    justify-content: space-between;
+    
+
+}
+
+.logo{
+    font-family: "Moul", serif;
+    font-weight: 400;
+    font-style: regular;
+    font-size: 18px;
+
+
+
+}
+
+.navbar{
+    display: flex;
+    font-weight: 600;
+    font-size: 20px;
+    font-style: SemiBold;
+    align-items: center;
+}
+
+.nav-links{
+    gap: 15px;
+    display: flex;
+    align-items: center;
+    
+}
+
+.nav-links a{
+    text-decoration: none;
+}
+
+.sign{
+    gap: 15px;
+    display: flex;
+    align-items: center;
+}
+.btn-sign{
+    background-color: #4BAB66;
+    color: white;
+    border-radius: 8px;
+    border: none;
+    padding:16px 32px;
+    cursor: pointer;
+    transition: all 0.3 ease;
+    font-size: 22px;
+
+}
+
+.btn-sign:hover{
+    background-color: rgb(12, 84, 12);
+    transform: translateY(-3);
+    box-shadow: 1px 4px 8px rgb(50, 96, 50);
+    background-color: rgb(47, 95, 47);
+}
+
+.btn-sign:active{
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+.container{
+    display: flex;
+}
+
+.text-section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap:20px;
+    margin-left: 40px;
+
+}
+
+.text-section p{
+    font-weight: 800;
+    font-size: 48px;
+    line-height: 65px;
+
+}
+
+.text-section span{
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 32px;
+    margin-bottom: 30px;
+}
+
+
+.btn-home{
+    background-color: #4BAB66;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 8px;
+    gap:10px;
+    color: white;
+    cursor: pointer;
+    
+}
+
+.btn-help{
+    background-color: #D8E392;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 8px;
+    gap:10px;
+    color: black;
+    cursor: pointer;
+ }
+
+
