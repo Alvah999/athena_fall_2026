@@ -1,0 +1,339 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+}
+
+
+.header {
+    display: flex;
+    align-items: center;
+
+    padding: 7px clamp(20px, 8vw, 127px);
+
+    border-bottom: 0px solid #75C310;
+
+    box-shadow:
+        0px 2px 5px 0px rgba(8, 128, 0, 0.04),
+        0px 9px 9px 0px rgba(8, 128, 0, 0.04),
+        0px 21px 13px 0px rgba(8, 128, 0, 0.02),
+        0px 38px 15px 0px rgba(8, 128, 0, 0.01),
+        0px 59px 16px 0px rgba(8, 128, 0, 0);
+}
+
+
+.logo {
+    display: flex;
+    flex-shrink: 0;
+
+    color: #75C310;
+
+    padding: 10px;
+
+    gap: 10px;
+
+    font-weight: 700;
+    font-size: 24px;
+}
+
+.logo span {
+    color: black;
+}
+
+
+.nav-bar {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+
+    margin-left: clamp(30px, 5vw, 80px);
+}
+
+
+.nav-links {
+    display: flex;
+    align-items: center;
+
+    flex: 1;
+
+    list-style: none;
+
+    font-weight: 500;
+    font-size: 20px;
+}
+
+
+
+.nav-links li {
+    flex: 1;
+    text-align: center;
+}
+
+
+.nav-links a {
+    display: block;
+
+    text-decoration: none;
+
+    color: #75C310;
+
+    padding: 10px;
+
+    transition: 0.3s;
+}
+
+
+
+.nav-links .home a {
+    color: black;
+}
+
+
+
+.nav-links a:hover {
+    color: green;
+}
+
+
+
+.button {
+    flex-shrink: 0;
+
+    margin-left: clamp(20px, 4vw, 60px);
+}
+
+.btn-contact {
+    background-color: #75C310;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 15px;
+    padding: 13px 15px;
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.btn-contact:hover {
+    background-color: green;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 4px 8px rgb(29, 94, 29);
+}
+
+
+.btn-contact:active {
+    transform: translateY(0);
+}
+
+
+.portfolio{
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 10%;
+
+}
+
+
+.text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    
+}
+
+.text p{
+    font-weight:700;
+    font-size: 64px;
+    margin-bottom: 7px;
+
+}
+
+.text span{
+    font-weight:500;
+    font-size: 20px;
+    margin-bottom: 50px;
+
+}
+
+.btn-port{
+    display: flex;
+    background-color: #75C310;
+    border: none;
+    color: white;
+    border-radius: 30px;
+    padding: 15px 13px;
+    gap: 10px;
+    font-weight:700;
+    font-size: 20px; 
+    transition: all 0.3s ease;
+    cursor: pointer;
+    
+}
+
+.btn-port:hover{
+    transform: translateY(-0.9px);
+    box-shadow: 0 2px 9px green;
+    background-color: rgb(48, 101, 48);
+}
+
+.btn-port:active{
+    transform: translate(0);
+    box-shadow: none;
+}
+
+
+.contact{
+    padding: 92px 127px;
+    display: flex;    ;
+    align-items: center;
+    justify-content: space-between;
+    text-align: right;
+    
+
+}
+
+
+.contact-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    
+}
+
+.contact-text p{
+    font-weight:700;
+    font-size: 64px;
+    margin-bottom: 7px;
+
+}
+
+.contact-text span{
+    font-weight:500;
+    font-size: 20px;
+    margin-bottom: 50px;
+
+}
+
+
+.btn-contact2{
+    flex-shrink: 0;
+    margin-left: clamp(20px, 4vw, 60px);
+    align-self: flex-end;
+    
+    
+    
+}
+
+.btn-contact2 {
+    background-color: #75C310;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 15px;
+    padding: 13px 15px;
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.btn-contact2:hover {
+    background-color: green;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 4px 8px rgb(29, 94, 29);
+}
+
+
+.btn-contact:active {
+    transform: translateY(0);
+}
+
+.client{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 92px 127px;
+}
+
+.client p{
+    font-weight:700;
+    font-size: 64px;
+    margin-bottom: 7px;
+}
+
+.client span{
+    font-weight:500;
+    font-size: 20px;
+    margin-bottom: 20px;
+
+}
+
+
+.btn-contact3{
+    flex-shrink: 0;
+    margin-left: clamp(20px, 4vw, 60px);
+   
+    
+    
+    
+}
+
+.btn-contact3 {
+    background-color: #75C310;
+
+    border: none;
+    border-radius: 30px;
+
+    font-size: 15px;
+    padding: 13px 15px;
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+
+.btn-contact3:hover {
+    background-color: green;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 4px 8px rgb(29, 94, 29);
+}
+
+
+.btn-contact3:active {
+    transform: translateY(0);
+}
