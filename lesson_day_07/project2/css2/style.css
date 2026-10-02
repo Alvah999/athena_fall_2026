@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -141,7 +140,7 @@ body {
 }
 
 
-.portfolio{
+.portfolio {
     display: flex;
     flex-direction: row-reverse;
     align-items: center;
@@ -156,24 +155,24 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    
+
 }
 
-.text p{
-    font-weight:700;
+.text p {
+    font-weight: 700;
     font-size: 64px;
     margin-bottom: 7px;
 
 }
 
-.text span{
-    font-weight:500;
+.text span {
+    font-weight: 500;
     font-size: 20px;
     margin-bottom: 50px;
 
 }
 
-.btn-port{
+.btn-port {
     display: flex;
     background-color: #75C310;
     border: none;
@@ -181,32 +180,33 @@ body {
     border-radius: 30px;
     padding: 15px 13px;
     gap: 10px;
-    font-weight:700;
-    font-size: 20px; 
+    font-weight: 700;
+    font-size: 20px;
     transition: all 0.3s ease;
     cursor: pointer;
-    
+
 }
 
-.btn-port:hover{
+.btn-port:hover {
     transform: translateY(-0.9px);
     box-shadow: 0 2px 9px green;
     background-color: rgb(48, 101, 48);
 }
 
-.btn-port:active{
+.btn-port:active {
     transform: translate(0);
     box-shadow: none;
 }
 
 
-.contact{
+.contact {
     padding: 92px 127px;
-    display: flex;    ;
+    display: flex;
+    
     align-items: center;
     justify-content: space-between;
     text-align: right;
-    
+
 
 }
 
@@ -216,31 +216,31 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: flex-start;
-    
+
 }
 
-.contact-text p{
-    font-weight:700;
+.contact-text p {
+    font-weight: 700;
     font-size: 64px;
     margin-bottom: 7px;
 
 }
 
-.contact-text span{
-    font-weight:500;
+.contact-text span {
+    font-weight: 500;
     font-size: 20px;
     margin-bottom: 50px;
 
 }
 
 
-.btn-contact2{
+.btn-contact2 {
     flex-shrink: 0;
     margin-left: clamp(20px, 4vw, 60px);
     align-self: flex-end;
-    
-    
-    
+
+
+
 }
 
 .btn-contact2 {
@@ -275,7 +275,7 @@ body {
     transform: translateY(0);
 }
 
-.client{
+.client {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -283,27 +283,28 @@ body {
     padding: 92px 127px;
 }
 
-.client p{
-    font-weight:700;
+.client p {
+    font-weight: 700;
     font-size: 64px;
     margin-bottom: 7px;
 }
 
-.client span{
-    font-weight:500;
+.client span {
+    font-weight: 500;
     font-size: 20px;
     margin-bottom: 20px;
+    font-family: "Poppins", sans-serif;
 
 }
 
 
-.btn-contact3{
+.btn-contact3 {
     flex-shrink: 0;
     margin-left: clamp(20px, 4vw, 60px);
-   
-    
-    
-    
+
+
+
+
 }
 
 .btn-contact3 {
@@ -336,4 +337,175 @@ body {
 
 .btn-contact3:active {
     transform: translateY(0);
+}
+
+.card-container {
+    margin: 0 auto;
+    height: 893px;
+    width: 1440px;
+    display: flex;
+    padding-top: 108px;
+    padding-left: 21px;
+    padding-right: 31px;
+    padding-bottom: 208px;
+    justify-content: space-between;
+    flex-shrink:0;
+    flex-wrap: flex-wrap;
+
+}
+
+.card {
+    border: 3px solid rgba(117, 195, 16, 1);
+    box-shadow:
+
+        0px 0px 0px 0px rgba(0, 0, 0, 0.1),
+        0px 7px 16px 0px rgba(0, 0, 0, 0.1),
+        0px 29px 29px 0px rgba(0, 0, 0, 0.09),
+        0px 66px 39px 0px rgba(0, 0, 0, 0.05),
+        0px 117px 47px 0px rgba(0, 0, 0, 0.01),
+        0px 182px 51px 0px rgba(0, 0, 0, 0);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border-radius: 22px;
+    height: 583px;
+    width: 382px;
+    justify-content: space-between;
+}
+
+.card img {
+    margin-top: -98px;
+    width: 227px;
+    height: 227px;
+    margin-bottom: 27px;
+}
+
+.card h2 {
+    font-weight: 700px;
+    font-size: 32px;
+    margin-bottom: 34px;
+}
+
+.card p{
+    font-weight: 400px;
+    font-size: 16px;
+    margin-bottom: 84px;
+
+}
+
+.card span{
+    font-weight: 400px;
+    font-size: 14px;
+    margin-bottom: 55px;
+    font-style: italic;
+    font-family: "Poppins", sans-serif;
+}
+
+.footer{
+    flex-shrink:0;
+    flex-wrap: flex-wrap;
+    background-color: #75C310;
+    overflow: hidden;
+    flex-grow: 1;
+
+}
+
+
+.address{
+
+    display: flex;
+    align-items: center;
+    text-align: right;
+    justify-content: space-between;
+    flex-direction: row;
+    align-items: center;
+    color: white;
+    justify-content: flex-end;
+    overflow: hidden;
+    
+    
+}
+
+.address img{
+    display: flex;
+    flex-shrink: 0;
+    object-fit: cover;
+    display: block;
+    flex-grow: 0;
+    width: 1116px;
+    height: 1116px;
+    top:-280px;
+    left: -369px;
+    opacity:1;
+
+}
+
+.end-text{
+
+    flex-direction: column;
+    display: flex;
+
+    align-items: flex-end;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: right;
+
+    padding: 30px;
+
+}
+
+.end-text h4{
+    font-weight: 700px;
+    font-size: 24px;
+    margin-bottom: 25px;
+    
+}
+.end-text span{
+    font-weight: 400px;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+ .end-text span{
+    font-weight: 400px;
+    font-size: 20px;
+    margin-bottom: 25px;
+    
+}
+
+.end-btn{
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-footer{
+    margin-top: 70px;
+    display: flex;
+    padding: 9px 23px;
+    gap: 10px;
+    border: none;
+    border-radius: 29px;
+    color: rgba(63, 99, 51, 1);
+    font-weight: 600px;
+    font-size: 20px;
+    font-family: "Poppins", sans-serif;
+    cursor: pointer;
+    transition: all 0.3 ease;
+    
+}
+
+.btn-footer:hover{
+    background-color: rgb(231, 255, 195);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px #579e31;
+}
+
+.btn-footer:active{
+    transform: translate(0);
+    box-shadow: none;
 }
