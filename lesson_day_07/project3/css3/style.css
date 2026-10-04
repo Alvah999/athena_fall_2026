@@ -6,35 +6,75 @@
 
 body{
     font-family:"IBM Plex Mono", monospace; 
-    background-color: #1b1b1b;
+    background-color: black;
+    width: 1280px;
+    height: 700px;
 }
 
 
-header{
+
+header {
+    justify-content: center;
     background-color: grey;
     display: flex;
-
-}
-
-.navbar{
-    justify-content: space-evenly;
-    width: 110px;
+    width: 1110px;
     height: 70px;
     border-bottom-right-radius: 8px;
     border-bottom-left-radius: 8px;
 
+    justify-content: center;
 }
 
-.nav-links{
+/* Main navbar */
+.navbar {
+    width: 100%;
     display: flex;
-    text-decoration:none ;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+/* Navigation links */
+.nav-links {
+    display: flex;
+    align-items: center;
     gap: 70px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
 
-.nav-social{
+.nav-links a {
+    text-decoration: none;
+    color: #1b1b1b;
+}
+
+/* Social icons */
+.nav-social {
     display: flex;
+    align-items: center;
+    gap: 15px;
 
+    list-style: none;
+    margin: 0;
+    padding: 0;
 }
+
+.nav-social a {
+    text-decoration: none;
+    color: #1b1b1b;
+}
+
+.nav-social img {
+    width: 20px;
+    height: 20px;
+    object-fit: contain;
+    display: block;
+}
+
 
 .intro h1{
     padding:10px auto;
@@ -65,15 +105,25 @@ header{
 .p{
     display: flex;
     gap: 10px;
+    color: white;
 }
 
 footer{
     display: flex;
     width: 920px;
     height: 60px;
+    
+    justify-content: space-evenly;
 }
 
-.worked-wit{
+.worked-with{
+    display: flex;
+}
+
+.worked-with a{
+    display: flex;
     border: 1px solid #1b1b1b;
+    text-decoration: none;
+    color:#1b1b1b
 }
 
