@@ -422,25 +422,11 @@ body {
     flex-direction: row;
     align-items: center;
     color: white;
-    justify-content: flex-end;
     overflow: hidden;
     
     
 }
 
-.address img{
-    display: flex;
-    flex-shrink: 0;
-    object-fit: cover;
-    display: block;
-    flex-grow: 0;
-    width: 1116px;
-    height: 1116px;
-    top:-280px;
-    left: -369px;
-    opacity:1;
-
-}
 
 .end-text{
 
