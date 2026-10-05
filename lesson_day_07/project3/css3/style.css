@@ -7,30 +7,54 @@
 body{
     font-family:"IBM Plex Mono", monospace; 
     background-color: black;
+<<<<<<< HEAD
 
 }
 
 header {
     justify-content: center;
     background-color: rgba(27, 27, 27, 1);
+=======
+    width: 1280px;
+    height: 700px;
+}
+
+
+
+header {
+    justify-content: center;
+    background-color: grey;
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
     display: flex;
     width: 1110px;
     height: 70px;
     border-bottom-right-radius: 8px;
     border-bottom-left-radius: 8px;
+<<<<<<< HEAD
     margin: 0 auto;
     flex-shrink: 0;
     flex-grow: 0;
     flex-flow: wrap;
+=======
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
 
     justify-content: center;
 }
 
+<<<<<<< HEAD
+=======
+/* Main navbar */
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
 .navbar {
     width: 100%;
     display: flex;
     align-items: center;
+<<<<<<< HEAD
     justify-content: space-evenly;
+=======
+    justify-content: space-between;
+
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
     padding: 0 30px;
     box-sizing: border-box;
 }
@@ -48,9 +72,16 @@ header {
 
 .nav-links a {
     text-decoration: none;
+<<<<<<< HEAD
     color: rgba(156, 156, 156, 1);
 }
 
+=======
+    color: #1b1b1b;
+}
+
+/* Social icons */
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
 .nav-social {
     display: flex;
     align-items: center;
@@ -63,7 +94,11 @@ header {
 
 .nav-social a {
     text-decoration: none;
+<<<<<<< HEAD
     color: rgba(156, 156, 156, 1);
+=======
+    color: #1b1b1b;
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
 }
 
 .nav-social img {
@@ -73,6 +108,7 @@ header {
     display: block;
 }
 
+<<<<<<< HEAD
 .intro{
     flex-shrink: 0;
     flex-grow: 0;
@@ -96,6 +132,13 @@ header {
 .name{
     color: white;
     padding:10px auto;
+=======
+
+.intro h1{
+    padding:10px auto;
+    display: flex;
+    gap: 10px;
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
     font-family: "Raleway", sans-serif;
 
 }
@@ -108,6 +151,7 @@ header {
     color: #9c9c9c;
 }
 
+<<<<<<< HEAD
 .intro img{
     width: 350px;
     height: 350px;
@@ -115,12 +159,16 @@ header {
 }
 .btn-start{
     display: flex;
+=======
+.btn-start{
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
     background-color: #3f8e00;
     border: 1px solid #62ba1b;
     box-shadow: 0px 8px 30px 0px #3F8E0080;
     padding: 21px 64px;
     gap:10px;
     border-radius: 4px;
+<<<<<<< HEAD
     color: white;
     transition: all 0.3 ease;
     cursor: pointer;
@@ -138,10 +186,16 @@ header {
     transform: translateY(0);
 }
 
+=======
+
+}
+
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
 .p{
     display: flex;
     gap: 10px;
     color: white;
+<<<<<<< HEAD
     margin-bottom: 40px;
 }
 
@@ -150,19 +204,33 @@ footer{
     height: 60px;
     margin: 45px auto;
 
+=======
+}
+
+footer{
+    display: flex;
+    width: 920px;
+    height: 60px;
+    
+    justify-content: space-evenly;
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
 }
 
 .worked-with{
     display: flex;
+<<<<<<< HEAD
     gap: 30px;
     justify-content: space-evenly;
     justify-content: center;
+=======
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
 }
 
 .worked-with a{
     display: flex;
     border: 1px solid #1b1b1b;
     text-decoration: none;
+<<<<<<< HEAD
     color:#1b1b1b;
     width: 160px;
     height: 60px;
@@ -182,3 +250,8 @@ footer{
     transition: none;
     transform: translateY(0);
 }
+=======
+    color:#1b1b1b
+}
+
+>>>>>>> 77f5bc92d720436f7507ed3a6a5c1cd2e8d426f3
