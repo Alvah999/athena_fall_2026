@@ -20,20 +20,21 @@ body {
     border: 1px solid #ddd;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 15px rgba(127, 46, 152, 0.3);
 }
 
-/* Header */
 
 .card-header {
-    background-color: #222;
+    background:linear-gradient(to right, rgb(61, 29, 125), rgb(99, 79, 209));
     color: white;
     padding: 25px;
+    background-color: 
+    
 }
 
 .badge {
     display: inline-block;
-    background-color: #2a9d8f;
+    background-color: rgba(255, 255, 255, 0.4);
     color: white;
     padding: 6px 12px;
     border-radius: 20px;
@@ -64,8 +65,8 @@ body {
 /* Warning */
 
 .warning {
-    background-color: #fff3cd;
-    border-left: 5px solid #f9c74f;
+    background-color: #f4f4f4;
+    border-left: 5px solid #6d3bae;
     padding: 15px;
     margin-bottom: 20px;
 }
@@ -76,15 +77,10 @@ body {
 }
 
 
-/* Divider */
-
 hr {
     border: none;
     border-top: 1px solid #ddd;
 }
-
-
-/* Footer */
 
 .card-footer {
     padding: 20px 25px;
@@ -94,16 +90,15 @@ hr {
 }
 
 .card-footer img {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    object-fit: cover;
+    width: 60px;
+    height: 90px;
 }
 
 .author {
     font-size: 14px;
     color: #333;
     margin-bottom: 5px;
+
 }
 
 .date {
