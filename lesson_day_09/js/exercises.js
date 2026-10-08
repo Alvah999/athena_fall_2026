@@ -114,7 +114,7 @@ let finalTotal = subtotal-discounttt;
 // template litera'
 console.log(`Final Total:${finalTotal}`);
 
-console.log("final:", finalTotal);
+console.log("Final:", finalTotal);
 
 
 
