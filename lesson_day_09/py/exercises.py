@@ -10,3 +10,5 @@ salary =750
 rasie_percentage = 0.15
 print(salary *rasie_percentage)
 print(rasie_percentage*salary+salary)
+
+# Exercise 3
