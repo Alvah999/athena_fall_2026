@@ -1,10 +1,13 @@
-cartPrices=[5000, 9500,2500,500,6500];
-costumerName="Aka";
+const cartPrices=[5000, 9500,2500,500,6500];
+const costumerName="Aka";
 let isVIPMember=true;
+let discount=0;
+let finalTotal=0;
+let discountType="0%";
 
 let subtotal=0;
 
-for(i=0; i<cartPrices.length;i++){
+for(let i=0; i<cartPrices.length;i++){
     subtotal+=cartPrices[i];
 }
 
@@ -26,7 +29,7 @@ console.log(`
        🛒 ONLINE SHOPPING CART
 ========================================
 Хэрэглэгч:       ${costumerName}
-Гишүүний төлөв:  VIP Member ⭐
+Гишүүний төлөв: ${isVIPMember ? "VIP Member ⭐" : "Regular Member"}
 Сагсан дахь бараа: ${cartPrices.length} ширхэг
 ----------------------------------------
 Үндсэн дүн:       ${subtotal}₮
