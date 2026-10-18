@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>75-Day Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <h1>My Habit Tracker</h1>
+        <p class="subtitle">Small steps, better habits.</p>
+
+        <section class="progress-section">
+            <div class="progress-info">
+                <span>Daily progress</span>
+                <span id="progress">0%</span>
+            </div>
+
+            <div class="progress-bar">
+                <div id="progress-fill"></div>
+            </div>
+
+            <p id="habit-count">0 of 4 habits completed</p>
+        </section>
+
+        <h2>Today's habits</h2>
+        <ul id="habit-list"></ul>
+
+        <p id="message"></p>
+
+        <button id="reset-button">Reset today's progress</button>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
