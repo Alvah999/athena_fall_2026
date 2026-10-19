@@ -1,0 +1,135 @@
+// 1
+let fruits = ["Apple", "Banana"];
+fruits.push("Grape");
+
+console.log(`${fruits}`);
+
+// 2
+let numbers = [10, 20, 30, 40, 50];
+let removedNum = numbers.pop();
+
+console.log(`${numbers}`);
+console.log(`${removedNum}`);
+
+// 3
+colors = ["red", "indigo", "green", "yellow"];
+console.log(`${colors.includes("indigo")}`);
+ 
+
+// 4
+let allowedUsers = ["Bar", "Anu", "Temuulen"];
+if(allowedUsers.includes("Khulan")){
+    console.log("Accessible user")   
+}else{
+    console.log("Not accessible user");
+    
+}
+
+// Level 2 -- map() DIFFERING THE DATA
+
+// 5 
+let nums = [2,4,6,8];
+let newNums = nums.map(num => num * 3);
+
+console.log(`${nums}`);
+console.log(`${newNums}`);
+
+
+// 6
+
+let names = ["Bat", "Anu", "Khulan"];
+let newNames = names.map(name => name.toUpperCase());
+
+console.log(`${names}`);
+console.log(`${newNames}`);
+
+
+// 7 
+let prices = [10000, 25000, 50000];
+let newPrices = prices.map(price => price + 5000);
+
+console.log(`
+    New: ${newPrices}, 
+    Old: ${prices}`);
+
+
+// 8
+let users = ["Bat", "Anu"];
+let newUsers = users.map(name =>`
+    "Hi, ${name}! 👋 `);
+
+console.log(`${newUsers}`);
+
+
+
+// Level 3 --- Filtering Data 
+// 9
+let numss = [1, 2, 3, 4, 5, 6, 7, 8];
+let newArray = numss.filter(num => num % 2 === 0);
+
+console.log(`Even Numbers: ${newArray}`);
+
+// 10
+let scores = [45, 82, 90, 55, 78, 30];
+let newScores = scores.filter(score => score >= 60);
+
+console.log(`Scores: ${newScores}`);
+
+// 11
+let words = ["cat", "javascript", "dog", "frontend", "sun"];
+let newWords = words.filter(word => [word.length] > 5);
+
+console.log(`New Words: ${newWords}`);
+
+
+// 12
+let ages = [12, 17, 21, 25, 15, 30];
+let newAges = ages.filter(age => age >= 18);
+
+console.log(`Adults: ${newAges}`);
+
+
+
+//  Level 4 --- Expert and Mixed methods (.find & chaining)
+
+// 13
+let numbers13 = [5, 12, 8, 130, 44];
+let NewNumberArray = numbers13.find(num => num > 10);
+
+console.log(`Number More than 10: ${NewNumberArray}`);
+
+// 14
+let names14 = ["Бат", "Ану", "Тэмүүлэн", "Хулан"];
+let newNames14 = names14.find(name => name === "Тэмүүлэн");
+
+console.log(`Found Name: ${newNames14}`);
+
+// 15 Filter and multiply 
+
+let numbers15 = [2, 3, 4, 5, 6];
+let newNumbers15 = numbers15.filter(nums => nums % 2 === 0);
+let newNew15 = newNumbers15.map(num => num * 10);
+
+console.log(`Double Method Results: ${newNew15}`);
+
+//  16
+let scores16 = [50, 85, 92, 40, 78];
+let newScores16 = scores16.filter(num => num > 70);
+let newNew16 = newScores16.map(num => num + 5);
+
+console.log(`Double Method Results 2: ${newNew16}`);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
