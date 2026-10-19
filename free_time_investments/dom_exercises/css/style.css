@@ -1,0 +1,39 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    margin: 50px 50px;
+    text-align: center;
+    border: 1px grey solid;
+    border-radius: 18px;
+    padding: 10px 10px;
+}
+
+
+body p{
+    font-size: 50px;
+}
+
+.minus, .reset, .plus{
+    padding: 3px 30px;
+    border-radius: 9px;
+    border: 1px grey solid;
+    background-color: white;
+    color: grey;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    transform: rotateY(-10deg);
+}
+
+.minus:hover, .reset:hover, .plus:hover{
+    background-color: greenyellow;
+    box-shadow: 0 4px 8px green;
+    transform: rotateY(0);
+}
+
+.minus:active, .reset:active, .plus:active{
+    transition: none;
+    background-color: white;
+}

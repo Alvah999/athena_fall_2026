@@ -1,13 +1,13 @@
 // 1.Basic methods
 let fruits = ["Apple", "Banana"];
 fruits.push("Grape");
-
 console.log(`${fruits}`);
+fruits.unshift("Dragonfruit");
+
 
 let numbers = [10, 20, 30];
-let removedNumber = numbers.shift();
+let removedNumber = numbers.shift(); ///////
 numbers.pop();
-
 console.log(`${numbers}`);
 
 

@@ -120,6 +120,33 @@ let newNew16 = newScores16.map(num => num + 5);
 console.log(`Double Method Results 2: ${newNew16}`);
 
 
+//  17
+const prices17 = [5000, 3000, 40000, 50000];
+const total = prices17.reduce((sum, price) => {
+    return sum + price;
+}, 0);
+
+console.log(`Total: ${total}`);
+
+
+// 18
+const score18 = [85, 45, 90, 70, 30, 60];
+const passed = score18.reduce((count, score) => {
+    if(score >= 60){
+        return count +1; 
+    }
+    return count;
+}, 0);
+
+console.log(`Passed: ${passed}`);
+
+
+/*
+array.reduce((accumulator, currentValue) => {
+    return updatedAccumulator;
+}, initialValue);
+*/
+
 
 
 
