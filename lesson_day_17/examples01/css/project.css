@@ -1,0 +1,267 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    color: white;
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at top,
+            #273b8f,
+            #11163b 45%,
+            #050712);
+}
+
+.hero {
+    position: relative;
+    z-index: 2;
+
+    width: 700px;
+    max-width: 90%;
+
+    padding: 50px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.06);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 28px;
+
+    box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+
+    animation: card-enter 1s ease-out;
+}
+
+.rocket-area {
+    position: relative;
+
+    width: 130px;
+    height: 170px;
+
+    margin: 0 auto 20px;
+}
+
+.rocket {
+    position: relative;
+    z-index: 2;
+
+    font-size: 90px;
+
+    animation: rocket-float 2s ease-in-out infinite;
+}
+
+.fire {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+
+    width: 26px;
+    height: 60px;
+
+    background:
+        linear-gradient(orange,
+            yellow,
+            transparent);
+
+    border-radius: 50%;
+
+    transform: translateX(-50%);
+
+    animation: fire 0.3s ease-in-out infinite alternate;
+}
+
+.small-title {
+    margin-bottom: 10px;
+
+    color: #73f5ff;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+h1 {
+    font-size: 55px;
+    letter-spacing: 4px;
+
+    animation: title-enter 1s ease-out;
+}
+
+.description {
+    max-width: 450px;
+
+    margin: 20px auto 30px;
+
+    color: #c3c7e5;
+
+    line-height: 1.7;
+
+    animation: fade-in 1.5s ease-out;
+}
+
+.launch-button {
+    display: inline-block;
+
+    padding: 16px 32px;
+
+    color: #081020;
+    background: #73f5ff;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-decoration: none;
+
+    animation: pulse 1.5s ease-in-out infinite;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.launch-button:hover {
+    background: #ff73da;
+
+    transform: translateY(-5px);
+}
+
+.stars span {
+    position: absolute;
+
+    font-size: 22px;
+
+    animation: blink 1.5s ease-in-out infinite;
+}
+
+.stars span:nth-child(1) {
+    top: 15%;
+    left: 12%;
+}
+
+.stars span:nth-child(2) {
+    top: 25%;
+    right: 15%;
+
+    animation-delay: 0.3s;
+}
+
+.stars span:nth-child(3) {
+    bottom: 20%;
+    left: 18%;
+
+    animation-delay: 0.6s;
+}
+
+.stars span:nth-child(4) {
+    bottom: 12%;
+    right: 20%;
+
+    animation-delay: 0.9s;
+}
+
+.stars span:nth-child(5) {
+    top: 8%;
+    left: 50%;
+
+    animation-delay: 1.2s;
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes rocket-float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+@keyframes fire {
+    from {
+        height: 40px;
+        opacity: 0.5;
+    }
+
+    to {
+        height: 70px;
+        opacity: 1;
+    }
+}
+
+@keyframes title-enter {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(115, 245, 255, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 35px rgba(115, 245, 255, 0.9);
+        transform: scale(1.06);
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}

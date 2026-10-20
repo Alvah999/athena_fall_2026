@@ -1,0 +1,281 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+
+    color: white;
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(135deg,
+            #12152b,
+            #25205c,
+            #130f27);
+}
+
+.game {
+    width: 950px;
+    max-width: 100%;
+
+    text-align: center;
+}
+
+.level {
+    margin-bottom: 12px;
+
+    color: #5fffd6;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 5px;
+
+    animation: fade-down 0.8s ease-out;
+}
+
+h1 {
+    font-size: 48px;
+    letter-spacing: 3px;
+
+    animation: fade-down 0.8s ease-out;
+}
+
+.description {
+    margin: 15px 0 40px;
+
+    color: #b9bbd4;
+
+    animation: fade-down 0.8s ease-out 0.2s both;
+}
+
+.characters {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+
+    margin-bottom: 40px;
+}
+
+.character {
+    width: 260px;
+
+    padding: 30px 22px;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 2px solid transparent;
+    border-radius: 22px;
+
+    opacity: 0;
+
+    animation: card-enter 0.8s ease-out forwards;
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.character:nth-child(1) {
+    animation-delay: 0.3s;
+}
+
+.character:nth-child(2) {
+    animation-delay: 0.6s;
+}
+
+.character:nth-child(3) {
+    animation-delay: 0.9s;
+}
+
+.character:hover {
+    border-color: #5fffd6;
+
+    transform: translateY(-15px) scale(1.04);
+
+    box-shadow:
+        0 20px 40px rgba(95, 255, 214, 0.18);
+}
+
+.character:hover .avatar {
+    animation: avatar-jump 0.5s ease;
+}
+
+.character.selected {
+    border-color: #ff5fc8;
+
+    box-shadow:
+        0 0 30px rgba(255, 95, 200, 0.3);
+
+    animation:
+        card-enter 0.8s ease-out 0.6s forwards,
+        selected-glow 1.5s ease-in-out 1.5s infinite;
+}
+
+.avatar {
+    width: 110px;
+    height: 110px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: 0 auto 22px;
+
+    font-size: 65px;
+
+    background:
+        linear-gradient(135deg,
+            #333865,
+            #202343);
+
+    border-radius: 50%;
+}
+
+.character h2 {
+    margin-bottom: 10px;
+
+    font-size: 24px;
+}
+
+.character p {
+    margin-bottom: 20px;
+
+    color: #b7b8ce;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.character span {
+    display: inline-block;
+
+    padding: 8px 14px;
+
+    color: #5fffd6;
+    background: rgba(95, 255, 214, 0.1);
+
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.start-button {
+    display: inline-block;
+
+    padding: 16px 35px;
+
+    color: #101328;
+    background: #5fffd6;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+    letter-spacing: 2px;
+
+    text-decoration: none;
+
+    animation: button-pulse 1.5s ease-in-out infinite;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.start-button:hover {
+    background: #ff5fc8;
+
+    transform: scale(1.08);
+}
+
+@keyframes fade-down {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes card-enter {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes avatar-jump {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-18px) rotate(8deg);
+    }
+}
+
+@keyframes selected-glow {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 15px rgba(255, 95, 200, 0.25);
+    }
+
+    50% {
+        box-shadow:
+            0 0 45px rgba(255, 95, 200, 0.65);
+    }
+}
+
+@keyframes button-pulse {
+
+    0%,
+    100% {
+        box-shadow:
+            0 0 10px rgba(95, 255, 214, 0.2);
+    }
+
+    50% {
+        box-shadow:
+            0 0 30px rgba(95, 255, 214, 0.7);
+
+        transform: scale(1.05);
+    }
+}
+
+@media (max-width: 800px) {
+    h1 {
+        font-size: 34px;
+    }
+
+    .characters {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .character {
+        width: 100%;
+        max-width: 320px;
+    }
+}

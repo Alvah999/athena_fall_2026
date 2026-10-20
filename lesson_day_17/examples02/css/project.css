@@ -1,0 +1,283 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(135deg,
+            #ff4d8d,
+            #6d44ff,
+            #161633);
+}
+
+.player {
+    width: 380px;
+
+    padding: 40px;
+
+    text-align: center;
+
+    background: rgba(15, 15, 35, 0.85);
+
+    border-radius: 30px;
+
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+
+    animation: player-enter 1s ease-out;
+}
+
+.album {
+    position: relative;
+
+    width: 230px;
+    height: 230px;
+
+    margin: 0 auto 35px;
+}
+
+.album-cover {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    z-index: 2;
+
+    width: 200px;
+    height: 200px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 70px;
+
+    background:
+        linear-gradient(135deg,
+            #ff4d8d,
+            #ffb84d);
+
+    border-radius: 25px;
+
+    box-shadow: 0 20px 40px rgba(255, 77, 141, 0.3);
+
+    animation: album-float 3s ease-in-out infinite;
+}
+
+.record {
+    position: absolute;
+    top: 25px;
+    right: 0;
+
+    width: 180px;
+    height: 180px;
+
+    background:
+        repeating-radial-gradient(circle,
+            #111 0,
+            #111 7px,
+            #292929 8px,
+            #292929 10px);
+
+    border-radius: 50%;
+
+    animation: spin 4s linear infinite;
+}
+
+.record-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 45px;
+    height: 45px;
+
+    background: #ff4d8d;
+
+    border: 8px solid #ffd2df;
+    border-radius: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+.playing {
+    margin-bottom: 10px;
+
+    color: #ff6fa4;
+
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+h1 {
+    margin-bottom: 8px;
+
+    font-size: 30px;
+
+    animation: text-enter 1s ease-out;
+}
+
+.artist {
+    color: #aaaac5;
+
+    animation: text-enter 1s ease-out 0.3s both;
+}
+
+.equalizer {
+    height: 45px;
+
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    gap: 6px;
+
+    margin: 30px 0;
+}
+
+.equalizer span {
+    width: 7px;
+    height: 12px;
+
+    background:
+        linear-gradient(#ff6fa4,
+            #8c6cff);
+
+    border-radius: 5px;
+
+    animation: equalizer 0.7s ease-in-out infinite alternate;
+}
+
+.equalizer span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.equalizer span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.equalizer span:nth-child(4) {
+    animation-delay: 0.1s;
+}
+
+.equalizer span:nth-child(5) {
+    animation-delay: 0.3s;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.controls button {
+    width: 50px;
+    height: 50px;
+
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.controls button:hover {
+    background: #ff4d8d;
+
+    transform: translateY(-5px) scale(1.1);
+}
+
+.controls .play {
+    width: 65px;
+    height: 65px;
+
+    color: #21152f;
+    background: white;
+
+    font-size: 23px;
+
+    animation: play-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes player-enter {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes album-float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(2deg);
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes equalizer {
+    from {
+        height: 8px;
+    }
+
+    to {
+        height: 42px;
+    }
+}
+
+@keyframes text-enter {
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes play-pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 rgba(255, 255, 255, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(255, 255, 255, 0.7);
+        transform: scale(1.08);
+    }
+}

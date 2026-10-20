@@ -1,0 +1,49 @@
+.box{
+    width: 100px;
+    height: 100px;
+    background-color: green;
+    margin: 10px;
+
+}
+
+.one:hover{
+    transform: translateX(100px);
+    transition: 3s;
+}
+
+.two:hover{
+    transform: rotate(360deg);
+    transition: 3s;
+}
+.three:hover{
+    transform: rotateY(360deg);
+    transition: 3s;
+}
+.four:hover{
+    transform: scale(1.5);
+    transition: 3s;
+}
+.five:hover{
+    transform: scaleX(1.5);
+    transition: 3s;
+}
+
+
+.color{
+    width: 100px;
+    height: 100px;
+    background-color: pink;
+    margin: 10px;
+    animation: slide-right 3s infinite;
+}
+
+@keyframes slide-right{
+    from{
+        transform: translateX(0);
+        background-color: rgb(238, 71, 99);
+    }
+    to{
+        transform: translateX(200px);
+        background-color: rgb(251, 155, 171);
+    }
+}
