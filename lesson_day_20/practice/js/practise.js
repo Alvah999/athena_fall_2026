@@ -20,56 +20,64 @@ let fruit = document.getElementById("fruit");
 let add = document.getElementById("add");
 let list = document.getElementById("list");
 
-let deleteBtn = document.getElementById("delete");
+
 
 // 1
-btn.addEventListener("click", function(){
+btn.addEventListener("click", function () {
     title.textContent = "Goodbye!"
 });
 
 // 2
-plus.addEventListener("click", function(){
+plus.addEventListener("click", function () {
     counter++;
     count.textContent = counter;
 });
 
 // 3
-hello.addEventListener("click", function(event) {
+hello.addEventListener("click", function (event) {
     let input = name.value.trim();
     result.textContent = "Hello " + input;
 });
 
 // 4
-button.addEventListener("click", function(){
+button.addEventListener("click", function () {
     lamp.classList.toggle("on");
 });
 
 // 5
-show.addEventListener("click", function(){
-    if(pass.type === "password"){
+show.addEventListener("click", function () {
+    if (pass.type === "password") {
         pass.type = "text"
-    }else{
+    } else {
         pass.type = "password"
     };
 });
 
 // 6
-add.addEventListener("click", function(){
-    let li = document.createElement("li");
-    
-    li.textContent = fruit.value;
-    
+add.addEventListener("click", function () {
+    let value = fruit.value.trim();
 
-    list.appendChild(li);
-    list.style.listStyle = "decimal"
+    if (value !== "") {
+        let li = document.createElement("li");
+        let deleteBtn = document.createElement("button");
 
-    fruit.value = "";
-    
-});
+        li.textContent = value;
+        deleteBtn.textContent = "    x";
 
-// 7
-deleteBtn.addEventListener("click", function(){
-    fruit.value.remove();
+
+        deleteBtn.addEventListener("click", function () {
+            li.remove();
+
+        });
+
+
+        li.appendChild(deleteBtn);
+        list.appendChild(li);
+
+        list.style.listStyle = "decimal"
+        fruit.value = "";
+    }
+
 });
 
 
