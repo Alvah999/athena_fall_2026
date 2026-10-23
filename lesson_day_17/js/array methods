@@ -1,0 +1,53 @@
+// 1.Basic methods
+let fruits = ["Apple", "Banana"];
+fruits.push("Grape");
+console.log(`${fruits}`);
+fruits.unshift("Dragonfruit");
+
+
+let numbers = [10, 20, 30];
+let removedNumber = numbers.shift(); ///////
+numbers.pop();
+console.log(`${numbers}`);
+
+
+
+// 2.Search methods
+let colors = ["red", "blue", "green"];
+
+console.log(colors.includes("blue"));
+console.log(colors.includes("grey"));
+
+
+
+// 3.Advanced Array Methods
+
+// map
+let numbers2 = [1,2,3,4];
+
+let multiplied = numbers2.map(num => num * 2);
+
+console.log(`${multiplied}`);
+console.log(`${numbers2}`);
+
+
+
+// filter()
+let scores = [45, 82, 90, 55, 78];
+
+let passedScores = scores.filter(score => score >= 60);
+
+console.log(`${passedScores}`);
+
+// find()
+let ages = [12, 16, 21, 18, 30];
+
+let firstAdult = ages.find(age => age >= 18);
+
+console.log(firstAdult);
+
+
+
+
+
+

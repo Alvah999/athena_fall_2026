@@ -1,0 +1,258 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    color: rgb(255, 255, 255);
+    font-family: Arial, sans-serif;
+
+    background:
+        radial-gradient(circle at top,
+            rgb(0, 87, 142),
+            rgb(0, 82, 130) 45%,
+            rgb(0, 36, 60));
+}
+
+
+.hero {
+    position: relative;
+    /* ????? */
+    z-index: 2;
+
+    width: 700px;
+    max-width: 90%;
+
+    padding: 50px;
+    text-align: center;
+    background: rgba(44, 79, 101, 0.08);
+    border: 1px solid rgb(127, 127, 127);
+    border-radius: 28px;
+    box-shadow: 0 25px 70px rgb(16, 15, 15);
+    animation: card-enter 3s ease-out;
+}
+
+.diving-machine {
+    position: relative;
+
+    width: 130px;
+    height: 170px;
+
+    margin: 0 auto 20px;
+}
+
+.machine {
+    position: relative;
+    z-index: 2;
+
+    font-size: 90px;
+
+    animation: machine-float 2s ease-in-out infinite;
+}
+
+
+.fish span {
+    position: absolute;
+    font-size: 22px;
+    animation: blink 1.5s ease-in-out infinite;
+       animation: fish 0.9s ease-in-out infinite alternate;
+    transform: translateY(-45px);
+}
+.fish span:nth-child(1) {
+    top: 140px;
+    right:99%;
+    animation-delay: 0.3s;
+}
+
+.fish span:nth-child(2) {
+    top: 49%;
+    left:120%;
+    animation-delay: 0.3s;
+}
+
+.fish span:nth-child(3) {
+    top:80%;
+    right:19%;
+    animation-delay: 0.6s;
+}
+
+
+.fish span:nth-child(4) {
+    top:20%;
+    right:90%;
+    animation-delay: 0.9s;
+}
+
+.fish span:nth-child(5) {
+    top:8%;
+    right:40%;
+    animation-delay: 1.2s;
+}
+
+.small-title {
+    margin-bottom: 10px;
+
+    color: #73f5ff;
+
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 5px;
+}
+
+.h1 {
+    font-size: 55px;
+    letter-spacing: 4px;
+
+    animation: title-enter 1s ease-out;
+}
+
+.description {
+    max-width: 450px;
+
+    margin: 20px auto 30px;
+
+    color: #c3c7e5;
+
+    line-height: 1.7;
+
+    animation: fade-in 1.5s ease-out;
+}
+
+.launch-button {
+    display: inline-block;
+
+    padding: 16px 32px;
+
+    color: black;
+    background-color: #73f5ff;
+
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-decoration: none;
+    animation: pulse 1.5s ease-in-out infinite;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.launch-button:hover {
+    background: #009cbf;
+
+    transform: translateY(-5px);
+}
+
+.bubblles span {
+    position: absolute;
+    font-size: 22px;
+    animation: rise 1.5s ease-in-out infinite;
+}
+
+.bubblles span:nth-child(2) {
+    top:15%;
+    right:12%;
+    animation-delay: 0.3s;
+}
+
+.bubblles span:nth-child(3) {
+    top:80%;
+    right:19%;
+    animation-delay: 0.6s;
+}
+
+
+.bubblles span:nth-child(4) {
+    top:20%;
+    right:90%;
+    animation-delay: 0.9s;
+}
+
+.bubblles span:nth-child(5) {
+    top:6%;
+    right:46%;
+    animation-delay: 1.2s;
+}
+
+@keyframes card-enter {
+    from{
+        opacity: 0;
+        transform:scale(0.8);
+    }
+
+    to{
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes fish{
+    from{
+        height: 14px;
+        opacity: 0.5;
+    }
+    to{
+        height: 7px;
+        opacity: 1;
+    }
+}
+
+@keyframes title-enter{
+    from{
+         opacity: 0;
+        transform: translateY(35px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: 0 0 10px rgba(115, 245, 255, 0.3);
+    }
+
+    50% {
+        box-shadow: 0 0 35px rgba(115, 245, 255, 0.9);
+        transform: scale(1.06);
+    }
+}
+
+
+@keyframes rise {
+
+    0%,
+    100% {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.4);
+    }
+}
