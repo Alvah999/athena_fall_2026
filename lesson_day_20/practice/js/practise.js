@@ -20,6 +20,10 @@ let fruit = document.getElementById("fruit");
 let add = document.getElementById("add");
 let list = document.getElementById("list");
 
+let clear = document.getElementById("clear");
+let info = document.getElementById("info");
+let listFruit = document.getElementById("listFruit");
+
 
 
 // 1
@@ -62,7 +66,7 @@ add.addEventListener("click", function () {
         let deleteBtn = document.createElement("button");
 
         li.textContent = value;
-        deleteBtn.textContent = "    x";
+        deleteBtn.textContent = "x";
 
 
         deleteBtn.addEventListener("click", function () {
@@ -79,6 +83,14 @@ add.addEventListener("click", function () {
     }
 
 });
+
+// 8
+clear.addEventListener("click", function(){
+    listFruit.innerHTML = "";
+    info.innerHTML = "Жагсаалт хоосон байна";
+});
+
+
 
 
 
