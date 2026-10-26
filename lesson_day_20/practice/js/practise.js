@@ -22,55 +22,103 @@ let list = document.getElementById("list");
 
 let deleteBtn = document.getElementById("delete");
 
+let a = document.getElementById("a");
+let b = document.getElementById("b");
+let sum = document.getElementById("sum");
+let resultAdd = document.getElementById("resultAdd");
+
+let cart = document.getElementById("cart");
+let totalCart = document.getElementById("totalCart");
+let resultCart = document.getElementById("resultCart");
+let prices = document.querySelector(".price");
+
+let text = document.getElementById("text");
+let edit = document.getElementById("edit");
+
 // 1
-btn.addEventListener("click", function(){
+btn.addEventListener("click", function () {
     title.textContent = "Goodbye!"
 });
 
 // 2
-plus.addEventListener("click", function(){
+plus.addEventListener("click", function () {
     counter++;
     count.textContent = counter;
 });
 
 // 3
-hello.addEventListener("click", function(event) {
+hello.addEventListener("click", function (event) {
     let input = name.value.trim();
     result.textContent = "Hello " + input;
 });
 
 // 4
-button.addEventListener("click", function(){
+button.addEventListener("click", function () {
     lamp.classList.toggle("on");
 });
 
 // 5
-show.addEventListener("click", function(){
-    if(pass.type === "password"){
+show.addEventListener("click", function () {
+    if (pass.type === "password") {
         pass.type = "text"
-    }else{
+    } else {
         pass.type = "password"
     };
 });
 
 // 6
-add.addEventListener("click", function(){
+add.addEventListener("click", function () {
     let li = document.createElement("li");
-    
+
     li.textContent = fruit.value;
-    
+
+
+    // 7
+    deleteBtn.addEventListener("click", function () {
+        fruit.value.remove();
+    });
 
     list.appendChild(li);
     list.style.listStyle = "decimal"
 
     fruit.value = "";
-    
+
 });
 
-// 7
-deleteBtn.addEventListener("click", function(){
-    fruit.value.remove();
+// 8
+clear.addEventListener("click", function () {
+    listFruit.innerHTML = "";
+    info.innerHTML = "Жагсаалт хоосон байна";
 });
+
+// 9
+sum.addEventListener("click", function () {
+    resultAdd.textContent = Number(a.value) + Number(b.value);
+});
+
+// 10
+totalCart.addEventListener("click", function () {
+    let resultPrice = 0;
+    for (let price of prices) {
+        resultPrice += Number(price.textContent);
+    }
+
+    resultCart.textContent = resultPrice;
+
+});
+
+// 11
+edit.addEventListener("click", function () {
+    if (text.isContentEditable === false) {
+        text.contentEditable = "true";
+        text.focus();
+        edit.textContent = "Хадгалах";
+    } else {
+        text.contentEditable = "false";
+        edit.textContent = "Засах";
+    }
+});
+
 
 
 

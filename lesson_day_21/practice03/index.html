@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 1 -->
+    <style>
+        .over {
+            color: red;
+        }
+    </style>
+
+    <textarea id="msg" rows="4" cols="40"></textarea>
+    <p id="counter">0 / 50</p>
+
+    <!-- 2 -->
+    <style>
+        #box {
+            width: 150px;
+            height: 150px;
+            border: 2px solid black;
+        }
+    </style>
+
+    <div id="box"></div>
+    <hr>
+    <button class="color">red</button>
+    <button class="color">green</button>
+    <button class="color">blue</button>
+    <button class="color">orange</button>
+    <button class="color">pink</button>
+
+    <hr>
+    <hr>
+    <hr>
+    <!-- 3 -->
+    <style>
+        .tab.active {
+            background: black;
+            color: white;
+        }
+
+        .panel {
+            display: none;
+            padding: 10px;
+            border: 1px solid gray;
+        }
+
+        .panel.show {
+            display: block;
+        }
+    </style>
+
+    <button class="tab active">Нүүр</button>
+    <button class="tab">Мэдээ</button>
+    <button class="tab">Холбоо барих</button>
+
+    <div class="panel show">Нүүр хуудсанд тавтай морил!</div>
+    <div class="panel">Өнөөдрийн мэдээ: шинэ дасгал гарлаа.</div>
+    <div class="panel">Утас: 9911-2233</div>
+
+
+    <!-- 4 -->
+    <style>
+        .star {
+            font-size: 40px;
+            color: lightgray;
+            cursor: pointer;
+        }
+
+        .star.on {
+            color: gold;
+        }
+    </style>
+
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <span class="star">★</span>
+    <p id="rating">Үнэлгээ өгөөгүй</p>
+
+
+    <!-- 5 -->
+    <style>
+        .question {
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .answer {
+            display: none;
+            color: #444;
+        }
+
+        .answer.open {
+            display: block;
+        }
+    </style>
+
+    <div class="question">DOM гэж юу вэ?</div>
+    <div class="answer">Браузер HTML-ийг уншаад санах ойд үүсгэдэг мод бүтэц.</div>
+
+    <div class="question">getElementById юу буцаадаг вэ?</div>
+    <div class="answer">id-аар нь олсон нэг элемент. Олдохгүй бол null.</div>
+
+    <div class="question">CSS-ийг JS-ээс яаж өөрчлөх вэ?</div>
+    <div class="answer">classList эсвэл style ашиглана.</div>
+
+
+    <hr>
+    <!-- 6 -->
+    <input type="text" id="search" placeholder="Хайх...">
+
+    <ul id="cities">
+        <li>Улаанбаатар</li>
+        <li>Дархан</li>
+        <li>Эрдэнэт</li>
+        <li>Мөрөн</li>
+        <li>Ховд</li>
+        <li>Улаангом</li>
+        <li>Даланзадгад</li>
+    </ul>
+    <p id="info"></p>
+
+    <!-- 7 -->
+    <style>
+        .done {
+            text-decoration: line-through;
+            color: gray;
+            cursor: pointer;
+        }
+    </style>
+
+    <input type="text" id="task">
+    <button id="add">Нэмэх</button>
+
+    <ul id="list">
+        <li>Ном унших</li>
+        <li>Гэрийн даалгавар хийх</li>
+    </ul>
+
+
+    <script src="js/practice03.js"></script>
+</body>
+
+</html>
