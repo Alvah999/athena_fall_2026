@@ -1,0 +1,58 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    align-items: center;
+
+
+    background-color: blue;
+    border: 1px solid pink;
+}
+
+.main{
+}
+
+
+.card header{
+    display: flex;
+    justify-content: space-between;
+}
+.card header h3{
+    color:#3cf2ff ;
+}
+.card header h4{
+    color:#ff4fd8 ;
+}
+
+.scene {
+    position: absolute;
+    font-size: 22px;
+}
+
+.stars span{
+    animation:tw 1.5s ease-in-out infinite ;
+}
+
+.stars span:nth-child(1) {
+    top: 15%;
+    left: 40%;
+}
+.stars span:nth-child(2) {
+    top: 15%;
+    left: 40%;
+}
+.stars span:nth-child(3) {
+    top: 35%;
+    left: 70%;
+}
+.stars span:nth-child(4) {
+    top: 45%;
+    left: 4%;
+}
+.stars span:nth-child(5) {
+    top: 25%;
+    left: 20%;
+}

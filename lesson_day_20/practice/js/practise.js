@@ -20,7 +20,11 @@ let fruit = document.getElementById("fruit");
 let add = document.getElementById("add");
 let list = document.getElementById("list");
 
-let deleteBtn = document.getElementById("delete");
+let clear = document.getElementById("clear");
+let info = document.getElementById("info");
+let listFruit = document.getElementById("listFruit");
+
+
 
 let a = document.getElementById("a");
 let b = document.getElementById("b");
@@ -77,9 +81,28 @@ add.addEventListener("click", function () {
     deleteBtn.addEventListener("click", function () {
         fruit.value.remove();
     });
+    let value = fruit.value.trim();
 
-    list.appendChild(li);
-    list.style.listStyle = "decimal"
+    if (value !== "") {
+        let li = document.createElement("li");
+        let deleteBtn = document.createElement("button");
+
+        li.textContent = value;
+        deleteBtn.textContent = "x";
+
+
+        deleteBtn.addEventListener("click", function () {
+            li.remove();
+
+        });
+
+
+        li.appendChild(deleteBtn);
+        list.appendChild(li);
+
+        list.style.listStyle = "decimal"
+        fruit.value = "";
+    }
 
     fruit.value = "";
 
@@ -117,9 +140,13 @@ edit.addEventListener("click", function () {
         text.contentEditable = "false";
         edit.textContent = "Засах";
     }
+
 });
 
-
-
+// 8
+clear.addEventListener("click", function(){
+    listFruit.innerHTML = "";
+    info.innerHTML = "Жагсаалт хоосон байна";
+});
 
 
