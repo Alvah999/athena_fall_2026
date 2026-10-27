@@ -65,19 +65,48 @@ show.addEventListener("click", function () {
 let fruit = document.getElementById("fruit");
 let add = document.getElementById("add");
 let list = document.getElementById("list");
-let li = document.createElement("li");
 
 
 add.addEventListener("click", function () {
-    if (fruit.value !== "") {
-
+    if (fruit.value !== "") { 
+        let li = document.createElement("li");
         li.textContent = fruit.value;
+        let deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "x";
+        
         list.appendChild(li);
+        li.appendChild(deleteBtn);
         fruit.value = "";
+        deleteBtn.addEventListener("click", function() {
+            li.remove();
+        })
     }
-
-
 });
+
+// 8
+let listFruit = document.getElementById("listFruit");
+let clear = document.getElementById("clear");
+let info = document.getElementById("info");
+
+clear.addEventListener("click", function() {
+    listFruit.innerHTML = "";
+    clear.textContent = "xxxxx";
+    info.textContent = "All cleared"
+});
+
+
+// 9
+let a = document.getElementById("a");
+let b = document.getElementById("b");
+let sum = document.getElementById("sum");
+let resultNum = document.getElementById("resultNum");
+
+sum.addEventListener("click", function(){
+    aInput = a.value.trim();
+    bInput = b.value.trim();
+    resultNum.textContent = aInput + bInput;
+})
+
 
 
 
