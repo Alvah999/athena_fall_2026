@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AKA INVICIBLE — My World</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- CINEMATIC OPENING -->
+  <section class="hero" id="hero">
+    <div class="hero-image"></div>
+
+    <header class="hero-header">
+      <span class="logo">AKA INVICIBLE.</span>
+      <button class="text-button" id="skipBtn">Skip ↗</button>
+    </header>
+
+    <div class="hero-content">
+      <p class="hero-kicker reveal">YOUR LIFE. YOUR CREATION.</p>
+      <h1 class="reveal delay-1">
+        BUILD YOUR<br>
+        <em>OWN PATH.</em>
+      </h1>
+      <p class="hero-subtitle reveal delay-2">
+        Learn. Create. Evolve.
+      </p>
+      <button class="gold-button reveal delay-3" id="enterBtn">
+        ENTER MY WORLD <span>↗</span>
+      </button>
+    </div>
+
+    <div class="hero-bottom">
+      <span>EST. 2026</span>
+      <span>THE JOURNEY IS YOURS.</span>
+    </div>
+  </section>
+
+  <!-- MAIN WEBSITE -->
+  <div class="app" id="app" hidden>
+    <header class="app-header">
+      <a class="logo" href="#/dashboard">AKA INVICIBLE.</a>
+      <div class="header-actions">
+        <span class="today-date" id="todayDate"></span>
+        <button class="menu-button" id="menuBtn"
+                aria-expanded="false" aria-controls="menu">
+          MENU <span>☰</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="page" class="page"></main>
+
+    <footer class="footer">
+      <span>AKA INVICIBLE © 2026</span>
+      <span>ONE DAY AT A TIME.</span>
+    </footer>
+  </div>
+
+  <!-- FULL SCREEN MENU -->
+  <nav class="menu-overlay" id="menu" aria-label="Main navigation"
+       aria-modal="true" role="dialog" hidden>
+    <div class="menu-top">
+      <span class="logo">AKA INVICIBLE.</span>
+      <button id="closeMenu" class="text-button">CLOSE ✕</button>
+    </div>
+    <div class="menu-links" id="menuLinks"></div>
+  </nav>
+
+</body>
+</html>
