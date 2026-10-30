@@ -14,4 +14,5 @@ saveBtn.addEventListener("click", () => {
     }else{
         alert(`Unable to save empty input.`)
     }
-})
+});
+
