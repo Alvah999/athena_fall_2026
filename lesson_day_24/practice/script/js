@@ -1,0 +1,22 @@
+async function getCatFact() {
+  try {
+    console.log("🐱 Муурны тухай сонирхолтой баримт хайж байна...");
+
+    // 1. Cat Fact API руу хүсэлт явуулах
+    let response = await fetch("https://catfact.ninja/fact");
+
+    // 2. JSON формат руу хөрвүүлэх
+    let data = await response.json();
+
+    // 3. Үр дүнг консол дээр гаргах (data.fact дотор баримтын текст байгаа)
+    console.log("✨ Амжилттай татагдлаа!");
+    console.log(data.fact);
+
+  } catch (error) {
+    // Алдаа гарвал энд баригдана
+    console.log("❌ Алдаа гарлаа:", error);
+  }
+}
+
+// Функцийг ажиллуулах
+getCatFact();
