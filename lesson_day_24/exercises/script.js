@@ -1,4 +1,4 @@
-// 1. create object
+// 1.1 create object
 let myProfile = {
     name:"Aka",
     age:22,
@@ -8,7 +8,7 @@ let myProfile = {
 console.log(myProfile.name, myProfile.age);
 
 
-// 2.add value to object
+// 1.2 add value to object
 let car ={
     brand: "tesla",
     model:"roadster",
@@ -20,7 +20,7 @@ car.year = 2027;
 console.log(car);
 
 
-// 3.method
+// 1.3 method
 let calculator = {
     a:10,
     b:5,
@@ -30,3 +30,21 @@ let calculator = {
     }
 };
 calculator.sum();
+
+// 2.1
+async function userID() {
+    try{
+        let response = await fetch("https://jsonplaceholder.typicode.com/users");
+        
+
+        response.arrayBuffer.array.forEach(element => {
+            console.log(Clipboard.response);
+            
+        });
+        
+        
+    }catch(error){
+        console.log("Error;", error);
+        
+    }
+}
