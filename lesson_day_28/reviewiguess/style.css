@@ -1,0 +1,40 @@
+body{
+    padding: 20px;
+    background-color: white;
+    font-family: sans-serif;
+}
+
+h1{
+    text-align: center;
+    columns: #333;
+}
+
+#productContainer{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+.card{
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rbga(0,0,0,0.1);
+    text-align: center;
+}
+
+.card img{
+    height: 100px;
+    object-fit: contain;
+}
+
+.card h4{
+    font-size: 14px;
+    margin: 10px 0;
+    color: #444;
+}
+
+.card p{
+    font-weight: bold;
+    color: blue;
+}

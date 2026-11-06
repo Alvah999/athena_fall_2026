@@ -1,0 +1,21 @@
+body{
+    background-color: rgb(1, 17, 66);
+}
+h2{
+    text-align: center;
+    color: rgb(0, 132, 255);
+}
+
+#movieCards{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.card{
+    margin: 10px 20px;
+    padding: 20px;
+    background-color:rgba(0, 47, 73, 0.5) ;
+    text-align: center;
+    border-radius: 8px;
+    border: none;
+}

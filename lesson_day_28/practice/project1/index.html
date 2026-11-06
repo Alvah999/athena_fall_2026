@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpookyVault | Discover the Darkness</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- ANIMATED BACKGROUND -->
+  <div class="halloween-scene" aria-hidden="true">
+    <div class="moon"></div>
+
+
+
+    <div class="ghost ghost-one">👻</div>
+    <div class="ghost ghost-two">👻</div>
+    <div class="pumpkin">🎃</div>
+    <div class="fog"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <a class="logo" href="#" id="logo">🎃 SpookyVault</a>
+
+    <nav aria-label="Main navigation">
+      <button id="homeBtn" class="nav-btn active">
+        Discover
+      </button>
+      <button id="favoritesBtn" class="nav-btn">
+        ♡ My Watchlist
+      </button>
+      <button id="themeBtn" class="theme-btn"
+              aria-label="Toggle theme">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- DISCOVER -->
+    <section id="discoverSection">
+      <div class="hero">
+        <p class="eyebrow">WELCOME TO THE DARK SIDE</p>
+        <h1>Discover <span>Spooky Shows</span></h1>
+        <p class="subtitle">
+          Enter if you dare. Your next obsession awaits.
+        </p>
+      </div>
+
+      <form id="searchForm" class="search-form">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search for a TV show..."
+          aria-label="Search TV shows"
+        >
+        <button id="searchBtn" type="submit">
+          🎃 Search
+        </button>
+      </form>
+
+      <div class="filters">
+        <select id="genreFilter" aria-label="Filter genre">
+          <option value="all">All Genres</option>
+          <option value="Horror">Horror</option>
+          <option value="Drama">Drama</option>
+          <option value="Comedy">Comedy</option>
+          <option value="Thriller">Thriller</option>
+          <option value="Mystery">Mystery</option>
+          <option value="Fantasy">Fantasy</option>
+          <option value="Science-Fiction">Science Fiction</option>
+          <option value="Action">Action</option>
+        </select>
+
+        <select id="sortFilter" aria-label="Sort shows">
+          <option value="default">Default Order</option>
+          <option value="highest">Highest Rated</option>
+          <option value="lowest">Lowest Rated</option>
+          <option value="az">Name A–Z</option>
+        </select>
+      </div>
+
+      <p id="message" class="status" role="status"
+         aria-live="polite"></p>
+      <div id="movieContainer" class="movie-grid"></div>
+    </section>
+
+    <!-- WATCHLIST -->
+    <section id="watchlistSection" hidden>
+      <div class="hero">
+        <p class="eyebrow">YOUR HAUNTED COLLECTION</p>
+        <h1>My <span>Watchlist</span></h1>
+        <p class="subtitle">
+          The stories you've saved for a dark night.
+        </p>
+      </div>
+
+      <p id="watchlistMessage" class="status"></p>
+      <div id="watchlistContainer" class="movie-grid"></div>
+    </section>
+  </main>
+
+  <!-- DETAILS MODAL -->
+  <div id="movieModal" class="modal" hidden>
+    <div class="modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modalTitle">
+      <button id="closeModal" class="close-btn"
+              aria-label="Close details">×</button>
+
+      <div class="modal-layout">
+        <img id="modalImage" alt="">
+        <div class="modal-info">
+          <p class="eyebrow">SHOW DETAILS</p>
+          <h2 id="modalTitle"></h2>
+          <p id="modalGenre"></p>
+          <p id="modalRating"></p>
+          <p id="modalYear"></p>
+          <p id="modalSummary"></p>
+          <button id="modalFavoriteBtn" class="primary-btn">
+            ♡ Add to Watchlist
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>🎃 SpookyVault © 2026 · Powered by TVMaze</p>
+  </footer>
+</body>
+</html>

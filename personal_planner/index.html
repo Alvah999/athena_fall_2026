@@ -1,79 +1,264 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="mn">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AKA INVICIBLE — My World</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
-
+  <title>DAYFORM | Дижитал төлөвлөгч</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
   <script src="script.js" defer></script>
 </head>
 <body>
-
-  <!-- CINEMATIC OPENING -->
-  <section class="hero" id="hero">
-    <div class="hero-image"></div>
-
-    <header class="hero-header">
-      <span class="logo">AKA INVICIBLE.</span>
-      <button class="text-button" id="skipBtn">Skip ↗</button>
-    </header>
-
-    <div class="hero-content">
-      <p class="hero-kicker reveal">YOUR LIFE. YOUR CREATION.</p>
-      <h1 class="reveal delay-1">
-        BUILD YOUR<br>
-        <em>OWN PATH.</em>
-      </h1>
-      <p class="hero-subtitle reveal delay-2">
-        Learn. Create. Evolve.
-      </p>
-      <button class="gold-button reveal delay-3" id="enterBtn">
-        ENTER MY WORLD <span>↗</span>
-      </button>
-    </div>
-
-    <div class="hero-bottom">
-      <span>EST. 2026</span>
-      <span>THE JOURNEY IS YOURS.</span>
-    </div>
-  </section>
-
-  <!-- MAIN WEBSITE -->
-  <div class="app" id="app" hidden>
-    <header class="app-header">
-      <a class="logo" href="#/dashboard">AKA INVICIBLE.</a>
-      <div class="header-actions">
-        <span class="today-date" id="todayDate"></span>
-        <button class="menu-button" id="menuBtn"
-                aria-expanded="false" aria-controls="menu">
-          MENU <span>☰</span>
-        </button>
-      </div>
-    </header>
-
-    <main id="page" class="page"></main>
-
-    <footer class="footer">
-      <span>AKA INVICIBLE © 2026</span>
-      <span>ONE DAY AT A TIME.</span>
-    </footer>
+  <div class="announcement">
+    DAYFORM DEMO — Бодит төлбөр хийгдэхгүй
   </div>
 
-  <!-- FULL SCREEN MENU -->
-  <nav class="menu-overlay" id="menu" aria-label="Main navigation"
-       aria-modal="true" role="dialog" hidden>
-    <div class="menu-top">
-      <span class="logo">AKA INVICIBLE.</span>
-      <button id="closeMenu" class="text-button">CLOSE ✕</button>
-    </div>
-    <div class="menu-links" id="menuLinks"></div>
-  </nav>
+  <header class="site-header">
+    <a href="#" class="brand" data-view="home">DAYFORM<span>.</span></a>
 
+    <button id="menuToggle" class="mobile-menu"
+      aria-expanded="false" aria-controls="nav">Цэс</button>
+
+    <nav id="nav">
+      <button data-view="home" class="nav-link active">Нүүр</button>
+      <button data-view="shop" class="nav-link">Дэлгүүр</button>
+      <button data-view="library" class="nav-link">Миний загварууд</button>
+    </nav>
+
+    <button id="cartOpen" class="cart-button">
+      Сагс <span id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home" class="view active">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">DIGITAL PLANNING STUDIO</span>
+          <h1>Амьдралаа<br><em>өөрийнхөөрөө</em><br>төлөвлө.</h1>
+          <p>
+            Өдөр тутмын амьдрал, хичээл, ажил, санхүүгээ
+            цэгцлэх дижитал төлөвлөгчид.
+          </p>
+          <button class="btn" data-view="shop">Загварууд үзэх</button>
+          <span class="hero-caption">
+            Нэг удаа сонго. Өөрийн хэмнэлээр ашигла.
+          </span>
+        </div>
+
+        <div class="hero-art">
+          <div class="mock-planner">
+            <span class="eyebrow">MY WEEKLY PLAN</span>
+            <h2>Make space for<br>what matters.</h2>
+            <div class="mock-line"></div>
+            <div class="mock-task">01. Weekly priorities</div>
+            <div class="mock-task">02. Personal goals</div>
+            <div class="mock-task">03. Small daily wins</div>
+            <div class="mock-footer">DAYFORM / PLANNER 01</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="features">
+        <div><strong>01</strong><h3>Сонго</h3><p>Өөрт тохирох загвараа ол.</p></div>
+        <div><strong>02</strong><h3>Худалдаж ав</h3><p>Төлбөр баталгаажсаны дараа эрх нээгдэнэ.</p></div>
+        <div><strong>03</strong><h3>Ашигла</h3><p>Веб, PDF, Excel, Notion-д зориулсан хувилбар.</p></div>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">THE COLLECTION</span>
+          <h2>Танд зориулсан загварууд</h2>
+        </div>
+        <button class="text-button" data-view="shop">Бүгдийг үзэх →</button>
+      </div>
+      <div id="featuredProducts" class="product-grid"></div>
+    </section>
+
+    <!-- SHOP -->
+    <section id="shop" class="view">
+      <div class="page-heading">
+        <span class="eyebrow">DAYFORM COLLECTION</span>
+        <h1>Загварын дэлгүүр</h1>
+        <p>Өөрийн хэрэгцээнд тохирсон төлөвлөгчөө сонгоорой.</p>
+      </div>
+
+      <div class="shop-toolbar">
+        <input id="searchInput" type="search"
+          placeholder="Загвар хайх..." aria-label="Загвар хайх">
+        <select id="categoryFilter" aria-label="Ангилал">
+          <option value="all">Бүх ангилал</option>
+          <option value="personal">Хувийн</option>
+          <option value="education">Боловсрол, ажил</option>
+          <option value="finance">Санхүү</option>
+          <option value="family">Гэр бүл</option>
+        </select>
+      </div>
+      <div id="shopProducts" class="product-grid"></div>
+    </section>
+
+    <!-- LIBRARY -->
+    <section id="library" class="view">
+      <div class="page-heading">
+        <span class="eyebrow">MY DAYFORM</span>
+        <h1>Миний загварууд</h1>
+        <p>Demo худалдан авсан загваруудаа эндээс ашиглана.</p>
+      </div>
+      <div id="libraryProducts" class="product-grid"></div>
+    </section>
+
+    <!-- PLANNER -->
+    <section id="planner" class="view">
+      <div class="planner-top">
+        <button class="text-button" data-view="library">← Миний загварууд</button>
+        <span class="demo-label">ИНТЕРАКТИВ ТӨЛӨВЛӨГЧ</span>
+      </div>
+
+      <div class="page-heading">
+        <span class="eyebrow">DAYFORM / LIFE PLANNER</span>
+        <h1>Миний амьдралын төлөвлөгч</h1>
+        <p>Жилийн зорилго, сарын хуанли, долоо хоногийн ажил.</p>
+      </div>
+
+      <div class="planner-tabs">
+        <button class="tab active" data-tab="year">Жил</button>
+        <button class="tab" data-tab="month">Сар</button>
+        <button class="tab" data-tab="week">Долоо хоног</button>
+        <button class="tab" data-tab="export">Татаж авах</button>
+      </div>
+
+      <div id="yearPanel" class="planner-panel active">
+        <div class="section-heading">
+          <h2>Жилийн зорилго</h2>
+          <button class="btn" id="addGoal">+ Зорилго</button>
+        </div>
+        <div class="stat-grid">
+          <div class="stat"><span>Нийт зорилго</span><strong id="goalTotal">0</strong></div>
+          <div class="stat"><span>Нийт ажил</span><strong id="taskTotal">0</strong></div>
+          <div class="stat"><span>Гүйцэтгэл</span><strong id="completion">0%</strong></div>
+        </div>
+        <div id="goalList" class="goal-grid"></div>
+      </div>
+
+      <div id="monthPanel" class="planner-panel">
+        <div class="section-heading">
+          <h2 id="monthHeading"></h2>
+          <div class="month-controls">
+            <button id="previousMonth">←</button>
+            <button id="currentMonth">Өнөөдөр</button>
+            <button id="followingMonth">→</button>
+          </div>
+        </div>
+        <div class="calendar-shell">
+          <div class="weekday-head">
+            <span>Да</span><span>Мя</span><span>Лх</span>
+            <span>Пү</span><span>Ба</span><span>Бя</span><span>Ня</span>
+          </div>
+          <div id="calendarGrid" class="calendar-grid"></div>
+        </div>
+        <div class="day-panel">
+          <div class="section-heading">
+            <h3 id="selectedDateHeading"></h3>
+            <button id="addDayTask" class="btn">+ Ажил нэмэх</button>
+          </div>
+          <div id="selectedDayTasks"></div>
+        </div>
+      </div>
+
+      <div id="weekPanel" class="planner-panel">
+        <div class="section-heading">
+          <h2 id="weekHeading"></h2>
+          <div class="month-controls">
+            <button id="previousWeek">←</button>
+            <button id="followingWeek">→</button>
+          </div>
+        </div>
+        <div id="weekGrid" class="week-grid"></div>
+      </div>
+
+      <div id="exportPanel" class="planner-panel">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">YOUR FILES</span>
+            <h2>Загвараа татаж авах</h2>
+          </div>
+        </div>
+        <div class="download-grid">
+          <article class="download-card">
+            <h3>PDF</h3>
+            <p>Зорилго болон ажлуудын тайланг хэвлэх эсвэл PDF болгон хадгалах.</p>
+            <button class="btn" id="downloadPDF">PDF хадгалах</button>
+          </article>
+          <article class="download-card">
+            <h3>Excel</h3>
+            <p>Зорилго, ажлын жагсаалттай засварлах боломжтой .xlsx файл.</p>
+            <button class="btn" id="downloadExcel">Excel татах</button>
+          </article>
+          <article class="download-card">
+            <h3>Notion</h3>
+            <p>Notion-д импортлох боломжтой Markdown загвар.</p>
+            <button class="btn" id="downloadNotion">Markdown татах</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>DAYFORM.</strong>
+    <span>Амьдралаа өөрийн хэмнэлээр төлөвлө.</span>
+    <span>© 2026 DAYFORM — Demo</span>
+  </footer>
+
+  <!-- PRODUCT DETAILS -->
+  <dialog id="productDialog">
+    <div class="dialog-content">
+      <button class="dialog-close" data-close="productDialog" aria-label="Хаах">×</button>
+      <div id="productDetails"></div>
+    </div>
+  </dialog>
+
+  <!-- CART -->
+  <dialog id="cartDialog">
+    <div class="dialog-content">
+      <button class="dialog-close" data-close="cartDialog" aria-label="Хаах">×</button>
+      <span class="eyebrow">YOUR ORDER</span>
+      <h2>Миний сагс</h2>
+      <div id="cartItems"></div>
+      <div class="cart-total">
+        <span>Нийт</span><strong id="cartTotal">0 ₮</strong>
+      </div>
+      <p class="demo-warning">
+        DEMO: Төлбөр авахгүй. Худалдан авалт зөвхөн энэ хөтөч дээр бүртгэгдэнэ.
+      </p>
+      <button id="checkoutButton" class="btn full">
+        Demo худалдан авалт батлах
+      </button>
+    </div>
+  </dialog>
+
+  <!-- GOAL / TASK EDITOR -->
+  <dialog id="editDialog">
+    <form id="editForm" class="dialog-content">
+      <h2 id="editHeading">Шинэ ажил</h2>
+      <label>Нэр
+        <input id="editTitle" required maxlength="120">
+      </label>
+      <label id="editDateLabel">Огноо
+        <input id="editDate" type="date">
+      </label>
+      <label id="editDescriptionLabel">Тайлбар
+        <textarea id="editDescription" rows="3"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button type="button" data-close="editDialog">Болих</button>
+        <button type="submit" class="btn">Хадгалах</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

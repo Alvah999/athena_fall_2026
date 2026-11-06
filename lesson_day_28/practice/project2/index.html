@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BORGOL | Healthy Drinks</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="header">
+    <a href="#home" class="logo">BORGOL<span>.</span></a>
+
+    <button class="menu-toggle" id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false">Menu</button>
+
+    <nav id="navigation">
+      <a href="#home">Home</a>
+      <a href="#menu">Our Drinks</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <a href="#menu" class="header-cta">Explore Menu</a>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <span class="eyebrow">FRESH EVERY DAY</span>
+
+        <h1>A little goodness<br>in every <em>sip.</em></h1>
+
+        <p>
+          Fresh ingredients, thoughtful blends, and
+          simple moments worth slowing down for.
+        </p>
+
+        <a href="#menu" class="btn">Explore Our Drinks</a>
+
+        <div class="hero-note">
+          Made fresh. Served with care.
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <img
+          src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?auto=format&fit=crop&w=1200&q=85"
+          alt="Fresh smoothie in a glass"
+        >
+        <div class="image-label">Naturally refreshing</div>
+      </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro">
+      <p>GOOD INGREDIENTS. GOOD MOMENTS. GOOD ENERGY.</p>
+    </section>
+
+    <!-- MENU -->
+    <section class="menu-section section" id="menu">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">MADE WITH CARE</span>
+          <h2>Our favorite drinks</h2>
+        </div>
+        <p>
+          A refreshing selection of simple,
+          delicious blends.
+        </p>
+      </div>
+
+      <div class="filters" id="filters">
+        <button class="filter-btn active" data-category="all">
+          All Drinks
+        </button>
+        <button class="filter-btn" data-category="smoothie">
+          Smoothies
+        </button>
+        <button class="filter-btn" data-category="juice">
+          Fresh Juices
+        </button>
+        <button class="filter-btn" data-category="other">
+          Other Drinks
+        </button>
+      </div>
+
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about section" id="about">
+      <div class="about-image">
+        <img
+          src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1000&q=85"
+          alt="Fresh produce and natural ingredients"
+          loading="lazy"
+        >
+      </div>
+
+      <div class="about-content">
+        <span class="eyebrow">THE BORGOL WAY</span>
+        <h2>Simple things.<br>Better days.</h2>
+
+        <p>
+          At BORGOL, we believe everyday routines
+          deserve a little more care.
+        </p>
+
+        <p>
+          Our drinks bring together fresh flavors,
+          comforting textures, and ingredients
+          chosen with intention.
+        </p>
+
+        <a href="#contact" class="text-link">
+          Get to know us
+        </a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact section" id="contact">
+      <span class="eyebrow">COME SAY HELLO</span>
+      <h2>Your daily refresh starts here.</h2>
+      <p>
+        Have a question or want to know more about BORGOL?
+        We'd love to hear from you.
+      </p>
+
+      <a href="mailto:hello@example.com" class="btn">
+        Contact Us
+      </a>
+
+      <small>
+        Replace this sample email with your business contact.
+      </small>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#home" class="logo">BORGOL<span>.</span></a>
+    <p>Freshly made. Naturally good.</p>
+    <p>© 2026 BORGOL. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

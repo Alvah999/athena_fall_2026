@@ -1,687 +1,1004 @@
 
-"use strict";
-
-// ---------- YOUR EIGHT WORLDS ----------
-
-const areas = [
-  {
-    id: "development",
-    name: "Development",
-    description: "Build something real.",
-    accent: "#D8AD78"
-  },
-  {
-    id: "teaching",
-    name: "Teaching",
-    description: "Share what you know.",
-    accent: "#D3BCA2"
-  },
-  {
-    id: "fitness",
-    name: "Fitness",
-    description: "Stronger every day.",
-    accent: "#C98D77"
-  },
-  {
-    id: "chess",
-    name: "Chess",
-    description: "Think further.",
-    accent: "#B9B2A2"
-  },
-  {
-    id: "travel",
-    name: "Travel",
-    description: "See more of the world.",
-    accent: "#91ACAF"
-  },
-  {
-    id: "investing",
-    name: "Investing",
-    description: "Build your future.",
-    accent: "#C3B27D"
-  },
-  {
-    id: "languages",
-    name: "Languages",
-    description: "Open new worlds.",
-    accent: "#AFA6C2"
-  },
-  {
-    id: "budgeting",
-    name: "Budgeting",
-    description: "Spend with intention.",
-    accent: "#B6B48B"
-  }
-];
-
-// ---------- STORAGE ----------
-
-const STORAGE_KEY = "aka.invicible.v1";
-
-function freshData() {
-  return {
-    focus: "",
-    tasks: [],
-    areas: {},
-    transactions: []
-  };
-}
-
-function loadData() {
-  try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-    if (!saved || typeof saved !== "object") {
-      return freshData();
-    }
-
-    return { ...freshData(), ...saved };
-  } catch {
-    return freshData();
-  }
-}
-
-let data = loadData();
-
-function save() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-}
-
-function getAreaData(id) {
-  if (!data.areas[id]) {
-    data.areas[id] = {
-      goals: [],
-      journal: "",
-      next: ""
-    };
-  }
-  return data.areas[id];
-}
-
-// ---------- SMALL DOM HELPERS ----------
+// ==========================================
+// DAYFORM - DIGITAL TEMPLATE MARKETPLACE
+// DEMO ONLY - NO REAL PAYMENTS
+// ==========================================
 
 const $ = selector => document.querySelector(selector);
+const $$ = selector => document.querySelectorAll(selector);
 
-function make(tag, className = "", text = "") {
-  const element = document.createElement(tag);
-  element.className = className;
-  element.textContent = text;
-  return element;
-}
+const STORAGE_KEY = "dayform_marketplace_v1";
 
-function button(text, action, className = "") {
-  const element = make("button", className, text);
-  element.type = "button";
-  element.addEventListener("click", action);
-  return element;
-}
+// ------------------------------------------
+// 1. PRODUCTS
+// ------------------------------------------
 
-function input(placeholder, value = "", className = "small-input") {
-  const element = make("input", className);
-  element.placeholder = placeholder;
-  element.value = value;
-  return element;
-}
-
-function sectionTitle(text) {
-  return make("h3", "section-title", text);
-}
-
-function clearPage() {
-  const page = $("#page");
-  page.replaceChildren();
-  page.style.removeProperty("--area-accent");
-  return page;
-}
-
-function addHeader(page, kicker, title, subtitle = "") {
-  page.append(
-    make("p", "eyebrow", kicker),
-    make("h1", "page-title", title)
-  );
-
-  if (subtitle) {
-    page.append(make("p", "subtitle", subtitle));
+const products = [
+  {
+    id: "life",
+    name: "Life Planner",
+    subtitle: "Жил, сар, долоо хоногийн төлөвлөгч",
+    description: "Зорилго, өдөр тутмын ажил, сарын хуанли болон долоо хоногийн төлөвлөлт.",
+    category: "personal",
+    price: 19000,
+    color: "#dce6d8",
+    interactive: true
+  },
+  {
+    id: "cycle",
+    name: "Cycle & Wellness",
+    subtitle: "Мөчлөг ба өөрийгөө хянах",
+    description: "Мөчлөг, шинж тэмдэг, сэтгэл санаа болон эрч хүчний тэмдэглэл.",
+    category: "personal",
+    price: 17000,
+    color: "#f2dfe2",
+    interactive: false
+  },
+  {
+    id: "student",
+    name: "Student Planner",
+    subtitle: "Оюутны төлөвлөгч",
+    description: "Хичээл, шалгалт, даалгавар, дүн болон суралцах зорилго.",
+    category: "education",
+    price: 15000,
+    color: "#e7e1f1",
+    interactive: false
+  },
+  {
+    id: "developer",
+    name: "Developer Planner",
+    subtitle: "Программ хангамжийн инженер",
+    description: "Код бичих roadmap, төсөл, sprint, алдааны бүртгэл.",
+    category: "education",
+    price: 24000,
+    color: "#dce5ed",
+    interactive: false
+  },
+  {
+    id: "teacher",
+    name: "Teacher Planner",
+    subtitle: "Багшийн төлөвлөгч",
+    description: "Хичээлийн төлөвлөгөө, ирц, үнэлгээ болон сурагчдын ахиц.",
+    category: "education",
+    price: 19000,
+    color: "#e4e9d7",
+    interactive: false
+  },
+  {
+    id: "budget",
+    name: "Budget Planner",
+    subtitle: "Хувийн санхүү",
+    description: "Орлого, зарлага, хуримтлал, өр төлбөр болон сарын төсөв.",
+    category: "finance",
+    price: 17000,
+    color: "#efe4d6",
+    interactive: false
+  },
+  {
+    id: "family",
+    name: "Family Planner",
+    subtitle: "Гэр бүлийн төлөвлөгч",
+    description: "Өрхийн төсөв, гэрийн ажил, худалдан авалт болон хамтын зорилго.",
+    category: "family",
+    price: 22000,
+    color: "#e4e9e0",
+    interactive: false
+  },
+  {
+    id: "couple",
+    name: "Couple Planner",
+    subtitle: "Хосуудын төлөвлөгч",
+    description: "Хамтын төсөв, хуримтлал, чухал өдрүүд болон зорилго.",
+    category: "family",
+    price: 19000,
+    color: "#f1e2dc",
+    interactive: false
   }
-}
-
-function createForm(placeholder, onAdd) {
-  const form = make("form", "inline-form");
-  const field = input(placeholder);
-  field.setAttribute("aria-label", placeholder);
-
-  const addBtn = make("button", "add-button", "+");
-  addBtn.type = "submit";
-  addBtn.setAttribute("aria-label", "Add");
-
-  form.append(field, addBtn);
-
-  form.addEventListener("submit", event => {
-    event.preventDefault();
-    const value = field.value.trim();
-    if (!value) return;
-    onAdd(value);
-  });
-
-  return form;
-}
-
-function createList(items, onRemove, onToggle = null) {
-  const list = make("ul", "plain-list");
-
-  items.forEach((item, index) => {
-    const li = make("li");
-    const text = make(
-      "span",
-      "",
-      typeof item === "string" ? item : item.text
-    );
-
-    if (typeof item !== "string" && item.done) {
-      li.classList.add("done");
-    }
-
-    if (onToggle) {
-      const check = button(
-        typeof item !== "string" && item.done ? "✓" : "",
-        () => onToggle(index),
-        "check-button"
-      );
-      check.setAttribute("aria-label", "Toggle completed");
-      li.append(check);
-    }
-
-    const remove = button("✕", () => onRemove(index), "remove-button");
-    remove.setAttribute("aria-label", "Remove item");
-
-    li.append(text, remove);
-    list.append(li);
-  });
-
-  return list;
-}
-
-// ---------- OPENING ----------
-
-const hero = $("#hero");
-const app = $("#app");
-
-const todayKey = () => {
-  const d = new Date();
-  return [
-    d.getFullYear(),
-    String(d.getMonth() + 1).padStart(2, "0"),
-    String(d.getDate()).padStart(2, "0")
-  ].join("-");
-};
-
-function showApp(animated = true) {
-  app.hidden = false;
-
-  if (!animated) {
-    hero.hidden = true;
-    render();
-    return;
-  }
-
-  hero.classList.add("leaving");
-
-  setTimeout(() => {
-    hero.hidden = true;
-    render();
-  }, 650);
-
-  localStorage.setItem("aka.lastVisit", todayKey());
-}
-
-$("#enterBtn").addEventListener("click", () => showApp());
-$("#skipBtn").addEventListener("click", () => showApp());
-
-if (localStorage.getItem("aka.lastVisit") === todayKey()) {
-  showApp(false);
-} else {
-  app.hidden = true;
-}
-
-// ---------- NAVIGATION ----------
-
-const menu = $("#menu");
-const menuBtn = $("#menuBtn");
-let previousFocus = null;
-
-const routes = [
-  { id: "dashboard", name: "Home" },
-  ...areas,
-  { id: "planner", name: "Planner" },
-  { id: "finance", name: "Finance" }
 ];
 
-function openMenu() {
-  previousFocus = document.activeElement;
-  menu.hidden = false;
-  menuBtn.setAttribute("aria-expanded", "true");
-  $("#closeMenu").focus();
+// ------------------------------------------
+// 2. LOCAL STORAGE
+// ------------------------------------------
+
+const defaultState = {
+  cart: [],
+  purchased: [],
+  goals: [],
+  tasks: []
+};
+
+function loadState() {
+  try {
+    const stored = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (!stored || typeof stored !== "object") {
+      return structuredClone(defaultState);
+    }
+
+    return {
+      cart: Array.isArray(stored.cart) ? stored.cart : [],
+      purchased: Array.isArray(stored.purchased) ? stored.purchased : [],
+      goals: Array.isArray(stored.goals) ? stored.goals : [],
+      tasks: Array.isArray(stored.tasks) ? stored.tasks : []
+    };
+  } catch {
+    return structuredClone(defaultState);
+  }
 }
 
-function closeMenu() {
-  menu.hidden = true;
-  menuBtn.setAttribute("aria-expanded", "false");
-  previousFocus?.focus();
+let state = loadState();
+
+function save() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    notify("Мэдээлэл хадгалах боломжгүй байна.");
+  }
 }
 
-$("#menuBtn").addEventListener("click", openMenu);
-$("#closeMenu").addEventListener("click", closeMenu);
+function uid() {
+  return crypto.randomUUID();
+}
 
-document.addEventListener("keydown", event => {
-  if (menu.hidden) return;
+function money(value) {
+  return value.toLocaleString("mn-MN") + " ₮";
+}
 
-  if (event.key === "Escape") {
-    closeMenu();
+function dateKey(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, "0");
+  const d = String(date.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
+
+function parseDate(key) {
+  const [y, m, d] = key.split("-").map(Number);
+  return new Date(y, m - 1, d, 12);
+}
+
+function addDays(date, amount) {
+  const copy = new Date(date);
+  copy.setDate(copy.getDate() + amount);
+  return copy;
+}
+
+function formatDate(date, options = {}) {
+  return date.toLocaleDateString("mn-MN", options);
+}
+
+function make(tag, text = "", className = "") {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  if (className) el.className = className;
+  return el;
+}
+
+function button(text, action, className = "secondary") {
+  const el = make("button", text, className);
+  el.type = "button";
+  el.addEventListener("click", action);
+  return el;
+}
+
+let toastTimer;
+
+function notify(message) {
+  const toast = $("#toast");
+  toast.textContent = message;
+  toast.classList.add("visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("visible"), 2800);
+}
+
+// ------------------------------------------
+// 3. NAVIGATION
+// ------------------------------------------
+
+function showView(name) {
+  if (name === "planner" && !state.purchased.includes("life")) {
+    notify("Эхлээд Life Planner-ийн demo эрхийг нээнэ үү.");
     return;
   }
 
-  if (event.key === "Tab") {
-    const controls = [...menu.querySelectorAll("a, button")];
-    const first = controls[0];
-    const last = controls[controls.length - 1];
-
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
-});
-
-const menuLinks = $("#menuLinks");
-
-routes.forEach(route => {
-  const link = make("a", "", route.name);
-  link.href = "#/" + route.id;
-  link.addEventListener("click", closeMenu);
-  menuLinks.append(link);
-});
-
-function navigate(id) {
-  location.hash = "#/" + id;
-  if (location.hash === "#/" + id) render();
-}
-
-function render() {
-  if (app.hidden) return;
-
-  const id = location.hash.replace("#/", "") || "dashboard";
-
-  if (id === "dashboard") renderDashboard();
-  else if (id === "planner") renderPlanner();
-  else if (id === "finance") renderFinance();
-  else if (areas.some(area => area.id === id)) renderArea(id);
-  else renderDashboard();
-
-  window.scrollTo({ top: 0, behavior: "instant" });
-}
-
-window.addEventListener("hashchange", render);
-
-// ---------- DASHBOARD ----------
-
-function greeting() {
-  const hour = new Date().getHours();
-
-  if (hour < 12) return "Good morning,";
-  if (hour < 18) return "Good afternoon,";
-  return "Good evening,";
-}
-
-function renderDashboard() {
-  const page = clearPage();
-
-  addHeader(page, greeting(), "AKA INVICIBLE.", "Your world. Your pace.");
-
-  const columns = make("div", "dashboard-columns");
-
-  // Today's focus
-  const focusSection = make("section");
-  focusSection.append(sectionTitle("Today's focus"));
-
-  const focus = input(
-    "What's important today?",
-    data.focus,
-    "line-input"
-  );
-
-  focus.setAttribute("aria-label", "Today's focus");
-  focus.addEventListener("input", () => {
-    data.focus = focus.value;
-    save();
+  $$(".view").forEach(view => {
+    view.classList.toggle("active", view.id === name);
   });
 
-  focusSection.append(focus);
+  $$(".nav-link").forEach(link => {
+    link.classList.toggle("active", link.dataset.view === name);
+  });
 
-  // Tasks
-  const taskSection = make("section");
-  taskSection.append(sectionTitle("Next up"));
+  $("#nav").classList.remove("open");
+  $("#menuToggle").setAttribute("aria-expanded", "false");
 
-  function refreshTasks() {
-    renderDashboard();
-  }
+  if (name === "library") renderLibrary();
+  if (name === "planner") renderPlanner();
 
-  taskSection.append(
-    createList(
-      data.tasks.slice(0, 3),
-      index => {
-        data.tasks.splice(index, 1);
-        save();
-        refreshTasks();
-      },
-      index => {
-        data.tasks[index].done = !data.tasks[index].done;
-        save();
-        refreshTasks();
-      }
-    )
-  );
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
 
-  taskSection.append(
-    createForm("Add a task", value => {
-      data.tasks.push({ text: value, done: false });
-      save();
-      refreshTasks();
-    })
-  );
+$$("[data-view]").forEach(el => {
+  el.addEventListener("click", event => {
+    event.preventDefault();
+    showView(el.dataset.view);
+  });
+});
 
-  columns.append(focusSection, taskSection);
-  page.append(columns);
+$("#menuToggle").addEventListener("click", () => {
+  const open = $("#nav").classList.toggle("open");
+  $("#menuToggle").setAttribute("aria-expanded", String(open));
+});
 
-  // Eight areas
-  const spaces = make("section", "spaces");
-  spaces.append(sectionTitle("Your spaces"));
+$$("[data-close]").forEach(el => {
+  el.addEventListener("click", () => {
+    document.getElementById(el.dataset.close).close();
+  });
+});
 
-  areas.forEach(area => {
-    const link = make("a", "space-link");
-    link.href = "#/" + area.id;
+// ------------------------------------------
+// 4. PRODUCT CARDS
+// ------------------------------------------
 
-    const name = make("span", "space-name", area.name);
-    const description = make(
-      "span",
-      "space-description",
-      area.description
+function productCard(product, mode = "shop") {
+  const card = make("article", "", "product-card");
+
+  const art = make("div", product.name, "product-art");
+  art.style.background = product.color;
+
+  const body = make("div", "", "product-body");
+  const category = make("span", "DAYFORM DIGITAL", "eyebrow");
+  const title = make("h3", product.name);
+  const description = make("p", product.subtitle);
+
+  body.append(category, title, description);
+
+  if (mode === "shop") {
+    body.append(make("div", money(product.price), "product-price"));
+
+    const actions = make("div", "", "product-actions");
+
+    actions.append(
+      button("Дэлгэрэнгүй", () => openProduct(product.id))
     );
-    const arrow = make("span", "space-arrow", "↗");
 
-    link.append(name, description, arrow);
-    spaces.append(link);
-  });
+    if (state.purchased.includes(product.id)) {
+      actions.append(
+        button("Миний загвар", () => showView("library"), "btn")
+      );
+    } else {
+      actions.append(
+        button("Сагсанд нэмэх", () => addToCart(product.id), "btn")
+      );
+    }
 
-  page.append(spaces);
+    body.append(actions);
+  } else {
+    const note = make(
+      "p",
+      product.interactive
+        ? "Интерактив төлөвлөгч болон татах файлууд."
+        : "Файл татах demo загвар. Интерактив хэсэг хөгжүүлэгдэж байна."
+    );
 
-  // Backup controls
-  const tools = make("div", "tools");
+    body.append(note);
 
-  tools.append(
-    button("Export backup", exportBackup, "secondary-button"),
-    button("Import backup", importBackup, "secondary-button")
-  );
+    const actions = make("div", "", "product-actions");
 
-  page.append(tools);
+    if (product.interactive) {
+      actions.append(
+        button("Ашиглах", () => showView("planner"), "btn")
+      );
+    }
+
+    actions.append(
+      button("Файлууд", () => openDownloads(product.id))
+    );
+
+    body.append(actions);
+  }
+
+  card.append(art, body);
+  return card;
 }
 
-// ---------- INTEREST PAGES ----------
+function renderProducts() {
+  const featured = $("#featuredProducts");
+  featured.replaceChildren();
 
-function renderArea(id) {
-  const area = areas.find(item => item.id === id);
-  const record = getAreaData(id);
-  const page = clearPage();
-
-  page.style.setProperty("--area-accent", area.accent);
-
-  const back = make("a", "back-link", "← Back to my world");
-  back.href = "#/dashboard";
-  page.append(back);
-
-  addHeader(page, "YOUR SPACE", area.name, area.description);
-  page.append(make("div", "detail-accent"));
-
-  const columns = make("div", "detail-columns");
-
-  // Goals
-  const goalsSection = make("section", "block");
-  goalsSection.append(sectionTitle("Goals"));
-
-  goalsSection.append(
-    createList(record.goals, index => {
-      record.goals.splice(index, 1);
-      save();
-      renderArea(id);
-    })
-  );
-
-  goalsSection.append(
-    createForm("Add a goal", value => {
-      record.goals.push(value);
-      save();
-      renderArea(id);
-    })
-  );
-
-  // Next step
-  const nextSection = make("section", "block");
-  nextSection.append(sectionTitle("Next step"));
-
-  const next = input("What comes next?", record.next);
-  next.setAttribute("aria-label", "Next step");
-
-  next.addEventListener("input", () => {
-    record.next = next.value;
-    save();
+  products.slice(0, 3).forEach(product => {
+    featured.append(productCard(product));
   });
 
-  nextSection.append(next);
-  columns.append(goalsSection, nextSection);
-  page.append(columns);
+  const query = $("#searchInput").value.trim().toLowerCase();
+  const category = $("#categoryFilter").value;
 
-  // Journal
-  const journalSection = make("section", "block");
-  journalSection.append(sectionTitle("Journal"));
+  const filtered = products.filter(product => {
+    const matchesSearch =
+      (product.name + " " + product.subtitle + " " + product.description)
+        .toLowerCase().includes(query);
 
-  const journal = make("textarea", "journal");
-  journal.placeholder = "Write your thoughts...";
-  journal.setAttribute("aria-label", "Journal");
-  journal.value = record.journal;
+    const matchesCategory =
+      category === "all" || product.category === category;
 
-  journal.addEventListener("input", () => {
-    record.journal = journal.value;
-    save();
+    return matchesSearch && matchesCategory;
   });
 
-  journalSection.append(journal);
-  page.append(journalSection);
+  const grid = $("#shopProducts");
+  grid.replaceChildren();
+
+  filtered.forEach(product => grid.append(productCard(product)));
+
+  if (!filtered.length) {
+    grid.append(make("p", "Илэрц олдсонгүй."));
+  }
 }
 
-// ---------- PLANNER ----------
+$("#searchInput").addEventListener("input", renderProducts);
+$("#categoryFilter").addEventListener("change", renderProducts);
 
-function renderPlanner() {
-  const page = clearPage();
+function openProduct(id) {
+  const product = products.find(p => p.id === id);
+  if (!product) return;
 
-  addHeader(page, "YOUR TIME", "The planner.", "Make space for what matters.");
+  const content = $("#productDetails");
+  content.replaceChildren();
 
-  page.append(sectionTitle("All tasks"));
+  const art = make("div", product.name, "product-art");
+  art.style.background = product.color;
 
-  page.append(
-    createList(
-      data.tasks,
-      index => {
-        data.tasks.splice(index, 1);
-        save();
-        renderPlanner();
+  content.append(
+    art,
+    make("span", "DIGITAL TEMPLATE", "eyebrow"),
+    make("h2", product.name),
+    make("p", product.description),
+    make("p", "Формат: интерактив веб, PDF, Excel, Notion-д импортлох Markdown."),
+    make("p", money(product.price), "product-price")
+  );
+
+  content.append(
+    button(
+      state.purchased.includes(id) ? "Миний загварууд" : "Сагсанд нэмэх",
+      () => {
+        $("#productDialog").close();
+
+        if (state.purchased.includes(id)) {
+          showView("library");
+        } else {
+          addToCart(id);
+        }
       },
-      index => {
-        data.tasks[index].done = !data.tasks[index].done;
-        save();
-        renderPlanner();
-      }
+      "btn"
     )
   );
 
-  page.append(
-    createForm("What needs to be done?", value => {
-      data.tasks.push({ text: value, done: false });
+  $("#productDialog").showModal();
+}
+
+// ------------------------------------------
+// 5. CART AND DEMO CHECKOUT
+// ------------------------------------------
+
+function addToCart(id) {
+  if (state.purchased.includes(id)) {
+    notify("Энэ загварын demo эрх аль хэдийн нээгдсэн.");
+    return;
+  }
+
+  if (state.cart.includes(id)) {
+    notify("Энэ загвар сагсанд байна.");
+    return;
+  }
+
+  state.cart.push(id);
+  save();
+  renderCart();
+  renderProducts();
+  notify("Сагсанд нэмэгдлээ.");
+}
+
+function removeFromCart(id) {
+  state.cart = state.cart.filter(item => item !== id);
+  save();
+  renderCart();
+  renderProducts();
+}
+
+function renderCart() {
+  $("#cartCount").textContent = state.cart.length;
+
+  const container = $("#cartItems");
+  container.replaceChildren();
+
+  let total = 0;
+
+  state.cart.forEach(id => {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+
+    total += product.price;
+
+    const row = make("div", "", "task-row");
+    row.append(
+      make("span", product.name),
+      make("strong", money(product.price)),
+      button("Устгах", () => removeFromCart(id))
+    );
+
+    container.append(row);
+  });
+
+  if (!state.cart.length) {
+    container.append(make("p", "Сагс хоосон байна."));
+  }
+
+  $("#cartTotal").textContent = money(total);
+  $("#checkoutButton").disabled = state.cart.length === 0;
+}
+
+$("#cartOpen").addEventListener("click", () => {
+  renderCart();
+  $("#cartDialog").showModal();
+});
+
+$("#checkoutButton").addEventListener("click", () => {
+  if (!state.cart.length) return;
+
+  if (!confirm(
+    "DEMO худалдан авалтыг батлах уу?\n" +
+    "Бодит төлбөр хийгдэхгүй."
+  )) return;
+
+  state.purchased = [
+    ...new Set([...state.purchased, ...state.cart])
+  ];
+
+  state.cart = [];
+
+  save();
+  renderCart();
+  renderProducts();
+
+  $("#cartDialog").close();
+  showView("library");
+
+  notify("Demo худалдан авалт амжилттай. Загварууд нээгдлээ.");
+});
+
+// ------------------------------------------
+// 6. PURCHASED LIBRARY
+// ------------------------------------------
+
+function renderLibrary() {
+  const grid = $("#libraryProducts");
+  grid.replaceChildren();
+
+  const owned = products.filter(p => state.purchased.includes(p.id));
+
+  if (!owned.length) {
+    const empty = make("div", "", "download-card");
+    empty.append(
+      make("h3", "Одоогоор загвар алга."),
+      make("p", "Дэлгүүрээс загвар сонгож demo худалдан авалт хийгээрэй."),
+      button("Дэлгүүр үзэх", () => showView("shop"), "btn")
+    );
+    grid.append(empty);
+    return;
+  }
+
+  owned.forEach(product => {
+    grid.append(productCard(product, "library"));
+  });
+}
+
+// ------------------------------------------
+// 7. LIFE PLANNER
+// ------------------------------------------
+
+const now = new Date();
+let selectedDate = dateKey(now);
+let monthCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+let weekCursor = new Date(now);
+
+let editorType = "task";
+let editingId = null;
+
+function showTab(tab) {
+  $$(".tab").forEach(el => {
+    el.classList.toggle("active", el.dataset.tab === tab);
+  });
+
+  $$(".planner-panel").forEach(el => {
+    el.classList.toggle("active", el.id === tab + "Panel");
+  });
+}
+
+$$(".tab").forEach(tab => {
+  tab.addEventListener("click", () => showTab(tab.dataset.tab));
+});
+
+function openEditor(type, item = null, date = selectedDate) {
+  editorType = type;
+  editingId = item?.id || null;
+
+  $("#editHeading").textContent =
+    item ? "Засах" : type === "goal" ? "Шинэ зорилго" : "Шинэ ажил";
+
+  $("#editTitle").value = item?.title || "";
+  $("#editDate").value = item?.date || date;
+  $("#editDescription").value = item?.description || "";
+
+  $("#editDateLabel").hidden = type === "goal";
+  $("#editDescriptionLabel").hidden = false;
+
+  $("#editDialog").showModal();
+}
+
+$("#editForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const title = $("#editTitle").value.trim();
+  if (!title) return;
+
+  const collection = editorType === "goal" ? state.goals : state.tasks;
+  let item = collection.find(x => x.id === editingId);
+
+  if (!item) {
+    item = { id: uid(), done: false };
+    collection.push(item);
+  }
+
+  item.title = title;
+  item.description = $("#editDescription").value;
+
+  if (editorType === "task") {
+    item.date = $("#editDate").value || dateKey(now);
+  }
+
+  save();
+  $("#editDialog").close();
+  renderPlanner();
+  notify("Хадгаллаа.");
+});
+
+$("#addGoal").onclick = () => openEditor("goal");
+$("#addDayTask").onclick = () => openEditor("task");
+
+function renderYear() {
+  const total = state.tasks.length;
+  const done = state.tasks.filter(t => t.done).length;
+
+  $("#goalTotal").textContent = state.goals.length;
+  $("#taskTotal").textContent = total;
+  $("#completion").textContent =
+    total ? Math.round(done / total * 100) + "%" : "0%";
+
+  const list = $("#goalList");
+  list.replaceChildren();
+
+  state.goals.forEach(goal => {
+    const card = make("article", "", "goal-card");
+    card.append(
+      make("span", "YEARLY GOAL", "eyebrow"),
+      make("h3", goal.title),
+      make("p", goal.description || "Тайлбар байхгүй."),
+      button("Засах", () => openEditor("goal", goal)),
+      button("Устгах", () => {
+        if (!confirm("Зорилгыг устгах уу?")) return;
+        state.goals = state.goals.filter(g => g.id !== goal.id);
+        save();
+        renderPlanner();
+      })
+    );
+    list.append(card);
+  });
+
+  if (!state.goals.length) {
+    list.append(make("p", "Эхний зорилгоо нэмээрэй."));
+  }
+}
+
+function taskRow(task) {
+  const row = make("div", "", "task-row");
+  const checkbox = document.createElement("input");
+  checkbox.type = "checkbox";
+  checkbox.checked = task.done;
+
+  checkbox.addEventListener("change", () => {
+    task.done = checkbox.checked;
+    save();
+    renderPlanner();
+  });
+
+  const title = make("span", task.title);
+  if (task.done) title.classList.add("completed");
+
+  row.append(
+    checkbox,
+    title,
+    button("Засах", () => openEditor("task", task)),
+    button("Устгах", () => {
+      if (!confirm("Ажлыг устгах уу?")) return;
+      state.tasks = state.tasks.filter(t => t.id !== task.id);
       save();
       renderPlanner();
     })
   );
+
+  return row;
 }
 
-// ---------- FINANCE ----------
+function renderMonth() {
+  const year = monthCursor.getFullYear();
+  const month = monthCursor.getMonth();
 
-function renderFinance() {
-  const page = clearPage();
-
-  addHeader(page, "YOUR MONEY", "Finance.", "Know where it goes.");
-
-  const balance = data.transactions.reduce((sum, item) => {
-    return sum + (item.type === "income" ? item.amount : -item.amount);
-  }, 0);
-
-  page.append(make("p", "eyebrow", "RECORDED BALANCE"));
-
-  page.append(
-    make(
-      "div",
-      "finance-total",
-      balance.toLocaleString() + " ₮"
-    )
-  );
-
-  const form = make("form", "finance-form");
-
-  const description = input("Description");
-  description.required = true;
-  description.setAttribute("aria-label", "Description");
-
-  const amount = input("Amount");
-  amount.type = "number";
-  amount.min = "0.01";
-  amount.step = "0.01";
-  amount.required = true;
-  amount.setAttribute("aria-label", "Amount");
-
-  const type = make("select", "small-input");
-  type.setAttribute("aria-label", "Transaction type");
-
-  ["expense", "income"].forEach(value => {
-    const option = make("option", "", value);
-    option.value = value;
-    type.append(option);
+  $("#monthHeading").textContent = formatDate(monthCursor, {
+    year: "numeric", month: "long"
   });
 
-  const addBtn = make("button", "secondary-button", "Add ↗");
-  addBtn.type = "submit";
+  const first = new Date(year, month, 1);
+  const offset = (first.getDay() + 6) % 7;
+  const start = addDays(first, -offset);
 
-  form.append(description, amount, type, addBtn);
+  const grid = $("#calendarGrid");
+  grid.replaceChildren();
 
-  form.addEventListener("submit", event => {
-    event.preventDefault();
+  for (let i = 0; i < 42; i++) {
+    const date = addDays(start, i);
+    const key = dateKey(date);
 
-    const value = Number(amount.value);
-    if (!description.value.trim() || !Number.isFinite(value) || value <= 0) {
-      return;
+    const count = state.tasks.filter(t => t.date === key).length;
+
+    const day = make("button", "", "calendar-day");
+    day.type = "button";
+    day.append(make("strong", String(date.getDate())));
+
+    if (count) {
+      day.append(make("small", count + " ажил"));
     }
 
-    data.transactions.push({
-      description: description.value.trim(),
-      amount: value,
-      type: type.value
+    if (date.getMonth() !== month) day.classList.add("other-month");
+    if (key === selectedDate) day.classList.add("selected");
+    if (key === dateKey(now)) day.classList.add("today");
+
+    day.addEventListener("click", () => {
+      selectedDate = key;
+
+      if (date.getMonth() !== month) {
+        monthCursor = new Date(date.getFullYear(), date.getMonth(), 1);
+      }
+
+      renderMonth();
     });
 
-    save();
-    renderFinance();
-  });
+    grid.append(day);
+  }
 
-  page.append(form);
-
-  const history = make("section", "spaces");
-  history.append(sectionTitle("Transactions"));
-
-  history.append(
-    createList(
-      data.transactions.map(item => {
-        const sign = item.type === "income" ? "+" : "−";
-        return `${item.description} · ${sign}${item.amount.toLocaleString()} ₮`;
-      }),
-      index => {
-        data.transactions.splice(index, 1);
-        save();
-        renderFinance();
-      }
-    )
+  $("#selectedDateHeading").textContent = formatDate(
+    parseDate(selectedDate),
+    { year: "numeric", month: "long", day: "numeric" }
   );
 
-  page.append(history);
+  const list = $("#selectedDayTasks");
+  list.replaceChildren();
+
+  const tasks = state.tasks.filter(t => t.date === selectedDate);
+
+  tasks.forEach(task => list.append(taskRow(task)));
+
+  if (!tasks.length) {
+    list.append(make("p", "Энэ өдөр ажил байхгүй."));
+  }
 }
 
-// ---------- BACKUP ----------
+$("#previousMonth").onclick = () => {
+  monthCursor = new Date(
+    monthCursor.getFullYear(), monthCursor.getMonth() - 1, 1
+  );
+  renderMonth();
+};
 
-function exportBackup() {
-  const json = JSON.stringify(data, null, 2);
-  const blob = new Blob([json], { type: "application/json" });
+$("#followingMonth").onclick = () => {
+  monthCursor = new Date(
+    monthCursor.getFullYear(), monthCursor.getMonth() + 1, 1
+  );
+  renderMonth();
+};
+
+$("#currentMonth").onclick = () => {
+  monthCursor = new Date(now.getFullYear(), now.getMonth(), 1);
+  selectedDate = dateKey(now);
+  renderMonth();
+};
+
+function renderWeek() {
+  const offset = (weekCursor.getDay() + 6) % 7;
+  const monday = addDays(weekCursor, -offset);
+  const sunday = addDays(monday, 6);
+
+  $("#weekHeading").textContent =
+    formatDate(monday) + " – " + formatDate(sunday);
+
+  const names = [
+    "Даваа", "Мягмар", "Лхагва", "Пүрэв",
+    "Баасан", "Бямба", "Ням"
+  ];
+
+  const grid = $("#weekGrid");
+  grid.replaceChildren();
+
+  for (let i = 0; i < 7; i++) {
+    const date = addDays(monday, i);
+    const key = dateKey(date);
+
+    const card = make("article", "", "week-day");
+    card.append(
+      make("h3", names[i]),
+      make("strong", String(date.getDate()))
+    );
+
+    state.tasks
+      .filter(t => t.date === key)
+      .forEach(task => card.append(taskRow(task)));
+
+    card.append(
+      button("+ Ажил", () => openEditor("task", null, key))
+    );
+
+    grid.append(card);
+  }
+}
+
+$("#previousWeek").onclick = () => {
+  weekCursor = addDays(weekCursor, -7);
+  renderWeek();
+};
+
+$("#followingWeek").onclick = () => {
+  weekCursor = addDays(weekCursor, 7);
+  renderWeek();
+};
+
+function renderPlanner() {
+  renderYear();
+  renderMonth();
+  renderWeek();
+}
+
+// ------------------------------------------
+// 8. FILE DOWNLOADS
+// ------------------------------------------
+
+// This is a browser-side demo, not protected file delivery.
+
+function downloadBlob(filename, content, type) {
+  const blob = new Blob([content], { type });
   const url = URL.createObjectURL(blob);
 
   const link = document.createElement("a");
   link.href = url;
-  link.download = "aka-invicible-backup.json";
+  link.download = filename;
+  document.body.append(link);
   link.click();
+  link.remove();
 
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function importBackup() {
-  const picker = document.createElement("input");
-  picker.type = "file";
-  picker.accept = ".json,application/json";
+function hasAccess(id) {
+  if (!state.purchased.includes(id)) {
+    notify("Энэ загварын demo эрх нээгдээгүй байна.");
+    return false;
+  }
+  return true;
+}
 
-  picker.addEventListener("change", async () => {
-    const file = picker.files[0];
-    if (!file) return;
+function openDownloads(id) {
+  if (!hasAccess(id)) return;
 
-    try {
-      const parsed = JSON.parse(await file.text());
+  if (id === "life") {
+    showView("planner");
+    showTab("export");
+    return;
+  }
 
-      if (
-        !parsed ||
-        typeof parsed !== "object" ||
-        !Array.isArray(parsed.tasks) ||
-        !Array.isArray(parsed.transactions) ||
-        !parsed.areas ||
-        typeof parsed.areas !== "object"
-      ) {
-        throw new Error("Invalid backup");
-      }
+  const product = products.find(p => p.id === id);
+  if (!product) return;
 
-      if (!confirm("Replace your current saved data?")) return;
+  const content =
+`# ${product.name}
 
-      data = { ...freshData(), ...parsed };
-      save();
-      render();
-      alert("Backup imported.");
-    } catch {
-      alert("This is not a valid backup file.");
-    }
+${product.subtitle}
+
+${product.description}
+
+## Миний зорилго
+- [ ] Зорилго 1
+- [ ] Зорилго 2
+
+## Миний төлөвлөгөө
+| Огноо | Ажил | Төлөв |
+| --- | --- | --- |
+| | | |
+
+## Тэмдэглэл
+
+`;
+
+  downloadBlob(
+    `${product.id}-notion-starter.md`,
+    content,
+    "text/markdown;charset=utf-8"
+  );
+
+  notify("Энэ бүтээгдэхүүний demo Markdown эхлэл загвар татагдлаа.");
+}
+
+// PDF: browser print / Save as PDF
+
+$("#downloadPDF").addEventListener("click", () => {
+  if (!hasAccess("life")) return;
+
+  const popup = window.open("", "_blank");
+
+  if (!popup) {
+    notify("Popup зөвшөөрөөд дахин оролдоно уу.");
+    return;
+  }
+
+  const doc = popup.document;
+  doc.title = "DAYFORM Life Planner";
+
+  const style = doc.createElement("style");
+  style.textContent = `
+    body { font: 14px Arial, sans-serif; padding: 35px; color: #29372e; }
+    h1 { font-size: 30px; }
+    h2 { margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 8px; }
+    table { width: 100%; border-collapse: collapse; }
+    td, th { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    @media print { body { padding: 0; } }
+  `;
+  doc.head.append(style);
+
+  const heading = doc.createElement("h1");
+  heading.textContent = "DAYFORM — Life Planner";
+  doc.body.append(heading);
+
+  const goalsTitle = doc.createElement("h2");
+  goalsTitle.textContent = "Жилийн зорилго";
+  doc.body.append(goalsTitle);
+
+  const goalList = doc.createElement("ul");
+  state.goals.forEach(goal => {
+    const li = doc.createElement("li");
+    li.textContent = goal.title + " — " + (goal.description || "");
+    goalList.append(li);
+  });
+  doc.body.append(goalList);
+
+  const taskTitle = doc.createElement("h2");
+  taskTitle.textContent = "Ажлын жагсаалт";
+  doc.body.append(taskTitle);
+
+  const table = doc.createElement("table");
+  const header = doc.createElement("tr");
+
+  ["Огноо", "Ажил", "Төлөв"].forEach(text => {
+    const th = doc.createElement("th");
+    th.textContent = text;
+    header.append(th);
   });
 
-  picker.click();
-}
+  table.append(header);
 
-// ---------- DATE AND INITIAL PAGE ----------
+  state.tasks.forEach(task => {
+    const tr = doc.createElement("tr");
 
-$("#todayDate").textContent = new Date().toLocaleDateString(
-  "en-US",
-  { month: "short", day: "numeric" }
-);
+    [
+      task.date,
+      task.title,
+      task.done ? "Дууссан" : "Хийгдээгүй"
+    ].forEach(value => {
+      const td = doc.createElement("td");
+      td.textContent = value;
+      tr.append(td);
+    });
 
-if (!location.hash) {
-  location.hash = "#/dashboard";
-}
+    table.append(tr);
+  });
 
-if (!app.hidden) render();
+  doc.body.append(table);
+
+  popup.focus();
+  popup.print();
+});
+
+// Excel: SheetJS CDN library
+
+$("#downloadExcel").addEventListener("click", () => {
+  if (!hasAccess("life")) return;
+
+  if (typeof XLSX === "undefined") {
+    notify("Excel сан ачаалагдаагүй. Интернэтээ шалгана уу.");
+    return;
+  }
+
+  const workbook = XLSX.utils.book_new();
+
+  const goalRows = state.goals.map(g => ({
+    "Зорилго": g.title,
+    "Тайлбар": g.description || ""
+  }));
+
+  const taskRows = state.tasks.map(t => ({
+    "Огноо": t.date,
+    "Ажил": t.title,
+    "Тайлбар": t.description || "",
+    "Төлөв": t.done ? "Дууссан" : "Хийгдээгүй"
+  }));
+
+  const goalSheet = XLSX.utils.json_to_sheet(
+    goalRows.length ? goalRows : [{ "Зорилго": "", "Тайлбар": "" }]
+  );
+
+  const taskSheet = XLSX.utils.json_to_sheet(
+    taskRows.length ? taskRows : [{
+      "Огноо": "", "Ажил": "", "Тайлбар": "", "Төлөв": ""
+    }]
+  );
+
+  XLSX.utils.book_append_sheet(workbook, goalSheet, "Goals");
+  XLSX.utils.book_append_sheet(workbook, taskSheet, "Tasks");
+
+  XLSX.writeFile(workbook, "DAYFORM-Life-Planner.xlsx");
+});
+
+// Notion: importable Markdown, not a native duplicate link
+
+$("#downloadNotion").addEventListener("click", () => {
+  if (!hasAccess("life")) return;
+
+  const lines = [
+    "# DAYFORM — Life Planner",
+    "",
+    "## Жилийн зорилго",
+    ""
+  ];
+
+  state.goals.forEach(goal => {
+    lines.push(`- [ ] ${goal.title}`);
+    if (goal.description) lines.push(`  - ${goal.description}`);
+  });
+
+  lines.push("", "## Ажлын жагсаалт", "");
+  lines.push("| Огноо | Ажил | Төлөв |");
+  lines.push("| --- | --- | --- |");
+
+  state.tasks.forEach(task => {
+    const safe = value => String(value || "")
+      .replace(/\|/g, "\\|")
+      .replace(/\r?\n/g, " ");
+
+    lines.push(
+      `| ${safe(task.date)} | ${safe(task.title)} | ` +
+      `${task.done ? "Дууссан" : "Хийгдээгүй"} |`
+    );
+  });
+
+  lines.push("", "## Тэмдэглэл", "");
+
+  downloadBlob(
+    "DAYFORM-Life-Planner-Notion.md",
+    lines.join("\n"),
+    "text/markdown;charset=utf-8"
+  );
+});
+
+// ------------------------------------------
+// 9. INITIALIZE
+// ------------------------------------------
+
+renderProducts();
+renderCart();
+renderLibrary();
+renderPlanner();
+
+console.log("DAYFORM DEMO ready. No real payments.");
