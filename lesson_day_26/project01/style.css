@@ -1,0 +1,198 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  min-height: 100vh;
+  color: #fff;
+  transition: background 0.8s ease;
+  padding: 24px 16px;
+}
+
+/* Температураас хамаарч өөрчлөгдөх дэвсгэр өнгө */
+.theme-default { background: linear-gradient(160deg, #4b6cb7, #182848); }
+.theme-cold    { background: linear-gradient(160deg, #83a4d4, #2b5876); }
+.theme-cool    { background: linear-gradient(160deg, #56ccf2, #2f80ed); }
+.theme-warm    { background: linear-gradient(160deg, #f2c94c, #f2994a); }
+.theme-hot     { background: linear-gradient(160deg, #f2994a, #eb5757); }
+.theme-night   { background: linear-gradient(160deg, #232526, #414345); }
+
+.app {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.2rem; margin: 24px 0 12px; }
+
+.subtitle { opacity: 0.85; margin-top: 4px; }
+
+/* Хайлт */
+.search {
+  display: flex;
+  gap: 8px;
+}
+
+.search input {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search button,
+.quick button {
+  border: none;
+  cursor: pointer;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.search button {
+  padding: 12px 20px;
+  background: #ffd166;
+  color: #333;
+  font-weight: 600;
+}
+
+.search button:hover,
+.quick button:hover { transform: translateY(-2px); }
+
+.quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.quick button {
+  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.quick button:hover { background: rgba(255, 255, 255, 0.35); }
+
+/* Төлөвийн мессеж */
+.status {
+  min-height: 24px;
+  margin: 16px 0;
+  text-align: center;
+}
+
+.status.loading::before {
+  content: "";
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border: 2px solid #fff;
+  border-top-color: transparent;
+  border-radius: 50%;
+  vertical-align: middle;
+  animation: spin 0.8s linear infinite;
+}
+
+.status.error {
+  background: rgba(235, 87, 87, 0.9);
+  padding: 10px;
+  border-radius: 10px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Картууд */
+.card {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.current {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+.current .city { font-size: 1.6rem; font-weight: 700; }
+.current .desc { font-size: 1.1rem; opacity: 0.9; margin-top: 4px; }
+.current .temp { font-size: 4rem; font-weight: 300; line-height: 1; margin-top: 12px; }
+.current .icon { font-size: 6rem; }
+
+.details {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.details div {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.details span {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.details strong { font-size: 1.1rem; }
+
+/* 7 хоног */
+.forecast {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(95px, 1fr));
+  gap: 10px;
+}
+
+.day {
+  text-align: center;
+  padding: 14px 8px;
+  animation: fadeIn 0.5s ease both;
+}
+
+.day .name { font-weight: 600; }
+.day .date { font-size: 0.75rem; opacity: 0.8; }
+.day .emoji { font-size: 2rem; margin: 8px 0; }
+.day .min { opacity: 0.7; margin-left: 4px; }
+
+.hidden { display: none; }
+
+footer {
+  text-align: center;
+  margin-top: 32px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+footer a { color: #fff; }
+
+@media (max-width: 520px) {
+  .current .icon { font-size: 4rem; }
+  .current .temp { font-size: 3rem; }
+  .details { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аниме хайгч (хичээл)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <header>
+    <h1>🌸 Аниме хайгч</h1>
+    <input id="search" type="search" placeholder="Аниме хайх... (Naruto)" autocomplete="off">
+    <div class="tabs">
+      <button type="button" class="tab active" data-tab="all">🔥 Бүгд</button>
+      <button type="button" class="tab" data-tab="fav">❤️ Дуртай (<span id="fav-count">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="status"></p>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button type="button" id="close" class="close">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
