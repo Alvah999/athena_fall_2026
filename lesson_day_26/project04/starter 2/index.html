@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кино хайгч</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">🎬 Кино<span>Хайгч</span></div>
+
+    <div class="search-box">
+      <input id="search-input" type="search" placeholder="Кино, цуврал хайх... (жишээ: Batman)" autocomplete="off">
+    </div>
+
+    <nav class="tabs">
+      <button type="button" class="tab active" data-tab="search">🔎 Хайлт</button>
+      <button type="button" class="tab" data-tab="favorites">❤️ Дуртай <span id="fav-count">0</span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h2 id="section-title">⭐ Өндөр үнэлгээтэй</h2>
+    <p id="status" class="status"></p>
+    <div id="grid" class="grid"></div>
+  </main>
+
+  <!-- Дэлгэрэнгүй цонх (modal) -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-content">
+      <button type="button" id="modal-close" class="modal-close" aria-label="Хаах">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer>Мэдээллийн эх сурвалж: <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVmaze API</a></footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+

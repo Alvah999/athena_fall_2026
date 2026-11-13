@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="mn">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pokédex</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>⚡ Pokédex</h1>
+    <p class="subtitle">Покемоноо нэр эсвэл дугаараар хайгаарай</p>
+
+    <!-- Хайлтын форм: Enter дарахад "submit" event үүснэ -->
+    <form id="search-form" class="search">
+      <input id="search-input" type="search" placeholder="pikachu эсвэл 25" autocomplete="off">
+      <button type="submit">Хайх</button>
+    </form>
+
+    <!-- Төрлөөр шүүх товчнууд — JS-ээр дүүргэнэ -->
+    <div id="type-filters" class="type-filters"></div>
+  </header>
+
+  <!-- ========== ҮНДСЭН ХЭСЭГ ========== -->
+  <main>
+    <h2 id="section-title">Бүх покемон</h2>
+    <!-- Ачаалж байна / алдааны мессеж энд гарна -->
+    <p id="status" class="status"></p>
+    <!-- Покемоны картууд энд JS-ээр нэмэгдэнэ -->
+    <div id="grid" class="grid"></div>
+    <div class="more-wrap">
+      <button type="button" id="load-more" class="load-more hidden">Цааш үзэх ⬇️</button>
+    </div>
+  </main>
+
+  <!-- ========== ДЭЛГЭРЭНГҮЙ ЦОНХ (modal) ========== -->
+  <!-- "hidden" класстай үед нуугдана, JS-ээр класс хасаж харуулна -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <button type="button" id="modal-close" class="close" aria-label="Хаах">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <footer>
+    Мэдээллийн эх сурвалж: <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

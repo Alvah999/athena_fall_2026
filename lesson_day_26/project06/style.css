@@ -1,0 +1,495 @@
+/* ==========================================================
+   Pokédex — загвар (CSS)
+   ========================================================== */
+
+/* ---------- 1. ЕРӨНХИЙ ТОХИРГОО ---------- */
+
+/* Бүх элементийн анхдагч зайг арилгаж, width-д padding/border-ийг оруулна */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #f4f6fb;
+  color: #1f2430;
+  min-height: 100vh;
+  /* хуудас дэлгэцээс богино байсан ч дэвсгэр бүтэн харагдана */
+}
+
+
+/* ---------- 2. ДЭЭД ХЭСЭГ ---------- */
+
+header {
+  text-align: center;
+  padding: 32px 16px 20px;
+  background: #e3350d;
+  color: #fff;
+}
+
+header h1 {
+  font-size: 2.4rem;
+}
+
+.subtitle {
+  opacity: 0.9;
+  margin: 4px 0 18px;
+}
+
+/* opacity → бага зэрэг бүдэг */
+
+/* Flexbox: input болон товчийг нэг мөрөнд зэрэгцүүлнэ */
+.search {
+  display: flex;
+  gap: 8px;
+  max-width: 460px;
+  margin: 0 auto;
+  /* хэвтээ чиглэлд голлуулна */
+}
+
+.search input {
+  flex: 1;
+  /* үлдсэн бүх зайг input эзэлнэ */
+  padding: 12px 18px;
+  border: none;
+  border-radius: 999px;
+  /* капсул хэлбэр */
+  font-size: 1rem;
+  outline: none;
+  /* дарахад гарах цэнхэр хүрээг арилгана */
+}
+
+.search button,
+.load-more {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 999px;
+  background: #ffcb05;
+  /* Покемоны шар өнгө */
+  color: #2a2a2a;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.search button:hover,
+.load-more:hover {
+  transform: scale(1.05);
+}
+
+/* хулгана очиход бага зэрэг томорно */
+
+/* Төрлийн товчнууд олон мөрөнд шилжиж болно (flex-wrap) */
+.type-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  max-width: 760px;
+  margin: 16px auto 0;
+}
+
+.type-btn {
+  padding: 5px 12px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.85rem;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+/* Идэвхтэй (сонгогдсон) төрлийн товч */
+.type-btn.active {
+  opacity: 1;
+  border-color: #fff;
+}
+
+
+/* ---------- 3. ПОКЕМОНЫ ТӨРЛИЙН ӨНГӨ ---------- */
+/* JS нь элементэд "type-fire" гэх мэт класс нэмнэ → тохирох өнгө авна.
+   Нэг загварыг олон газар (товч, шошго, modal) дахин ашиглаж байгаа нь давуу тал */
+.type-all {
+  background: #555;
+}
+
+.type-normal {
+  background: #a8a77a;
+}
+
+.type-fire {
+  background: #ee8130;
+}
+
+.type-water {
+  background: #6390f0;
+}
+
+.type-grass {
+  background: #7ac74c;
+}
+
+.type-electric {
+  background: #f7d02c;
+}
+
+.type-ice {
+  background: #96d9d6;
+}
+
+.type-fighting {
+  background: #c22e28;
+}
+
+.type-poison {
+  background: #a33ea1;
+}
+
+.type-ground {
+  background: #e2bf65;
+}
+
+.type-flying {
+  background: #a98ff3;
+}
+
+.type-psychic {
+  background: #f95587;
+}
+
+.type-bug {
+  background: #a6b91a;
+}
+
+.type-rock {
+  background: #b6a136;
+}
+
+.type-ghost {
+  background: #735797;
+}
+
+.type-dragon {
+  background: #6f35fc;
+}
+
+.type-dark {
+  background: #705746;
+}
+
+.type-steel {
+  background: #b7b7ce;
+}
+
+.type-fairy {
+  background: #d685ad;
+}
+
+
+/* ---------- 4. ҮНДСЭН ХЭСЭГ, GRID ---------- */
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+h2 {
+  margin-bottom: 8px;
+}
+
+/* min-height → мессеж байхгүй үед ч зай хадгалж, контент үсрэхгүй */
+.status {
+  color: #7a8194;
+  min-height: 22px;
+  margin-bottom: 12px;
+}
+
+.status.error {
+  color: #e3350d;
+}
+
+/* Багана бүр хамгийн багадаа 150px; дэлгэцийн хэмжээнд автоматаар тохирно */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+
+/* ---------- 5. КАРТ ---------- */
+
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  /* зөөлөн сүүдэр */
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: fadeIn 0.4s ease both;
+  /* доорх @keyframes-ийг ажиллуулна */
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  /* дөрвөлжин → бүх зураг ижил хэмжээтэй */
+  object-fit: contain;
+  /* зургийг тайралгүй бүтнээр нь харуулна */
+  background: #f1f3f8;
+  border-radius: 12px;
+}
+
+.card .number {
+  color: #7a8194;
+  font-size: 0.8rem;
+  margin-top: 8px;
+}
+
+.card .name {
+  font-weight: 700;
+  text-transform: capitalize;
+  /* "pikachu" → "Pikachu" (эхний үсгийг томруулна) */
+}
+
+/* Хуудас ачаалахад картууд доороос дээш зөөлөн гарч ирнэ */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.more-wrap {
+  text-align: center;
+  margin-top: 28px;
+}
+
+.load-more:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* ачаалж байх үед идэвхгүй */
+
+
+/* ---------- 6. MODAL ---------- */
+
+/* Бүтэн дэлгэцийг бүрхсэн бараан давхарга */
+.modal {
+  position: fixed;
+  /* гүйлгэсэн ч байрандаа үлдэнэ */
+  inset: 0;
+  /* top/right/bottom/left = 0 */
+  display: flex;
+  align-items: center;
+  /* босоо голлуулах */
+  justify-content: center;
+  /* хэвтээ голлуулах */
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 100;
+  /* бусад бүх элементийн дээр харагдана */
+}
+
+.modal-box {
+  position: relative;
+  /* .close товчийг үүнтэй харьцуулж байрлуулна */
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  /* дэлгэцийн өндрийн 90% */
+  overflow-y: auto;
+  /* урт бол дотроо гүйлгэгдэнэ */
+  background: #ffffff;
+  border-radius: 20px;
+  animation: fadeIn 0.25s ease;
+}
+
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  z-index: 1;
+  /* өнгөт толгойн дээр харагдана */
+}
+
+/* Modal-ын өнгөт дээд хэсэг — өнгийг нь type-* класс өгнө */
+.modal-top {
+  text-align: center;
+  padding: 24px 20px 12px;
+  color: #fff;
+  border-radius: 20px 20px 0 0;
+  /* зөвхөн дээд хоёр булан дугуй */
+}
+
+.modal-top img {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+}
+
+.modal-top h3 {
+  font-size: 1.6rem;
+  text-transform: capitalize;
+}
+
+.modal-content {
+  padding: 18px 22px 24px;
+}
+
+.modal-content h4 {
+  margin: 18px 0 8px;
+}
+
+/* Төрлийн шошго */
+.tag {
+  display: inline-block;
+  padding: 3px 12px;
+  margin: 2px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Өндөр, жин гэх мэт 3 баганатай мэдээлэл */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  text-align: center;
+}
+
+.facts div {
+  background: #f4f6fb;
+  border-radius: 10px;
+  padding: 8px;
+  font-size: 0.8rem;
+  color: #7a8194;
+}
+
+.facts strong {
+  display: block;
+  color: #1f2430;
+  font-size: 1rem;
+}
+
+/* ---------- 7. STAT (ЧАДВАРЫН) БАГАНА ---------- */
+
+/* Нэг мөр: нэр | баганa | тоо — grid ашиглан 3 хэсэгт хуваана */
+.stat {
+  display: grid;
+  grid-template-columns: 90px 1fr 36px;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+.stat-bar {
+  height: 8px;
+  background: #e6e9f2;
+  border-radius: 999px;
+  overflow: hidden;
+  /* дотор талын өнгөт хэсэг булангаас гарахгүй */
+}
+
+/* Өнгөт хэсгийн өргөнийг JS style.width = "60%" гэж тохируулна */
+.stat-fill {
+  height: 100%;
+  background: #e3350d;
+  border-radius: 999px;
+}
+
+/* ---------- 8. ХУВЬСАЛ (evolution) ---------- */
+
+.evolution {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.evo {
+  text-align: center;
+  font-size: 0.8rem;
+  text-transform: capitalize;
+}
+
+.evo img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+}
+
+.arrow {
+  color: #7a8194;
+  font-size: 1.2rem;
+}
+
+.flavor {
+  color: #7a8194;
+  line-height: 1.6;
+  margin-top: 12px;
+  font-style: italic;
+}
+
+
+/* ---------- 9. ТУСЛАХ КЛАСС, FOOTER ---------- */
+
+/* JS classList.add("hidden") → нуух, classList.remove("hidden") → харуулах */
+.hidden {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 28px;
+  color: #7a8194;
+  font-size: 0.85rem;
+}
+
+footer a {
+  color: #7a8194;
+}
+
+/* Жижиг дэлгэц (утас) дээр хэмжээг багасгана */
+@media (max-width: 520px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+  }
+
+  .modal-top img {
+    width: 140px;
+    height: 140px;
+  }
+}
