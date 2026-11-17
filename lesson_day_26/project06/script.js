@@ -12,7 +12,7 @@ const statusEl = document.getElementById("status");
 const loadBtn = document.getElementById("load-more");
 const modal = document.getElementById("modal");
 const modalClose = document.getElementById("modal-close");
-const modalBody = document.getElementById("modalBody");
+const modalBody = document.getElementById("modal-body");
 
 const TYPES = [
     "normal", "fire", "water", "grass", "electric", "ice", "fighting", "poison", "ground", "flying", "psychic", "bug", "rock", "ghost", "dragon", "dark", "steel", "dairy"
@@ -90,7 +90,7 @@ async function loadAll(append = false) {
         console.log(list);
 
         renderCards(list);
-        
+
     } catch (error) {
         statusEl.textContent = "Error:" + error.message;
     } finally {
@@ -121,40 +121,166 @@ async function loadType(type) {
     setStatus("Loading...");
     loadBtn.classList.add("hidden");
 
-    try{
+    try {
         const data = await fetchJSON(`${API}/type/${type}`);
 
-        state.typeList = data.pokemon.map((item)=> ({
+        state.typeList = data.pokemon.map((item) => ({
             name: item.pokemon.name, id: getIdfromUrl(item.pokemon.url)
         })).filter((p) => p.id <= MAX_ID);
-        
+
         state.offset = 0;
         setStatus(`${state.typeList.length} found pokemons.`);
         showNextTypePafe();
 
-    }catch(error){
+    } catch (error) {
         setStatus("Error:" + error.message, true);
     }
 
-    
+
 };
 
-typeFilters.addEventListener("click", ()=> {
+typeFilters.addEventListener("click", () => {
     const btn = event.target.closest(".type-btn");
-    if(!btn) return;
+    if (!btn) return;
 
     document.querySelectorAll(".type-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
 
     state.type = btn.dataset.type;
-    state.type === "all" ? loadAll(): loadType(state.type);
+    state.type === "all" ? loadAll() : loadType(state.type);
 });
 
-function showNextTypePafe(){
+function showNextTypePafe() {
     const page = state.typeList.slice(state.offset, state.offset + PAGE_SIZE);
     renderCards(page);
 }
 
+async function openDetails(idOrName) {
+    modal.classList.remove("hidden");
+    document.body.style.overflow = "hidden";
+    modalBody.innerHTML = `<pclass="status" style="padding:24px"> Loading </p>`;
+
+    try {
+        const pokemon = await fetchJSON(`${API}/pokemon/${idOrName}`)
+        renderDetails(pokemon);
+
+        const species = await fetchJSON(pokemon.species.url);
+        const entry = species.flavor_text_entries.find((e) => e.language.name === "en");
+        if (entry) {
+            document.getElementById("flavor").textContent = entry.flavor_text;
+        }
+
+        const evolution = await fetchJSON(species.evolution_chain.url);
+        // renderEvolution
+        renderEvolution(evolution.chain);
+    } catch (error) {
+        modalBody.innerHTML = `<p class="status error" style="padding: 24px">${error.message}</p>`;
+        console.log(error);
+        
+    }
+}
+
+
+
+function renderDetails(p) {
+    const mainType = p.types[0].type.name;
+
+    const typeTags = p.types.map((t) => `
+        <span class="tag type-${t.type.name}">
+            ${t.type.name}
+        </span>
+    `).join("");
+
+    const stats = p.stats.map((s) => `
+        <div class="stat">
+            <span>${s.stat.name}</span>
+
+            <div class="stat-bar">
+                <div class="stat-fill"
+                    style="width: ${(s.base_stat / 255) * 100}%">
+                </div>
+            </div>
+
+            <b>${s.base_stat}</b>
+        </div>
+    `).join("");
+
+    modalBody.innerHTML = `
+        <div class="modal-top type-${mainType}">
+            <img src="${IMG_URL}${p.id}.png" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <div>${formatNumber(p.id)}</div>
+            <div>${typeTags}</div>
+        </div>
+
+        <div class="modal-content">
+            <div class="facts">
+                <div>Height <b>${p.height / 10} m</b></div>
+                <div>Weight <b>${p.weight / 10} kg</b></div>
+                <div>Skills <b>${p.abilities.length}</b></div>
+            </div>
+
+            <p id="flavor" class="flavor"></p>
+
+            <h4>Base Stats</h4>
+            <div class="modal-stats">
+                ${stats}
+            </div>
+
+            <h4>Evolution</h4>
+            <div id="evolution" class="evolution">
+                Loading...
+            </div>
+        </div>
+    `;
+}
+
+function flattenChain(node, result = []){
+    result.push({name:node.species.name, id:getIdfromUrl(node.species.url)});
+    node.evolves_to.forEach((next) => flattenChain(next, result));
+    return result;
+}
+
+function renderEvolution(chain){
+    const list = flattenChain(chain);
+    const box = document.getElementById("evolution");
+    if(list.lenght === 1){
+        box.textContent = "No Evolution for this pokemon.";
+        return;
+    }
+
+    box.innerHTML = list.map((p,i) => `
+    ${i > 0 ? "<span class=`arrow`>-></span>" : ""}
+    <div class="evo" data-id="${p.id}">
+    <img src="${IMG_URL}${p.id}.png" alt="${p.id}">
+    <div<${p.name}</div>
+    </div>
+    `).join("");
+}
+
+grid.addEventListener("click", (event) => {
+    const card = event.target.closest(".card");
+    if(card){
+        openDetails(card.dataset.id);
+    }
+});
+
+
+modalClose.addEventListener("click", (event) => {
+    modal.classList.add("hidden");
+    document.body.style.overflow = "";
+});
+
+
+input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        const query = searchInput.value.trim().toLowerCase();
+
+        if (query === "") return;
+
+        openDetails(query);
+    }
+});
 
 createTypeButton();
 loadAll();
