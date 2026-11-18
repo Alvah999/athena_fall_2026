@@ -16,3 +16,37 @@
 //          li үүсгэж, нэрийг нь бичиж, доор нь <small>-д имэйл, хотыг харуул
 //          #list-д appendChild хий
 // 3. Хуудас нээгдэхэд getUsers() дууд.
+let total = document.getElementById("total");
+let list = document.getElementById("list");
+
+async function getUsers() {
+    try {
+        let response = await fetch("https://jsonplaceholder.typicode.com/users");
+
+        if (!response.ok) {
+            throw new Error("Error with API");
+        }
+
+        let data = await response.json();
+        console.log(data);
+
+        let users = data;
+
+        total.textContent = users.length;
+
+        users.forEach(user => {
+            let li = document.createElement("li");
+            li.innerHTML = `
+           <small>${user.email}</small>
+           <small>${user.address.city}</small>
+           `;
+           list.appendChild(li);
+        });
+
+    } catch (error) {
+        console.log(error);
+
+    }
+};
+
+getUsers();

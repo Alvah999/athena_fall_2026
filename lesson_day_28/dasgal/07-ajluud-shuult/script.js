@@ -19,3 +19,6 @@
 //        "todo" → todos.filter((t) => !t.completed)
 //        "all"  → todos
 //      - render(шүүсэн массив)
+const info = document.getElementById("info");
+const list = document.getElementById("list");
+

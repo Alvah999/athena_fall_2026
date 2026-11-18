@@ -19,3 +19,44 @@
 //      - json → #result-д зураг, нэр, өндөр, жинг харуул
 //      - catch дотор: #result-д алдааны мессежийг "error" класстай харуул
 // 4. Хайж байх үед #result-д "Хайж байна..." гэж харуул.
+const result = document.getElementById("result");
+const nameInput = document.getElementById("name-input");
+const form = document.getElementById("form");
+
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const name = nameInput.value.trim().toLowerCase();
+    if (nameInput === "") return;
+    pokemon(name);
+});
+
+
+
+async function pokemon(name) {
+    result.textContent = "Loading...";
+
+    try {
+        let response = await fetch(
+            `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}`
+    );
+
+        if (!response.ok) {
+            throw new Error("Error with API");
+        }
+
+        const data = await response.json();
+
+        result.innerHTML = `
+        <img src="${data.sprites.front_default}" alt="${data.name}">
+        <h2>${data.name}</h2>
+        <p>${data.height}</p>
+        <p>${data.weight}</p>
+        `;
+
+
+    } catch (error) {
+        result.innerHTML = `
+            <p class="error">${error.message}</p>
+        
+    `};
+};
