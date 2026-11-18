@@ -21,4 +21,18 @@
 //      - render(шүүсэн массив)
 const info = document.getElementById("info");
 const list = document.getElementById("list");
+const filters = document.querySelectorAll(".filters");
 
+let todos = [];
+function render(items) {
+    list.innerHTML = "";
+    items.forEach(element => {
+        let li = document.createElement("li");
+        li.textContent = `${items.completed ? "done" : "Not done"} ${items.title}`;
+
+        if(items.completed) {
+            li.classList.add("done");
+        }
+        list.appendChild(li);
+    });
+}
