@@ -21,18 +21,78 @@
 //      - render(шүүсэн массив)
 const info = document.getElementById("info");
 const list = document.getElementById("list");
-const filters = document.querySelectorAll(".filters");
+const buttons = document.querySelectorAll(".filters button");
+const inputSearch = document.getElementById("input-search");
+
 
 let todos = [];
+
 function render(items) {
     list.innerHTML = "";
-    items.forEach(element => {
-        let li = document.createElement("li");
-        li.textContent = `${items.completed ? "done" : "Not done"} ${items.title}`;
 
-        if(items.completed) {
+    items.forEach((todo) => {
+        const li = document.createElement("li");
+
+        li.textContent = (todo.completed ? "✅ " : "⬜ ") + todo.title;
+
+        if (todo.completed) {
             li.classList.add("done");
         }
+
         list.appendChild(li);
     });
+
+    info.textContent = `${items.length} ажил харагдаж байна`;
 }
+
+async function getTodos() {
+    try {
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/todos"
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch todos");
+        }
+
+        todos = await response.json();
+
+        render(todos);
+    } catch (error) {
+        info.textContent = "Мэдээлэл авахад алдаа гарлаа";
+        console.error(error);
+    }
+}
+
+buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+
+        buttons.forEach((btn) => {
+            btn.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+
+        if (filter === "done") {
+            render(todos.filter((t) => t.completed));
+        } else if (filter === "todo") {
+            render(todos.filter((t) => !t.completed));
+        } else {
+            render(todos);
+        }
+
+    });
+});
+
+inputSearch.addEventListener("input", () => {
+    const keyword = inputSearch.value.trim().toLowerCase();
+
+    const filtered = todos.filter((todo) =>
+        todo.title.toLowerCase().includes(keyword)
+    );
+    render(filtered);
+})
+
+getTodos();

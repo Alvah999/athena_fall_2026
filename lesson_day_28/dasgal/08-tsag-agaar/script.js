@@ -16,3 +16,66 @@
 //      - try: fetch → json → #temp-д температур (°C), #info-д салхины хурд
 //      - catch: #info-д алдааны мессеж
 //      - finally: товчийг буцааж идэвхжүүл (btn.disabled = false)
+
+const city = document.getElementById("city");
+const btn = document.getElementById("btn");
+const temp = document.getElementById("temp");
+const info = document.getElementById("info");
+
+btn.addEventListener("click", () => {
+    const selected = city.options[city.selectedIndex];
+
+
+    const lat = selected.dataset.lat;
+    const lon = selected.dataset.lon;
+
+    getWeather(lat, lon);
+
+});
+
+async function getWeather(lat, lon) {
+
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,wind_speed_10m`;
+
+    btn.disabled = true;
+    info.textContent = `Loading...`;
+
+    try {
+        const response = await fetch(url);
+        if (!response.ok) {
+            throw new Error("Couldn't fetch");
+        }
+
+        const weather = await response.json();
+
+        temp.textContent = `Temp: ${Math.round(weather.current.temperature_2m)}°C`;
+
+        info.textContent = `Wind speed: ${weather.current.wind_speed_10m}°C`;
+       
+    } catch (error) {
+        info.textContent = error.message;
+    } finally {
+        btn.disabled = false;
+    }
+
+};
+
+function loadSelectedCity() {
+    const selected = city.options[city.selectedIndex];
+
+    const lat = selected.dataset.lat;
+    const lon = selected.dataset.lon;
+
+    getWeather(lat, lon);
+}
+
+btn.addEventListener("click", loadSelectedCity);
+
+city.addEventListener("change", loadSelectedCity);
+
+getWeather(lat, lon);
+
+
+
+
+

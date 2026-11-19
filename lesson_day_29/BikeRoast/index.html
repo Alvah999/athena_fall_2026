@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIKE ROAST | Is Your Bike Trash?</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+        <a href="#" class="logo">
+            BIKE<span>ROAST.</span>
+        </a>
+
+        <nav>
+            <a href="#bikes">THE GARAGE</a>
+            <a href="#compare">BIKE BATTLE</a>
+        </nav>
+
+        <span class="nav-tag">NO MERCY. JUST DATA.</span>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="eyebrow">
+                THE UNOFFICIAL MOTORCYCLE JUDGMENT ZONE
+            </span>
+
+            <h1>
+                IS YOUR<br>
+                BIKE <span>TRASH?</span>
+            </h1>
+
+            <p>
+                Real motorcycle inspection statistics.
+                Absolutely unnecessary judgment.
+                Find out whether your bike is a legend
+                or your mechanic's retirement plan.
+            </p>
+
+            <a href="#bikes" class="primary-btn">
+                JUDGE MY BIKE ↗
+            </a>
+        </div>
+
+        <div class="hero-art">
+            <div class="hero-circle"></div>
+            <div class="hero-emoji">🏍️</div>
+            <div class="hero-sticker">100% UNFILTERED*</div>
+        </div>
+
+        <span class="hero-bottom">
+            *THE DATA IS REAL. THE INSULTS ARE PERSONAL.
+        </span>
+    </section>
+
+    <!-- GARAGE -->
+    <section id="bikes" class="section garage">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">01 / EXPLORE</span>
+                <h2>THE <span>GARAGE.</span></h2>
+                <p>Find your motorcycle brand. Prepare emotionally.</p>
+            </div>
+
+            <div class="section-number">01</div>
+        </div>
+
+        <!-- SEARCH AND SORT -->
+        <div class="toolbar">
+            <div class="search-box">
+                <span>⌕</span>
+
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Search motorcycle brands..."
+                    autocomplete="off"
+                    aria-label="Search motorcycle brands"
+                >
+            </div>
+
+            <select id="sort" aria-label="Sort motorcycle brands">
+                <option value="default">DEFAULT ORDER</option>
+                <option value="high">BEST PASS RATE</option>
+                <option value="low">WORST PASS RATE</option>
+                <option value="name">NAME A–Z</option>
+            </select>
+        </div>
+
+        <p id="status" class="status" role="status">
+            Loading the garage...
+        </p>
+
+        <!-- JAVASCRIPT WILL INSERT CARDS -->
+        <div id="grid" class="bike-grid"></div>
+
+        <button id="load-more" class="outline-btn hidden">
+            LOAD MORE BIKES ↓
+        </button>
+
+    </section>
+
+    <!-- BIKE BATTLE -->
+    <section id="compare" class="section battle">
+
+        <div class="section-heading">
+            <div>
+                <span class="eyebrow">02 / HEAD TO HEAD</span>
+                <h2>BIKE <span>BATTLE.</span></h2>
+                <p>Two brands enter. One gets roasted.</p>
+            </div>
+
+            <div class="section-number">02</div>
+        </div>
+
+        <div class="battle-box">
+
+            <div class="battle-select">
+                <label for="bike-one">CHALLENGER 01</label>
+
+                <select id="bike-one">
+                    <option value="">Choose a brand</option>
+                </select>
+            </div>
+
+            <div class="versus">VS</div>
+
+            <div class="battle-select">
+                <label for="bike-two">CHALLENGER 02</label>
+
+                <select id="bike-two">
+                    <option value="">Choose a brand</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button id="compare-btn" class="primary-btn compare-btn">
+            START THE BATTLE ⚡
+        </button>
+
+        <div
+            id="compare-result"
+            class="compare-result hidden"
+            aria-live="polite"
+        ></div>
+
+    </section>
+
+    <!-- ROAST MODAL -->
+    <div id="modal" class="modal hidden">
+
+        <div class="modal-overlay"></div>
+
+        <div
+            class="modal-card"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Motorcycle reliability details"
+        >
+            <button
+                id="modal-close"
+                class="close-btn"
+                aria-label="Close modal"
+            >
+                ×
+            </button>
+
+            <div id="modal-body"></div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-logo">
+            BIKE<span>ROAST.</span>
+        </div>
+
+        <p>
+            Built with caffeine, questionable humor,
+            and motorcycle inspection data.
+        </p>
+
+        <p class="disclaimer">
+            Statistics sourced from
+            <a
+                href="https://bikereliability.co.uk/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Bike Reliability
+            </a>.
+
+            MOT pass rates are not a complete measure of reliability.
+            Roasts are for entertainment only.
+        </p>
+
+        <span>© 2026 BIKE ROAST</span>
+
+    </footer>
+
+</body>
+</html>

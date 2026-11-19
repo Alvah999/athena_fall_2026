@@ -18,6 +18,26 @@
 // 3. Хуудас нээгдэхэд getUsers() дууд.
 let total = document.getElementById("total");
 let list = document.getElementById("list");
+let buttonA = document.getElementById("Asort");
+let buttonZ = document.getElementById("Zsort");
+
+
+let users = [];
+
+function render() {
+    list.innerHTML = "";
+
+    users.forEach(user => {
+        let li = document.createElement("li");
+        li.innerHTML = `
+
+           <small>${user.name}</small>
+           <small>${user.email}</small>
+           <small>${user.address.city}</small>
+           `;
+        list.appendChild(li);
+    });
+}
 
 async function getUsers() {
     try {
@@ -27,26 +47,35 @@ async function getUsers() {
             throw new Error("Error with API");
         }
 
-        let data = await response.json();
-        console.log(data);
-
-        let users = data;
+        users = await response.json();
 
         total.textContent = users.length;
 
-        users.forEach(user => {
-            let li = document.createElement("li");
-            li.innerHTML = `
-           <small>${user.email}</small>
-           <small>${user.address.city}</small>
-           `;
-           list.appendChild(li);
-        });
+        users.sort((a, b) => a.name.localeCompare(b.name));
+        render();
+
 
     } catch (error) {
         console.log(error);
 
     }
 };
+
+buttonA.addEventListener("click", () => {
+    users.sort((a, b) =>
+        a.name.localeCompare(b.name));
+
+
+    render();
+});
+buttonZ.addEventListener("click", () => {
+    users.sort((a, b) =>
+        b.name.localeCompare(a.name));
+
+
+    render();
+
+});
+
 
 getUsers();

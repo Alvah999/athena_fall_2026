@@ -1,62 +1,111 @@
-// Дасгал 6: Покемон хайх (input + алдаа шалгах)
-// ------------------------------------------
-// API: https://pokeapi.co/api/v2/pokemon/{нэр}
-//      жишээ: https://pokeapi.co/api/v2/pokemon/pikachu
-// Хариу (товчилсон):
-// { "name": "pikachu", "height": 4, "weight": 60,
-//   "sprites": { "front_default": "https://...png" } }
-//
-// Олдохгүй нэр бичвэл сервер 404 алдаа буцаана.
-//
-// 1. #form, #name-input, #result элементүүдийг ол.
-// 2. Форм "submit" дээр:
-//      - preventDefault()
-//      - input-ийн утгыг аваад .trim().toLowerCase() хий (API жижиг үсэг хүлээдэг)
-//      - хоосон бол return
-// 3. try { ... } catch (error) { ... } ашигла:
-//      - fetch хий
-//      - response.ok false бол throw new Error("Покемон олдсонгүй")
-//      - json → #result-д зураг, нэр, өндөр, жинг харуул
-//      - catch дотор: #result-д алдааны мессежийг "error" класстай харуул
-// 4. Хайж байх үед #result-д "Хайж байна..." гэж харуул.
+
 const result = document.getElementById("result");
 const nameInput = document.getElementById("name-input");
 const form = document.getElementById("form");
+const suggestions = document.getElementById("suggestions");
 
-form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = nameInput.value.trim().toLowerCase();
-    if (nameInput === "") return;
-    pokemon(name);
-});
+let pokemons = [];
 
-
-
-async function pokemon(name) {
-    result.textContent = "Loading...";
-
+// 1. Fetch Pokemon names
+async function getPokemons() {
     try {
-        let response = await fetch(
-            `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}`
-    );
+        const response = await fetch(
+            "https://pokeapi.co/api/v2/pokemon?limit=1302"
+        );
 
         if (!response.ok) {
-            throw new Error("Error with API");
+            throw new Error("Pokémon list failed to load");
         }
 
         const data = await response.json();
 
-        result.innerHTML = `
-        <img src="${data.sprites.front_default}" alt="${data.name}">
-        <h2>${data.name}</h2>
-        <p>${data.height}</p>
-        <p>${data.weight}</p>
-        `;
+        pokemons = data.results;
 
+    } catch (error) {
+        result.textContent = error.message;
+    }
+}
+
+// 2. Fetch one Pokemon's details
+async function pokemon(name) {
+    result.textContent = "Хайж байна...";
+
+    try {
+        const response = await fetch(
+            `https://pokeapi.co/api/v2/pokemon/${encodeURIComponent(name)}`
+        );
+
+        if (!response.ok) {
+            throw new Error("Покемон олдсонгүй");
+        }
+
+        const data = await response.json();
+
+        const types = data.types
+            .map((item) => item.type.name)
+            .join(", ");
+
+        const abilities = data.abilities
+            .map((item) => item.ability.name)
+            .join(", ");
+
+        result.innerHTML = `
+            <img src="${data.sprites.front_default}" alt="${data.name}">
+            <h2>Name: ${data.name}</h2>
+            <p>Height: ${data.height}</p>
+            <p>Weight: ${data.weight}</p>
+            <p>Type: ${types}</p>
+            <p>Abilities: ${abilities}</p>
+        `;
 
     } catch (error) {
         result.innerHTML = `
             <p class="error">${error.message}</p>
-        
-    `};
-};
+        `;
+    }
+}
+
+// 3. Live search
+nameInput.addEventListener("input", () => {
+    const keyword = nameInput.value.trim().toLowerCase();
+
+    suggestions.innerHTML = "";
+
+    if (keyword === "") {
+        result.innerHTML = "";
+        return;
+    }
+
+    const filtered = pokemons.filter((p) =>
+        p.name.includes(keyword)
+    );
+
+    filtered.slice(0, 10).forEach((p) => {
+        const li = document.createElement("li");
+
+        li.textContent = p.name;
+
+        li.addEventListener("click", () => {
+            nameInput.value = p.name;
+            suggestions.innerHTML = "";
+            pokemon(p.name);
+        });
+
+        suggestions.appendChild(li);
+    });
+});
+
+// 4. Search button
+form.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const name = nameInput.value.trim().toLowerCase();
+
+    if (name === "") return;
+
+    suggestions.innerHTML = "";
+    pokemon(name);
+});
+
+// 5. Load names on page opening
+getPokemons();
