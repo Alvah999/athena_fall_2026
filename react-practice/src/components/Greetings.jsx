@@ -1,9 +1,9 @@
 function Greetings(){
+    const user = {
+        name: "Aka"
+    }
     return(
-        <h2>Hi, React Baby.</h2>
-
-
-        
+        <h3>Hi, {user.name}</h3>
     )
     
 }
