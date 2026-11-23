@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+  @theme {
+  --color-paper: #f7ece1;
+  --color-surface: #fffaf4;
+  --color-ink: #2e211b;
+  --color-muted: #8a7266;
+  --color-accent: #a3364d;
+  --color-heart: #e0525f;
+
+  --font-display: "Unbounded", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+}
+
+body {
+  @apply bg-paper font-sans text-ink;
+}
