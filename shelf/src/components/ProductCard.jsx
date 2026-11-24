@@ -1,12 +1,17 @@
 import React from 'react'
 import {CiHeart } from "react-icons/ci";
+import {FaHeart } from "react-icons/fa";
 
-const ProductCard = ({product}) => {
+const ProductCard = ({product, isWished, inCart, onToggleWish, onAddToCart}) => {
   return (
     <div className='flex flex-col'>
       <div className='relative rounded-2x bg-surface p-6 '>
-        <div className='mx-auto flex aspect-square w-4/5 items-center justify-center rounded-b-full text-7xl' style={{backgroundColor:product.color}}>{product.emoji}</div>
-        <button className='absolute top-3 right-4 text-2xl text-muted'><CiHeart/></button>
+       <img src={product.images[0]} alt="product.title" />
+        <button onClick={() => onToggleWish(product)} className='absolute top-3 right-4 text-2xl text-muted'>
+          {
+            isWished ? <FaHeart /> : <CiHeart /> 
+          }
+          </button>
       </div>
       <div className='mt-3 flex items-start justify-between gap-3 '>
         <h3 className='font-semibold'>{product.title}
@@ -22,7 +27,8 @@ const ProductCard = ({product}) => {
         <p className='text-sm'>Stock:{product.stock}</p>
         <p className='tetx-sm pb-0.5'>Rating:{product.rating}</p>
       </div>
-      <button className='mt-auto w-full rounded-full bg-accent py-2 font-semibold text-white hover:bg-ink'>Add to cart</button>
+      <button onClick={() => onAddToCart(product)} disabled={product.stock === 0} className='mt-auto w-full rounded-full bg-accent py-2 font-semibold text-white hover:bg-ink'>Add to cart</button>
+      {inCart ? "In cart🛍️" : "Add to cart"}
     </div>
   )
 }
