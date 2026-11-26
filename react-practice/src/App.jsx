@@ -1,3 +1,4 @@
+import "./App.css";
 import Greetings from "./components/Greetings";
 import Header from "./components/header";
 import Footer from "./components/footer";
@@ -5,13 +6,17 @@ import ProductCard from "./components/productCard";
 import ProductList from "./components/ProductList";
 import Card from "./components/Card";
 import LikeButton from "./components/LikeButton";
+import NameInput from "./components/NameInput";
+import MiniToDo from "./components/MiniToDo";
 
 function App() {
   return (
     <>
       <Header />
 
-      <main>
+      <main className="app-content"
+>
+
         <Greetings />
 
         <ProductCard
@@ -52,6 +57,10 @@ function App() {
         <LikeButton/>
         <LikeButton/>
         <LikeButton/>
+<br />
+        <NameInput/>
+
+        <MiniToDo/>
       </main>
 
       <Footer />
