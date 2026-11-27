@@ -1,12 +1,14 @@
 import { useState } from "react";
 
-
- function LikeButton(){
-    const [liked, setliked] = useState(false);
-
+function LikeButton(){
+    const [liked, setLiked] = useState(false)
     return(
-        <button onClick={() => setliked(!liked)}>{liked ? "❤️ Liked" : "🤍 Like"}</button>
-    );
- }
+        <div>
+            <button onClick={() => setLiked(!liked)} style={{color:liked ? 'red' : 'black'}}>
+            {liked ? '❤️' : '🤍'} 
+            </button>
+        </div>
+    )
+}
 
- export default LikeButton
+export default LikeButton

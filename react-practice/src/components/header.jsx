@@ -1,11 +1,14 @@
-function header({title}){
+function Header({title = "React"}){
     return(
-    <header>
+        <header>
+            <h1>{title}</h1>
             <nav>
-        <a href="#">Home</a> | <a href="#">About</a> | <a href="#">Contact</a>
-    </nav>
-    </header>
+                <a href="#">Home</a>|
+                <a href="#">About</a>|
+                <a href="#">Contact</a>
+            </nav>
+        </header>
     )
 }
-export default header;
 
+export default Header;

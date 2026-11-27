@@ -1,6 +1,6 @@
-function footer({author}){
+function Footer({author}){
     return(
         <footer>© 2026 {author}</footer>
     )
 }
-export default footer;
+export default  Footer;

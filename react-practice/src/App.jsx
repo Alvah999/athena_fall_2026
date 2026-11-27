@@ -1,3 +1,4 @@
+import "./App.css";
 import Greetings from "./components/Greetings";
 import Header from "./components/header";
 import Footer from "./components/footer";
@@ -5,13 +6,18 @@ import ProductCard from "./components/productCard";
 import ProductList from "./components/ProductList";
 import Card from "./components/Card";
 import LikeButton from "./components/LikeButton";
+import NameInput from "./components/NameInput";
+import MiniToDo from "./components/MiniToDo";
 
 function App() {
   return (
     <>
       <Header />
 
-      <main>
+      <main className="app-content">
+
+        <Greetings/>
+        <Greetings />
         <Greetings />
 
         <ProductCard
@@ -32,7 +38,7 @@ function App() {
           image="https://picsum.photos/202"
         />
 
-        <ProductList/>
+        <ProductList />
 
         <Card title="Profile">
           <p>Frontend Develeoper</p>
@@ -49,9 +55,13 @@ function App() {
           <button>Collab</button>
         </Card>
 
-        <LikeButton/>
-        <LikeButton/>
-        <LikeButton/>
+        <LikeButton />
+        <LikeButton />
+        <LikeButton />
+        <br />
+        <NameInput />
+
+        <MiniToDo />
       </main>
 
       <Footer />
