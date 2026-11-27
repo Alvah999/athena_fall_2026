@@ -1,11 +1,6 @@
 function Greetings(){
-    const user = {
-        name: "Aka"
-    }
-    return(
-        <h3>Hi, {user.name}</h3>
-    )
-    
+    <div>
+        <h2>Hi, React</h2>
+    </div>
 }
-
-export default Greetings;
+export default Greetings
