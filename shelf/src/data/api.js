@@ -19,3 +19,9 @@ export async function getProductsByCategory(slug) {
     return data.products;
 }
 
+export async function getProduct(id) {
+    const response = await fetch(`${API_URL}/${id}`)
+    if(!response.ok) return null;
+    return response.json();
+}
+

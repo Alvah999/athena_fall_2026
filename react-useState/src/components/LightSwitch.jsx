@@ -6,12 +6,12 @@ function LightSwitch() {
   return (
     <button
       onClick={() => setOn((previous) => !previous)}
-      style={{
+      style={{width:80, height:60,margin:" 0 auto",
         backgroundColor: isOn ? "yellow" : "black",
         color: isOn ? "black" : "white",
       }}
     >
-      {isOn ? "Turn off" : "Turn on"}
+      {isOn ? "🌑" : "💡"}
     </button>
   );
 }

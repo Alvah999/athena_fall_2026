@@ -3,7 +3,7 @@ import React from 'react'
 export const CategoryFilter = ({categories, active, onSelect}) => {
     function chipClass (slug){
         const color = active === slug ? "bg-ink text-paper" : "bg-surface text-ink hover:bg-ink/10"
-        return ` rounded-full px-4 py-1.5 text-sm font-semibold ${color}`;
+        return `shrink-0 rounded-full px-4 py-1.5 text-sm font-semibold ${color}`;
     }
     return (
 

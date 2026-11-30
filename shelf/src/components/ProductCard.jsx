@@ -1,12 +1,14 @@
 import React from 'react'
 import {CiHeart } from "react-icons/ci";
 import {FaHeart } from "react-icons/fa";
+import { Link } from 'react-router';
 
 const ProductCard = ({product, isWished, inCart, onToggleWish, onAddToCart}) => {
   return (
     <div className='flex flex-col'>
       <div className='relative rounded-2x bg-surface p-6 '>
-       <img src={product.images[0]} alt="product.title" />
+        <Link to={`product/${product.id}`}><img src={product.images[0]} alt="product.title" /></Link>
+       
         <button onClick={() => onToggleWish(product)} className='absolute top-3 right-4 text-2xl text-muted'>
           {
             isWished ? <FaHeart /> : <CiHeart /> 

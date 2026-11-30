@@ -62,6 +62,8 @@ function App() {
         <NameInput />
 
         <MiniToDo />
+
+        
       </main>
 
       <Footer />
