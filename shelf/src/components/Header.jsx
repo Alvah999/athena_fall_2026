@@ -13,7 +13,7 @@ function Header({ whishListCount, cartCount }) {
       <nav className="flex gap-6 font-semibold">
         <NavLink to ={'/'} className={linkClass}>Shop</NavLink>
         <NavLink to ={'/wishList'} className={linkClass}>Wishlist ({whishListCount})</NavLink>
-        <NavLink to ={'/'} className={linkClass}>cart ({cartCount})</NavLink>
+        <NavLink to ={'/cart'} className={linkClass}>cart ({cartCount})</NavLink>
       </nav>
 
     </header>
