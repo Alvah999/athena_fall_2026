@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Утсан дээр зөв харагдахын тулд viewport тохируулна -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Миний танилцуулга</title>
+  <!-- Ганц CSS файлыг холбож байна -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== ДЭЭД НАВИГАЦИ ===== -->
+  <header class="header">
+    <div class="container header-inner">
+      <a href="#home" class="logo">Миний Сайт</a>
+      <nav class="nav">
+        <a href="#home">Нүүр</a>
+        <a href="#hobbies">Миний хобби</a>
+        <a href="#contact">Холбоо барих</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== НҮҮР ХЭСЭГ (нэр, зураг, товч танилцуулга) ===== -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+
+        <!-- Текст хэсэг -->
+        <div class="hero-text">
+          <p class="hero-greeting">Сайн байна уу? 👋</p>
+          <h1>Намайг <span class="highlight">Таны Нэр</span> гэдэг</h1>
+          <p class="hero-desc">
+            Веб хөгжүүлэлт сонирхдог энгийн хүн. Шинэ зүйл сурах,
+            жижиг төсөл хийх, чөлөөт цагаа утга учиртай өнгөрүүлэх дуртай.
+            Доор миний хобби болон холбоо барих хэсгийг харна уу.
+          </p>
+          <a href="#contact" class="btn">Холбоо барих</a>
+        </div>
+
+        <!-- Зураг хэсэг -->
+        <div class="hero-photo">
+          <!--
+            Одоогоор байгаа зураг нь жишээ placeholder.
+            Өөрийн зургаа оруулах бол доорх src-ийг сольж бичнэ үү, жишээ нь:
+            <img src="zurag.jpg" alt="Миний зураг" />
+          -->
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23dbeafe'/%3E%3Ccircle cx='100' cy='80' r='36' fill='%232563eb' opacity='0.4'/%3E%3Cpath d='M100 126c-32 0-57 18-64 46h128c-7-28-32-46-64-46z' fill='%232563eb' opacity='0.4'/%3E%3C/svg%3E"
+            alt="Миний зураг"
+            width="240"
+            height="240"
+          />
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ===== МИНИЙ ХОББИ (3 карт) ===== -->
+    <section id="hobbies" class="section">
+      <div class="container">
+        <h2 class="section-title">Миний хобби</h2>
+        <p class="section-subtitle">Чөлөөт цагаараа хийдэг дуртай зүйлс</p>
+
+        <div class="cards">
+
+          <!-- Карт 1 -->
+          <article class="card">
+            <div class="card-icon">💻</div>
+            <h3>Код бичих</h3>
+            <p>
+              Вебсайт, жижиг апп хийх дуртай. Шинэ технологи
+              сурах, бүтээх нь надад таалагддаг.
+            </p>
+          </article>
+
+          <!-- Карт 2 -->
+          <article class="card">
+            <div class="card-icon">📚</div>
+            <h3>Ном унших</h3>
+            <p>
+              Чөлөөт цагаараа ном унших, шинэ санаа, мэдлэг
+              олж авах нь миний дуртай зүйл.
+            </p>
+          </article>
+
+          <!-- Карт 3 -->
+          <article class="card">
+            <div class="card-icon">✈️</div>
+            <h3>Аялах</h3>
+            <p>
+              Шинэ газар, шинэ соёлтой танилцах, байгальд
+              амрах дуртай.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ХОЛБОО БАРИХ МАЯГТ ===== -->
+    <section id="contact" class="section">
+      <div class="container">
+        <h2 class="section-title">Холбоо барих</h2>
+        <p class="section-subtitle">Асуулт эсвэл санал байвал доорх маягтаар бичээрэй</p>
+
+        <!--
+          Маягт одоогоор зөвхөн харагдах байдлаар хийгдсэн.
+          Мессеж бодитоор хүлээн авахын тулд серверлэх хэсэг
+          (жишээ нь: Formspree) холбох шаардлагатай.
+        -->
+        <form class="contact-form" action="#" method="post">
+          <label for="name">Нэр</label>
+          <input type="text" id="name" name="name" placeholder="Таны нэр" required />
+
+          <label for="email">Имэйл</label>
+          <input type="email" id="email" name="email" placeholder="ta@example.com" required />
+
+          <label for="message">Мессеж</label>
+          <textarea id="message" name="message" rows="5" placeholder="Энд мессежээ бичнэ үү..." required></textarea>
+
+          <button type="submit" class="btn">Илгээх</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ХЭЛТЭС ===== -->
+  <footer class="footer">
+    <p>© 2026 Миний Сайт. Бүх эрх хуулиар хамгаалагдсан.</p>
+  </footer>
+
+</body>
+</html>

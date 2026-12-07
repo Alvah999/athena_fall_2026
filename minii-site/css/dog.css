@@ -1,0 +1,379 @@
+/* =========================================================
+   АЛТАН РЕТРИВЕР — 3D ТОГЛООМЫН ЗАГВАР
+   Цайвар шавранцар өнгөтэй, доод талд товчны хайрцаг.
+   Утсан дэлгэцэд зориулж safe-area болон 3×2 grid.
+   ========================================================= */
+
+/* ===== Өнгө, хэмжээний хувьсагчид ===== */
+:root {
+  --cream: #f7ecd9;          /* Үндсэн дэвсгэр */
+  --cream-deep: #efdfc4;     /* Доод vignette */
+  --card: rgba(255, 250, 240, 0.86);
+  --card-border: #e7d6bb;
+  --ink: #4a3a29;            /* Үндсэн текст */
+  --ink-soft: #8a7458;       /* Бүдэг текст */
+  --amber: #c9852f;          /* Идэвхтэй төлөв */
+  --amber-soft: #f6e2c2;
+  --focus: #2f6f8f;          /* Focus ring */
+  --shadow: 0 10px 30px rgba(96, 72, 40, 0.18);
+}
+
+/* ===== Ерөнхий reset ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;                 /* Бүтэн дэлгэцийн тайз — гүйлгэхгүй */
+  background: var(--cream);
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior: none;
+}
+
+/* ===== Бүтэн дэлгэцийн тайз ===== */
+#scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* WebGL гадаргуу: бүтэн дэлгэцийг эзэлнэ */
+#stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+/* ===== Буцах холбоос ===== */
+.back {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: max(14px, env(safe-area-inset-left));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(96, 72, 40, 0.12);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.back:hover {
+  background: #fffaf0;
+  transform: translateY(-1px);
+}
+
+.back:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ===== Доод удирдлага ===== */
+.controls {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: min(100% - 24px, 720px);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;             /* Зөвхөн хайрцаг өөрөө дарагдана */
+}
+
+/* Нэг мөр заавар */
+.hint {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.01em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 250, 240, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  transition: opacity 0.25s;
+}
+
+.hint.is-busy {
+  opacity: 0.55;
+}
+
+/* ===== Зургаан товчны хайрцаг ===== */
+.item-box {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 10px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+/* Нэг товч */
+.item {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 14px;
+  min-height: 68px;
+  min-width: 44px;                  /* Хүрэхэд хангалттай хэмжээ */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  padding: 8px 4px;
+  transition: background 0.18s, border-color 0.18s, transform 0.12s,
+    opacity 0.2s;
+}
+
+.item:hover {
+  background: var(--amber-soft);
+  border-color: #e8cfa6;
+}
+
+.item:active {
+  transform: scale(0.97);
+}
+
+/* Идэвхтэй (тоглуулж буй) товч */
+.item.is-active {
+  background: var(--amber-soft);
+  border-color: var(--amber);
+  color: #7a4b12;
+  box-shadow: inset 0 0 0 1px rgba(201, 133, 47, 0.25);
+}
+
+.item-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+}
+
+.icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.item-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+/* Үйлдэл үргэлжилж байх үед бусад товч бүдэгэрнэ */
+.item-box.is-busy .item:not(.is-active) {
+  opacity: 0.4;
+}
+
+/* aria-disabled товч дарагдахгүй боловч focus-оо хадгална */
+.item[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+/* Гар ашиглан сонгоход тод focus ring */
+.item:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ===== Emoji урвалын давхарга ===== */
+.reactions {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 15;
+  overflow: hidden;
+}
+
+/* Нэг зүрх / үүл */
+.reaction {
+  position: absolute;
+  font-size: 26px;
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: floatUp 1.6s ease-out forwards;
+  user-select: none;
+  -webkit-user-select: none;
+  filter: drop-shadow(0 2px 3px rgba(96, 72, 40, 0.2));
+}
+
+.reaction.cloud {
+  font-size: 36px;
+  animation-duration: 1.8s;
+}
+
+/* Дээш хөвж, бага зэрэг хажуу тийш шилжинэ */
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.5);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -60%) scale(1.05);
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0px)), -140px) scale(1.12);
+  }
+}
+
+/* ===== WebGL fallback ===== */
+.fallback {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  z-index: 40;
+  background: var(--cream);
+  text-align: center;
+}
+
+.fallback p {
+  background: #fffaf0;
+  border: 1px solid var(--card-border);
+  padding: 22px 26px;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  max-width: 40ch;
+}
+
+/* ===== JavaScript унтраалттай үед ===== */
+.noscript {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  background: var(--cream);
+  z-index: 50;
+  color: var(--ink);
+}
+
+/* ===== Дэлгэц уншигчид зориулсан нуугдсан текст ===== */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+/* 720px-аас нарийн: 6 багана → 3 багана × 2 мөр */
+@media (max-width: 719px) {
+  .item-box {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .item {
+    min-height: 62px;
+  }
+
+  .controls {
+    width: min(100% - 16px, 460px);
+  }
+}
+
+/* Маш жижиг утас: icon, label бага зэрэг багасна */
+@media (max-width: 400px) {
+  .item-icon {
+    width: 25px;
+    height: 25px;
+  }
+
+  .item-label {
+    font-size: 0.66rem;
+  }
+
+  .item {
+    min-height: 56px;
+  }
+
+  .hint {
+    font-size: 0.86rem;
+  }
+}
+
+/* ===== Хөдөлгөөн багасгах хүсэлт =====
+   Зүрх/үүл зөвхөн бүдгэрнэ; шилжилтүүд унтарна. */
+@media (prefers-reduced-motion: reduce) {
+  .item,
+  .back,
+  .hint {
+    transition: none;
+  }
+
+  .item:active {
+    transform: none;
+  }
+
+  .reaction {
+    animation: fadeOnly 1.2s ease-out forwards;
+  }
+
+  @keyframes fadeOnly {
+    0% {
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}

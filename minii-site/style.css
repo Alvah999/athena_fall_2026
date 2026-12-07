@@ -1,0 +1,351 @@
+/* ==========================================================
+   МИНИЙ ТАНИЛЦУУЛГА САЙТЫН CSS
+   Өнгө: цагаан дэвсгэр, хөх товч
+   ========================================================== */
+
+/* ===== Өнгө, хэмжээний хувьсагчид =====
+   Дараа нь өнгө солих бол зөвхөн энэ хэсгийг засахад хангалттай */
+:root {
+  --blue: #2563eb;        /* Үндсэн хөх өнгө (товч) */
+  --blue-dark: #1d4ed8;   /* Товч дээр хулгана очиход */
+  --blue-light: #dbeafe;  /* Зургийн цагираг, цайвар хөх */
+  --text: #1e293b;        /* Үндсэн текст */
+  --muted: #64748b;       /* Бүдэг текст */
+  --border: #e2e8f0;      /* Хүрээний өнгө */
+  --bg: #ffffff;          /* Цагаан дэвсгэр */
+  --radius: 14px;         /* Булсан булангийн радиус */
+}
+
+/* ===== Ерөнхий reset =====
+   Бүх элементийн default зайг цэвэрлэж, хэмжээг зөв бодно */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Цэс дээр дарахад хэсэг рүү зөөлөн гүйлгэнэ */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--bg);   /* Цагаан дэвсгэр */
+  color: var(--text);
+  line-height: 1.6;
+}
+
+/* Агуулгыг дунд байрлуулах ерөнхий контейнер.
+   Дэлгэцэнээс 40px-аар бага, гэхдээ хамгийн ихдээ 1000px */
+.container {
+  width: min(100% - 40px, 1000px);
+  margin-inline: auto;
+}
+
+/* Нэр зэрэг онцлох үг хөх өнгөтэй */
+.highlight {
+  color: var(--blue);
+}
+
+/* ===== Дээд навигаци ===== */
+.header {
+  position: sticky;        /* Гүйлгэхэд дээрээ наалдана */
+  top: 0;
+  z-index: 10;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);  /* Ард нь бүдэг харагдана */
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;         /* Утсан дээр доошоо шилжинэ */
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--blue);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 4px 2px;
+}
+
+.nav a:hover {
+  color: var(--blue);
+}
+
+/* ===== НҮҮР ХЭСЭГ ===== */
+.hero {
+  padding: 72px 0 64px;
+}
+
+/* Текст зүүн талд, зураг баруун талд */
+.hero-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.hero-text {
+  flex: 1;                 /* Боломжтой зайг эзэлнэ */
+}
+
+.hero-greeting {
+  color: var(--blue);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.hero h1 {
+  font-size: clamp(1.9rem, 5vw, 3rem);  /* Дэлгэцээр автоматаар өснө */
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+.hero-desc {
+  color: var(--muted);
+  font-size: 1.05rem;
+  max-width: 46ch;         /* Мөр хэт урт болохгүй */
+  margin-bottom: 28px;
+}
+
+.hero-photo {
+  flex-shrink: 0;          /* Зураг агшиж жижигрэхгүй */
+}
+
+.hero-photo img {
+  display: block;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;      /* Дугуй зураг */
+  object-fit: cover;       /* Зургийг гажуудуулахгүй */
+  border: 6px solid var(--blue-light);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.18);
+}
+
+/* ===== Хөх товч ===== */
+.btn {
+  display: inline-block;
+  background: var(--blue);
+  color: #ffffff;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.btn:hover {
+  background: var(--blue-dark);
+  transform: translateY(-1px);  /* Бага зэрэг дээшлэх */
+}
+
+/* ===== Ерөнхий хэсэг ===== */
+.section {
+  padding: 64px 0;
+}
+
+/* Sticky цэсэн дээр наалдвал гарчиг нуугдахгүйн тулд зай */
+#home,
+#hobbies,
+#contact {
+  scroll-margin-top: 80px;
+}
+
+.section-title {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 40px;
+}
+
+/* ===== 3 КАРТ (grid) ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 3 тэнцүү багана */
+  gap: 24px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-align: center;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+/* Хулгана очиход карт бага зэрэг өргөгдөнө */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+  border-color: var(--blue-light);
+}
+
+.card-icon {
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+}
+
+.card h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ===== ХОЛБОО БАРИХ МАЯГТ ===== */
+.contact-form {
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+}
+
+.contact-form label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-top: 10px;
+}
+
+/* input болон textarea-гийн нийтлэг загвар */
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font: inherit;           /* Бичгийн фонтыг өвлөнө */
+  color: var(--text);
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Сонгосон (focus) үед хөх хүрээ */
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.contact-form textarea {
+  resize: vertical;        /* Зөвхөн доошоо томруулж болно */
+  min-height: 120px;
+}
+
+.contact-form .btn {
+  margin-top: 18px;
+  align-self: flex-start;  /* Товч контентын хэмжээтэй */
+}
+
+/* ===== ХЭЛТЭС ===== */
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================
+   RESPONSIVE — УТАС, ЖИЖИГ ДЭЛГЭЦ
+   ========================================================== */
+
+/* 860px-аас нарийн дэлгэцэд нүүр хэсэг доошоо овоолно */
+@media (max-width: 860px) {
+  .hero-inner {
+    flex-direction: column-reverse;  /* Зураг дээрээ, текст доор */
+    text-align: center;
+    gap: 32px;
+  }
+
+  .hero-desc {
+    margin-inline: auto;
+  }
+}
+
+/* 768px-аас нарийн (утас) дэлгэц */
+@media (max-width: 768px) {
+  /* Цэс дээд талд төвлөрнө */
+  .header-inner {
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 0;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+
+  .hero-photo img {
+    width: 200px;
+    height: 200px;
+  }
+
+  /* Картууд нэг баганад шилжинэ */
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 48px 0;
+  }
+
+  .contact-form {
+    padding: 24px;
+  }
+}
+
+/* 480px-аас нарийн жижиг утас */
+@media (max-width: 480px) {
+  .nav {
+    gap: 14px;
+  }
+
+  .nav a {
+    font-size: 0.9rem;
+  }
+
+  /* Товч бүтэн өргөнөө эзэлнэ */
+  .contact-form .btn {
+    width: 100%;
+    text-align: center;
+  }
+}

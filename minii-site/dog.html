@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Утсан дээр бүтэн дэлгэцээр, аюулгүй зайг харгалзан харуулна -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7ecd9" />
+  <title>Play with the Golden Retriever</title>
+  <link rel="stylesheet" href="css/dog.css" />
+</head>
+<body>
+
+  <!-- Үндсэн сайт руу буцах холбоос -->
+  <a class="back" href="index.html">← Back</a>
+
+  <!-- Бүтэн дэлгэцийн 3D тайз: canvas, emoji давхарга, удирдлага -->
+  <main id="scene">
+    <!-- Дэлгэц уншигчид зориулсан, харагдахгүй гарчиг -->
+    <h1 class="visually-hidden">Play with the golden retriever</h1>
+
+    <!-- 3D зургийн гадаргуу; дүрслэлийн тайлбарыг role/aria-label-аар өгнө -->
+    <canvas id="stage" role="img"
+            aria-label="A golden retriever and a friend playing in a warm, sunlit room"></canvas>
+
+    <!-- Зүрх, үүл зэрэг emoji-г JS дэлхийн цэгээс дэлгэц рүү проекцолж нэмнэ -->
+    <div id="reactions" class="reactions" aria-hidden="true"></div>
+
+    <!-- Доод удирдлага: нэг заавар + зургаан товч -->
+    <div class="controls">
+      <p id="hint" class="hint">Pick an item to play.</p>
+
+      <div class="item-box" role="group" aria-label="Play items">
+
+        <!-- Яс шидэх -->
+        <button type="button" class="item" data-action="bone" aria-label="Toss the bone">
+          <span class="item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="icon">
+              <path d="M6.8 16.6 17.2 7.4" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"/>
+              <circle cx="5.9" cy="15.9" r="1.9" fill="currentColor"/>
+              <circle cx="8.1" cy="18.1" r="1.9" fill="currentColor"/>
+              <circle cx="15.9" cy="5.9" r="1.9" fill="currentColor"/>
+              <circle cx="18.1" cy="8.1" r="1.9" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="item-label">Bone</span>
+        </button>
+
+        <!-- Бөмбөг шидэх -->
+        <button type="button" class="item" data-action="ball" aria-label="Throw the ball">
+          <span class="item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="icon">
+              <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M6.2 6.2c3.2 1.6 5 4.6 5 5.8s-1.8 4.2-5 5.8M17.8 6.2c-3.2 1.6-5 4.6-5 5.8s1.8 4.2 5 5.8"
+                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="item-label">Ball</span>
+        </button>
+
+        <!-- Амттан өгөх -->
+        <button type="button" class="item" data-action="snack" aria-label="Offer a treat">
+          <span class="item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="icon">
+              <circle cx="12" cy="12" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <circle cx="10" cy="9.8" r="1" fill="currentColor"/>
+              <circle cx="14.2" cy="11.4" r="1" fill="currentColor"/>
+              <circle cx="11.4" cy="14.4" r="1" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="item-label">Snack</span>
+        </button>
+
+        <!-- Хүзүүвч өмсгөж, оосор токуулах -->
+        <button type="button" class="item" data-action="collar" aria-label="Put on the leash">
+          <span class="item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="icon">
+              <path d="M5 12a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M12 12v2.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="12" cy="17.2" r="2.4" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </span>
+          <span class="item-label">Collar</span>
+        </button>
+
+        <!-- Хүн утас харах -->
+        <button type="button" class="item" data-action="phone" aria-label="Look at the phone">
+          <span class="item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="icon">
+              <rect x="7.5" y="3.5" width="9" height="17" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M10.8 17.6h2.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="item-label">Phone</span>
+        </button>
+
+        <!-- Нохойг илж, гэдэс тэмтрэх -->
+        <button type="button" class="item" data-action="hand" aria-label="Pet the dog">
+          <span class="item-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="icon">
+              <path d="M7.6 13.4V7.2a1.2 1.2 0 0 1 2.4 0v4.1M10 11.3V5.9a1.2 1.2 0 0 1 2.4 0v5.1M12.4 11V6.8a1.2 1.2 0 0 1 2.4 0v5.4M14.8 12.2V8.6a1.2 1.2 0 0 1 2.4 0V14a6 6 0 0 1-6 6h-.6a5.4 5.4 0 0 1-4-1.9l-2-2.4a1.3 1.3 0 0 1 2-1.7l1 1.2"
+                    fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="item-label">Hand</span>
+        </button>
+
+      </div>
+    </div>
+
+    <!-- Зөвхөн дэлгэц уншигчид сонсогдох төлөвийн мэдэгдэл -->
+    <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+    <!-- WebGL боломжгүй үед JS энэ мессежийг харуулна -->
+    <div id="fallback" class="fallback" hidden>
+      <p>This 3D scene needs WebGL. Please try a modern browser.</p>
+    </div>
+  </main>
+
+  <noscript>
+    <p class="noscript">This play scene needs JavaScript. Please enable it to meet the dog.</p>
+  </noscript>
+
+  <!-- Сан болон модулийн системгүй тул файлуудыг дарааллаар нь холбоно -->
+  <script src="js/math.js"></script>
+  <script src="js/gl.js"></script>
+  <script src="js/mesh.js"></script>
+  <script src="js/rig.js"></script>
+  <script src="js/dog.js"></script>
+  <script src="js/human.js"></script>
+  <script src="js/props.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/actions.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
