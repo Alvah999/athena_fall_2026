@@ -26,6 +26,10 @@
     try {
       renderer = GL.create(canvas, { maxDpr: maxDpr() });
     } catch (err) {
+      // Бодит алдааг console-д үлдээнэ — дараа нь шалтгааныг олоход хэрэгтэй
+      if (window.console && console.error) {
+        console.error('WebGL scene could not start:', err);
+      }
       renderer = null;
     }
     if (!renderer) {

@@ -21,27 +21,24 @@ window.DOG = window.DOG || {};
     'uniform mat4 uViewProj;',
     'uniform mat4 uModel;',
     'uniform mat3 uNormalMat;',
-    'uniform vec3 uCamera;', // vViewDir-д хэрэгтэй камерын байрлал
-    'varying vec3 vNormal;',
-    'varying vec3 vWorld;',
-    'varying vec3 vColor;',
-    'varying vec3 vViewDir;',
+    // Varying-үүдийг хоёр шатанд ижил mediump-ээр зарлана
+    'varying mediump vec3 vNormal;',
+    'varying mediump vec3 vWorld;',
+    'varying mediump vec3 vColor;',
     'void main(){',
     '  vec4 wp = uModel * vec4(aPos, 1.0);',
     '  vWorld = wp.xyz;',
     '  vNormal = normalize(uNormalMat * aNormal);',
     '  vColor = aColor;',
-    '  vViewDir = normalize(uCamera - wp.xyz);',
     '  gl_Position = uViewProj * wp;',
     '}'
   ].join('\n');
 
   const FS_MAIN = [
     'precision mediump float;',
-    'varying vec3 vNormal;',
-    'varying vec3 vWorld;',
-    'varying vec3 vColor;',
-    'varying vec3 vViewDir;',
+    'varying mediump vec3 vNormal;',
+    'varying mediump vec3 vWorld;',
+    'varying mediump vec3 vColor;',
     'uniform vec3 uLightDir;',
     'uniform vec3 uLightColor;',
     'uniform vec3 uSky;',
@@ -52,10 +49,12 @@ window.DOG = window.DOG || {};
     'uniform vec3 uTint;',
     'uniform float uAlpha;',
     'uniform float uUnlit;',
-    // Vertex шейдертэй ижил нарийвчлалтай байх ёстой (highp)
-    'uniform highp vec3 uCamera;',
+    // uCamera зөвхөн fragment шатанд байх тул precision зөрүү гарахгүй
+    'uniform vec3 uCamera;',
     'void main(){',
     '  vec3 n = normalize(vNormal);',
+    // Камерын чиглэлийг энд тооцно (vertex varying шаардлагагүй)
+    '  vec3 vd = normalize(uCamera - vWorld);',
     // Хоёр талт гэрэл: ар тал ч гэсэн харанхуй болохгүй
     '  if (!gl_FrontFacing) n = -n;',
     // Урд талын тэнхлэг рүү зөөлрүүлсэн diffuse
@@ -66,7 +65,7 @@ window.DOG = window.DOG || {};
     '  vec3 ambient = mix(uGround, uSky, hemi);',
     '  vec3 lit = vColor * uTint * (ambient + uLightColor * diff * 0.55);',
     // Хүрээний гэрэл (rim)
-    '  float rim = pow(1.0 - clamp(dot(n, vViewDir), 0.0, 1.0), 2.5);',
+    '  float rim = pow(1.0 - clamp(dot(n, vd), 0.0, 1.0), 2.5);',
     '  lit += uLightColor * rim * 0.12;',
     // Бүрэн гэрэлтэй (unlit) горим: утасны дэлгэц зэрэг
     '  lit = mix(lit, vColor * uTint, uUnlit);',
@@ -83,7 +82,7 @@ window.DOG = window.DOG || {};
     'attribute vec3 aPos;',
     'uniform mat4 uViewProj;',
     'uniform mat4 uModel;',
-    'varying vec2 vUv;',
+    'varying mediump vec2 vUv;',
     'void main(){',
     '  vUv = aPos.xz;',
     '  gl_Position = uViewProj * uModel * vec4(aPos, 1.0);',
@@ -92,7 +91,7 @@ window.DOG = window.DOG || {};
 
   const FS_SHADOW = [
     'precision mediump float;',
-    'varying vec2 vUv;',
+    'varying mediump vec2 vUv;',
     'uniform vec3 uColor;',
     'uniform float uAlpha;',
     'void main(){',

@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#f7ecd9" />
   <title>Play with the Golden Retriever</title>
-  <link rel="stylesheet" href="css/dog.css" />
+  <!-- ?v=3: хөтчийн хуучин кэшлэгдсэн файлыг дахин ашиглахаас сэргийлнэ -->
+  <link rel="stylesheet" href="css/dog.css?v=4" />
 </head>
 <body>
 
@@ -112,7 +113,7 @@
 
     <!-- WebGL боломжгүй үед JS энэ мессежийг харуулна -->
     <div id="fallback" class="fallback" hidden>
-      <p>This 3D scene needs WebGL. Please try a modern browser.</p>
+      <p>This 3D scene needs WebGL. Turn on hardware acceleration or try a modern browser.</p>
     </div>
   </main>
 
@@ -121,16 +122,16 @@
   </noscript>
 
   <!-- Сан болон модулийн системгүй тул файлуудыг дарааллаар нь холбоно -->
-  <script src="js/math.js"></script>
-  <script src="js/gl.js"></script>
-  <script src="js/mesh.js"></script>
-  <script src="js/rig.js"></script>
-  <script src="js/dog.js"></script>
-  <script src="js/human.js"></script>
-  <script src="js/props.js"></script>
-  <script src="js/scene.js"></script>
-  <script src="js/actions.js"></script>
-  <script src="js/ui.js"></script>
-  <script src="js/main.js"></script>
+  <script src="js/math.js?v=3"></script>
+  <script src="js/gl.js?v=3"></script>
+  <script src="js/mesh.js?v=3"></script>
+  <script src="js/rig.js?v=3"></script>
+  <script src="js/dog.js?v=3"></script>
+  <script src="js/human.js?v=3"></script>
+  <script src="js/props.js?v=3"></script>
+  <script src="js/scene.js?v=3"></script>
+  <script src="js/actions.js?v=3"></script>
+  <script src="js/ui.js?v=3"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

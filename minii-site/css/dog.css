@@ -273,6 +273,13 @@ body {
   text-align: center;
 }
 
+/* hidden атрибуттай үед нөөц мессежийг бүрэн нууна.
+   Дээрх display: grid нь хөтчийн анхдагч [hidden] дүрмийг дардаг тул
+   илүү нарийвчилсан сонгогчтой энэ дүрэм зайлшгүй хэрэгтэй. */
+.fallback[hidden] {
+  display: none;
+}
+
 .fallback p {
   background: #fffaf0;
   border: 1px solid var(--card-border);
