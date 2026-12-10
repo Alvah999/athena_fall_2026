@@ -148,91 +148,22 @@ dd {
   color: var(--plum);
 }
 
-.desktop-nav {
-  display: flex;
-  align-items: center;
-  gap: 1.6rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.desktop-nav a:hover,
-.plain-toggle:hover {
-  color: var(--plum);
-}
-
 .plain-toggle {
   background: none;
   border: 0;
   padding: 0;
   cursor: pointer;
+  font-family: inherit;
   font-weight: 600;
   font-size: 0.9rem;
+  color: var(--plum);
   text-decoration: underline;
   text-decoration-color: var(--plum-soft);
   text-underline-offset: 4px;
 }
 
-.mobile-menu {
-  display: none;
-  position: relative;
-}
-
-.mobile-menu summary {
-  list-style: none;
-  cursor: pointer;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 0.45rem 0.95rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-}
-
-.mobile-menu summary::-webkit-details-marker {
-  display: none;
-}
-
-.mobile-menu nav {
-  position: absolute;
-  right: 0;
-  top: calc(100% + 0.6rem);
-  min-width: 190px;
-  background: var(--paper-3);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  box-shadow: var(--shadow-soft);
-  padding: 0.6rem;
-  display: grid;
-  gap: 0.15rem;
-}
-
-.mobile-menu nav a,
-.mobile-menu nav button {
-  display: block;
-  width: 100%;
-  text-align: left;
-  padding: 0.55rem 0.7rem;
-  border-radius: 9px;
-  background: none;
-  border: 0;
-  font-size: 0.92rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.mobile-menu nav a:hover,
-.mobile-menu nav button:hover {
-  background: var(--paper-2);
-}
-
-@media (max-width: 760px) {
-  .desktop-nav {
-    display: none;
-  }
-
-  .mobile-menu {
-    display: block;
-  }
+.plain-toggle:hover {
+  color: var(--plum-deep);
 }
 
 /* ---------- buttons ---------- */
@@ -690,47 +621,9 @@ dd {
   pointer-events: auto;
 }
 
-/* The journey is full-bleed: the global chrome is replaced by the HUD, which
-   carries its own wordmark, project link and plain-mode toggle. */
+/* The journey is full-bleed: the global chrome is replaced by the HUD. */
 body:has(.journey) .site-header {
   display: none;
-}
-
-.journey-tools .plain-toggle {
-  padding: 0.42rem 0.85rem;
-  border: 1px solid var(--parchment-line);
-  border-radius: 999px;
-  background: var(--parchment);
-  color: var(--copper-deep);
-  font-size: 0.8rem;
-  font-weight: 650;
-  text-decoration: none;
-  backdrop-filter: blur(6px);
-  transition: background-color 200ms ease;
-}
-
-.journey-tools .plain-toggle:hover {
-  background: var(--parchment-solid);
-  color: var(--copper-deep);
-}
-
-.hud-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.42rem 0.85rem;
-  border: 1px solid var(--parchment-line);
-  border-radius: 999px;
-  background: var(--parchment);
-  color: var(--copper-deep);
-  font-size: 0.8rem;
-  font-weight: 650;
-  backdrop-filter: blur(6px);
-  transition: background-color 200ms ease, transform 200ms ease;
-}
-
-.hud-link:hover {
-  background: var(--parchment-solid);
-  transform: translateY(-1px);
 }
 
 .chapter-jump {
@@ -1083,17 +976,8 @@ body:has(.journey) .site-header {
     font-size: 0.95rem;
   }
 
-  .hud-link {
-    display: none;
-  }
-
   .journey-tools {
     gap: 0.35rem;
-  }
-
-  .journey-tools .plain-toggle {
-    padding: 0.36rem 0.6rem;
-    font-size: 0.72rem;
   }
 
   .chapter-jump-label {
@@ -1929,9 +1813,15 @@ body:has(.journey) .site-header {
   flex-wrap: wrap;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-links .plain-toggle {
   font-weight: 650;
   color: var(--plum);
+}
+
+.footer-links .plain-toggle {
+  font-size: 0.82rem;
+  text-align: left;
 }
 
 .footer-note {
@@ -2011,11 +1901,26 @@ a.visually-hidden:focus-visible {
   z-index: 5;
   margin: 0;
   padding: 0.55rem clamp(1rem, 4vw, 2rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1rem;
   text-align: center;
   font-size: 0.82rem;
   color: var(--ink-soft);
   background: #e9e0f4;
   border-bottom: 1px solid var(--line);
+}
+
+.plain-banner > p {
+  margin: 0;
+}
+
+.plain-banner .plain-toggle {
+  font-size: inherit;
+  color: var(--plum);
+  white-space: nowrap;
 }
 
 html[data-plain="true"] {
@@ -2835,13 +2740,6 @@ html[data-plain="true"] .chevron {
     gap: 0.28rem;
   }
 
-  .journey-tools .plain-toggle {
-    justify-content: center;
-    min-width: 44px;
-    padding: 0.34rem 0.48rem;
-    font-size: 0.66rem;
-  }
-
   .chapter-jump > summary,
   .places-menu-trigger {
     justify-content: center;
@@ -2953,8 +2851,7 @@ html[data-plain="true"] .chevron {
   }
 
   .chapter-jump > summary,
-  .places-menu-trigger,
-  .journey-tools .plain-toggle {
+  .places-menu-trigger {
     padding: 0.28rem 0.5rem;
     font-size: 0.68rem;
   }
@@ -3052,8 +2949,6 @@ html[data-plain="true"] .chevron {
 @media (pointer: coarse) {
   .chapter-jump > summary,
   .places-menu-trigger,
-  .journey-tools .plain-toggle,
-  .hud-link,
   .skip-link,
   .journey-controls .btn,
   .focus-panel-close,
@@ -3079,12 +2974,9 @@ html[data-plain="true"] .chevron {
     min-height: 48px;
   }
 
-  .site-header .desktop-nav a,
-  .site-header .desktop-nav button,
-  .mobile-menu > summary,
-  .mobile-menu nav a,
-  .mobile-menu nav button,
-  .footer-links a {
+  .footer-links a,
+  .footer-links .plain-toggle,
+  .plain-banner .plain-toggle {
     display: inline-flex;
     align-items: center;
     min-height: 44px;

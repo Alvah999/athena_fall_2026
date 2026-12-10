@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PlainModeToggle from "@/components/site/PlainModeToggle";
 
 type Props = { plain: boolean };
 
@@ -20,6 +21,7 @@ export default function SiteFooter({ plain }: Props) {
           >
             GitHub
           </a>
+          <PlainModeToggle plain={plain} />
         </nav>
         <p className="footer-note">
           Demo content is labelled. Live project links were checked on 8 Dec

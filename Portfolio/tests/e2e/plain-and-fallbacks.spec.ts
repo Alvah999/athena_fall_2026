@@ -1,19 +1,13 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 
 const BASE_URL = "http://127.0.0.1:3100";
-
-async function openMobileMenuIfNeeded(page: Page) {
-  const menu = page.locator(".mobile-menu");
-  if (await menu.isVisible()) {
-    await menu.locator("summary").click();
-  }
-}
 
 test.describe("plain mode and fallbacks", () => {
   test("the toggle persists a plain version", async ({ page }) => {
     await page.goto("/");
-    await openMobileMenuIfNeeded(page);
-    await page.locator(".plain-toggle:visible").click();
+    const footerToggle = page.locator(".site-footer .plain-toggle");
+    await footerToggle.scrollIntoViewIfNeeded();
+    await footerToggle.click();
 
     await expect(page.locator(".plain-banner")).toBeVisible();
 

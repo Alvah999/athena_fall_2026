@@ -25,9 +25,10 @@ type Props = {
 };
 
 /**
- * A compact index of every village landmark. It opens as a parchment popover,
- * moves focus to the focused (or first) place, supports arrow/Home/End
- * navigation, closes on Escape or an outside pointer, and never traps focus.
+ * A compact index of every village landmark and object. It opens as a
+ * parchment popover, moves focus to the selected (or first) place, supports
+ * arrow/Home/End navigation, closes on Escape or an outside pointer, and never
+ * traps focus. Landmark rows open their project; object rows open a focus card.
  */
 export default function PlacesMenu({
   landmarks,
@@ -120,7 +121,7 @@ export default function PlacesMenu({
         className="places-menu-trigger"
         aria-expanded={open}
         aria-controls="places-menu-panel"
-        aria-label="Places — focus a landmark or an object in the village"
+        aria-label="Places — open a landmark project or a village object"
         onClick={() => setOpen((value) => !value)}
       >
         <span aria-hidden="true">⌖</span>
@@ -137,7 +138,7 @@ export default function PlacesMenu({
           onKeyDown={handlePanelKeyDown}
         >
           <p className="places-menu-heading">
-            Choose a place to focus its card
+            Choose a place to open its project
           </p>
           <ul className="places-menu-list">
             {landmarks.map((landmark) => {
@@ -150,7 +151,7 @@ export default function PlacesMenu({
                     data-place-id={landmark.id}
                     className="places-menu-item"
                     aria-current={active ? "true" : undefined}
-                    aria-label={`Focus ${landmark.name} in the village`}
+                    aria-label={`Open ${landmark.name} project`}
                     onClick={() => {
                       onSelect(landmark.id);
                       setOpen(false);

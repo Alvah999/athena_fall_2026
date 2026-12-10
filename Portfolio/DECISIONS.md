@@ -2,6 +2,39 @@
 
 Newest decisions first.
 
+## 2026-12-10 — Landmarks are project doors; chrome is one wordmark
+
+The owner asked for the village to behave as the portfolio's front door. Three
+consequences were accepted:
+
+1. **Landmarks launch projects directly.** A landmark row in Places and the
+   building's own hit mesh both call one `launchProject(id)` path. Live projects
+   open in a new tab because the sites do not permit embedding; the departure
+   scroll offset and progress are written to the session snapshot first, so the
+   original snapshot-return mechanism also works if the tab is closed and the
+   visitor comes back through the case study. MEMENTOS OS has no live site and
+   keeps its same-tab `/work/mementos-os` case study, returning via
+   `/sketchbook?tab=…&from=…`.
+2. **The new-tab hand-off uses a real anchor, not `window.open`.** With
+   `noopener` the call returns `null` even on success, so there is no reliable
+   success signal and popup blockers treat an anonymous call differently. A
+   transient hidden `<a target="_blank" rel="noopener noreferrer">` appended,
+   clicked and removed gives the browser a genuine user-activated navigation.
+3. **A return chip replaces guessed commands.** `ReturnToVillage` is a
+   non-modal status region, never a dialog: it names the project that opened,
+   offers "Return to the village" (restores the saved offset with
+   `scroll-behavior:auto`, re-measures, and focuses the Places trigger) and an
+   optional dismiss. It deliberately does not alter scroll, camera, chapter or
+   POI state on its own, so a visitor who keeps scrolling is not interrupted.
+
+The global header is now a wordmark only — no Work, no Sketchbook link, no
+plain toggle — because the journey HUD is the single navigation surface during
+the experience and the footer is the single surface everywhere else. Plain mode
+therefore lives in the footer and in the plain-mode banner, where it remains a
+44 px target on coarse pointers and reachable at 320 px. `/` is the journey and
+`/sketchbook` stays an alias so existing `?tab=` and `#mementos` links keep
+resolving to the same experience.
+
 ## 2026-12-10 — POI focus poses are camera-authored, one per object
 
 The ten garden/studio focus poses were treated as cinematography, not as

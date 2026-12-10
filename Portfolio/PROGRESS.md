@@ -307,6 +307,66 @@ final quiescent pass.
   top edge, and the sconce's emissive sphere reads as a small bright dot above
   the headboard. Recorded, not blocking.
 
+## 2026-12-10 — Village as front door; landmarks launch projects
+
+Owner-directed simplification pass on top of the verified delivery. Work is
+committed but its post-integration verification is **not yet run** — see the
+pending list below.
+
+- **Homepage.** `/` already rendered the journey and `/sketchbook` remains the
+  alias; no routing change was needed. Checked both routes serve the same
+  experience with `?tab=` and `#mementos` intact.
+- **Header.** `SiteHeader` is now the wordmark only (no Work, Sketchbook or
+  plain toggle). It stays CSS-hidden while `.journey` is on the page and is
+  restored by the no-JS `<noscript>` rule. Plain mode moved to the footer and
+  the plain-mode banner, both retained as 44 px targets on coarse pointers and
+  reachable at 320 px. Removed the now-dead `.desktop-nav`, `.mobile-menu` and
+  `.hud-link` CSS; the journey HUD no longer links to `/work` or carries a
+  toggle.
+- **Landmarks open projects.** One `launchProject(id)` path serves both the
+  building hit mesh and the Places menu. Live projects open in a new tab via a
+  transient real anchor (`target="_blank"`, `rel="noopener noreferrer"`); the
+  departure `{tab, scrollY, progress}` is written to the session snapshot first.
+  MEMENTOS OS has no live site and keeps its same-tab case study, now with
+  `?from=${activeTab}` rather than the hardcoded `project`.
+- **Return state.** New non-modal `ReturnToVillage` chip (`role="status"`,
+  `aria-live="polite"`, never a dialog) names the project and restores the
+  saved offset with `scroll-behavior:auto`, re-measures, and focuses the Places
+  trigger. It does not move the village on its own. `replay` now also clears a
+  stale departure so the chip cannot offer to scroll to the end after the book
+  reopens; the journey end still resolves to the exact closed-book composition
+  through the existing endpoint snapping.
+- **Interpretation recorded in DECISIONS.md.** "Display actual project names on
+  buildings" is satisfied by the existing `signTexture(landmark.name)` canvas
+  signs (source-confirmed; a baseline capture shows `SOLARIS / OBSERVATORY`
+  legible). No sign geometry was rebuilt.
+- **Tests.** Added `tests/e2e/homepage-and-header.spec.ts` (4),
+  `tests/e2e/landmarks-live.spec.ts` (4) and
+  `tests/e2e/endpoint-composition.spec.ts` (1 desktop-only); updated
+  `hud.spec.ts` and `plain-and-fallbacks.spec.ts` for the removed menu/toggle
+  and the footer-based plain mode. `playwright test --list` loads 72 tests in
+  11 files.
+- **Verification status.** `npm run typecheck` is clean on the integrated tree.
+  The full suite, production build and fresh endpoint/parity run have **not**
+  been run since integration: the last successful `npm test` (54 passed),
+  build and `tools/verify-endpoints.mjs` PASS all predate these edits. A
+  baseline-only endpoint run (`docs/captures/qa/baseline-update/`, old build,
+  every comparison 0/1,296,000 px) proves the prior composition was stable and
+  replay-consistent, not that the new tree matches it.
+
+### Pending on resumption
+
+1. `npm run typecheck && npm run build && npm test` once, against a fresh
+   production server on `127.0.0.1:3100` (the old preview was stopped).
+2. Re-run `tools/verify-endpoints.mjs` for p=0, p=1, replay and
+   forward/reverse parity, plus `tools/capture.mjs` at the 11 checkpoints.
+3. Produce `docs/captures/qa/update-endpoint-p000.png`,
+   `update-endpoint-p100.png` (written by the new endpoint spec) and a final
+   `docs/captures/update-signs-p045.png`.
+4. Expect the new specs to fail against any pre-change build; they encode the
+   new contract (wordmark-only header, `Open <name> project` labels, footer
+   toggle, return chip). Failures on a stale build are not regressions.
+
 ## Known blockers / owner inputs
 
 1. **Avatar mesh/rig** — resolved: Blender 4.2.9 authored and the GLB is the

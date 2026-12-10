@@ -1,0 +1,110 @@
+/* Parchment notice shown after a live project opens in its own tab.
+   The palette is repeated locally because this element lives inside the
+   journey stage, not inside .journey-hud (whose parchment tokens are scoped to
+   the HUD and the portaled focus chip).
+
+   Stacking: the stage contains the scene layer (z-index 1, painted first) and
+   the HUD (z-index 2, containing the Places index and the dialogue card). This
+   chip is a later sibling of the scene at z-index 1, so it paints above the
+   canvas but always below the HUD: the Places menu, chapter card and focus
+   cards can never be covered by it, and it cannot swallow their pointer input.
+   It is fixed, not modal, and does not trap focus. */
+.chip {
+  --rtv-parchment: rgba(246, 236, 216, 0.94);
+  --rtv-parchment-solid: #f4e6cc;
+  --rtv-line: rgba(122, 84, 48, 0.38);
+  --rtv-copper: #9c5f33;
+  --rtv-copper-deep: #6e4021;
+  --rtv-ink: #3a2a1c;
+
+  position: fixed;
+  top: max(7.5rem, calc(env(safe-area-inset-top) + 7rem));
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: min(20rem, calc(100vw - 1.6rem));
+  max-width: calc(100vw - 1.6rem);
+  margin: 0;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--rtv-line);
+  border-radius: 14px;
+  background: var(--rtv-parchment);
+  box-shadow: 0 14px 34px rgba(58, 42, 28, 0.2);
+  color: var(--rtv-ink);
+  transform: translateX(-50%);
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+}
+
+.message {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+}
+
+.project {
+  color: var(--rtv-copper-deep);
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+
+.primary,
+.dismiss {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.primary {
+  border: 1px solid var(--rtv-copper-deep);
+  background: var(--rtv-copper-deep);
+  color: #f8eeda;
+}
+
+.primary:hover {
+  background: #5a331a;
+}
+
+.dismiss {
+  border: 1px solid var(--rtv-line);
+  background: transparent;
+  color: var(--rtv-copper-deep);
+}
+
+.dismiss:hover {
+  background: var(--rtv-parchment-solid);
+}
+
+.primary:focus-visible,
+.dismiss:focus-visible {
+  outline: 3px solid var(--rtv-copper-deep);
+  outline-offset: 2px;
+}
+
+/* A phone held sideways has a chapter column on the left; keep the notice on
+   the right, below the wrapped tool row, where it cannot sit over the story. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .chip {
+    top: max(3.5rem, calc(env(safe-area-inset-top) + 3.2rem));
+    right: max(0.8rem, env(safe-area-inset-right));
+    left: auto;
+    width: min(18rem, 52vw);
+    max-width: calc(100vw - 1.6rem);
+    transform: none;
+  }
+}

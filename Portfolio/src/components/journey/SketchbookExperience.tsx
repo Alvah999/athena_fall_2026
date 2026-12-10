@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import ChaptersStatic from "@/components/journey/ChaptersStatic";
-import FocusPanel from "@/components/journey/FocusPanel";
 import PoiPanel from "@/components/journey/PoiPanel";
+import ReturnToVillage from "@/components/journey/ReturnToVillage";
 import JourneyHud from "@/components/journey/JourneyHud";
 import SceneMount from "@/components/journey/SceneMount";
 import MementosSection from "@/components/mementos/MementosSection";
@@ -17,6 +18,7 @@ import {
   chapterIndexForProgress,
 } from "@/data/journey";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { getProject, isExternalHref } from "@/lib/catalog";
 import { MEMENTOS_HASH } from "@/lib/constants";
 import type { MementosTab } from "@/lib/mementos";
 import { clamp, damp } from "@/lib/motion";
@@ -31,6 +33,11 @@ type Props = {
   plain: boolean;
 };
 
+type LaunchDeparture = {
+  projectName: string;
+  scrollY: number;
+};
+
 const ENDPOINT_EPSILON = 0.0008;
 
 function readQuality(): QualityTier {
@@ -42,13 +49,15 @@ function readQuality(): QualityTier {
 }
 
 export default function SketchbookExperience({ initialTab, plain }: Props) {
+  const router = useRouter();
   const reduced = usePrefersReducedMotion();
   const [activeTab, setActiveTab] = useState<MementosTab>(initialTab);
   const [chapterIndex, setChapterIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [quality, setQuality] = useState<QualityTier>("high");
   const [capture, setCapture] = useState(false);
-  const [selected, setSelected] = useState<LandmarkId | null>(null);
+  const [launchDeparture, setLaunchDeparture] =
+    useState<LaunchDeparture | null>(null);
   const [selectedPoi, setSelectedPoi] = useState<HobbyPoiId | null>(null);
 
   const trackRef = useRef<HTMLDivElement>(null);
@@ -64,10 +73,6 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
   } | null>(null);
   const focusReturnRef = useRef<HTMLElement | null>(null);
 
-  const landmark = useMemo(
-    () => (selected ? (getLandmark(selected) ?? null) : null),
-    [selected],
-  );
   const poi = useMemo(
     () => (selectedPoi ? getPoi(selectedPoi) : null),
     [selectedPoi],
@@ -236,11 +241,11 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
   }, []);
 
   /**
-   * Focus is a modal pause, not a waypoint: opening a landmark or an object
-   * snapshots the exact scroll position, locks document scroll so the world
-   * behind the card cannot drift, and remembers where keyboard focus came from.
-   * Landmarks and hobby/studio objects share the lock so only one panel can be
-   * open at a time and an object cannot be opened behind a landmark card.
+   * Object focus is a modal pause, not a waypoint: opening a garden or cottage
+   * object snapshots the exact scroll position, locks document scroll so the
+   * world behind the card cannot drift, and remembers where keyboard focus came
+   * from. Landmark rows no longer open focus cards; they launch the project, so
+   * this lock is used only by the hobby/studio object cards.
    */
   const beginFocusLock = useCallback(() => {
     if (focusLockRef.current) return;
@@ -258,19 +263,61 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
     pinStage(true);
   }, [pinStage]);
 
-  const openFocus = useCallback(
+  /**
+   * Landmarks are project doors, not focus cards. A live project opens in its
+   * own tab through a real anchor click (so no WindowProxy or iframe is
+   * involved); the departure position is written to the session snapshot
+   * first. MEMENTOS OS has no live site, so its catalogued case study opens in
+   * this tab. Neither path touches the scroll position, camera, chapter or POI
+   * selection: the village waits exactly where it was left.
+   */
+  const launchProject = useCallback(
     (id: LandmarkId) => {
-      beginFocusLock();
-      setSelectedPoi(null);
-      setSelected(id);
+      const landmarkEntry = getLandmark(id);
+      if (!landmarkEntry) return;
+      const project = getProject(landmarkEntry.slug);
+      if (!project) return;
+
+      saveJourneySnapshot({
+        tab: activeTab,
+        scrollY: window.scrollY,
+        progress: currentRef.current,
+      });
+
+      const live = project.links.find(
+        (link) => link.kind === "live" && isExternalHref(link.href),
+      );
+      if (live) {
+        const anchor = document.createElement("a");
+        anchor.href = live.href;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.hidden = true;
+        anchor.setAttribute("aria-hidden", "true");
+        anchor.tabIndex = -1;
+        document.body.appendChild(anchor);
+        anchor.click();
+        anchor.remove();
+        setLaunchDeparture({
+          projectName: project.title,
+          scrollY: window.scrollY,
+        });
+        return;
+      }
+
+      const caseStudy = project.links.find(
+        (link) => link.kind === "case-study" && !isExternalHref(link.href),
+      );
+      if (caseStudy) {
+        router.push(`${caseStudy.href}?from=${activeTab}`);
+      }
     },
-    [beginFocusLock],
+    [activeTab, router],
   );
 
   const openPoiFocus = useCallback(
     (id: HobbyPoiId) => {
       beginFocusLock();
-      setSelected(null);
       setSelectedPoi(id);
     },
     [beginFocusLock],
@@ -278,7 +325,6 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
 
   /** Closing restores the exact snapshot and returns focus to its origin. */
   const closeFocus = useCallback(() => {
-    setSelected(null);
     setSelectedPoi(null);
     const lock = focusLockRef.current;
     if (!lock) return;
@@ -307,10 +353,44 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
       document.documentElement.style.overflow = lock.overflow;
       document.documentElement.style.scrollbarGutter = lock.gutter;
     }
-    setSelected(null);
     setSelectedPoi(null);
+    // A stale departure would otherwise offer to scroll back to the end of
+    // the journey after replay has returned the book to its opening.
+    setLaunchDeparture(null);
     scrollToProgress(0);
   }, [pinStage, scrollToProgress]);
+
+  const focusPlacesTrigger = useCallback(() => {
+    requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLButtonElement>(".places-menu-trigger")
+        ?.focus({ preventScroll: true });
+    });
+  }, []);
+
+  /**
+   * The return chip hands control back without a reload: jump straight to the
+   * saved departure offset (bypassing the stylesheet's smooth scrolling so the
+   * position is exact), let the experience re-measure, then drop the chip and
+   * land focus on the Places control that opened it.
+   */
+  const returnToVillage = useCallback(() => {
+    const departure = launchDeparture;
+    if (!departure) return;
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, departure.scrollY);
+    root.style.scrollBehavior = previousBehavior;
+    measure();
+    setLaunchDeparture(null);
+    focusPlacesTrigger();
+  }, [focusPlacesTrigger, launchDeparture, measure]);
+
+  const dismissLaunchNotice = useCallback(() => {
+    setLaunchDeparture(null);
+    focusPlacesTrigger();
+  }, [focusPlacesTrigger]);
 
   const handleTabChange = useCallback((tab: MementosTab) => {
     setActiveTab(tab);
@@ -339,15 +419,15 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
       <SceneMount
         progressRef={currentRef}
         quality={quality}
-        focus={landmark}
-        selected={selected}
-        onSelect={openFocus}
+        focus={null}
+        selected={null}
+        onSelect={launchProject}
         selectedPoi={selectedPoi}
         onPoiFocus={openPoiFocus}
         capture={capture}
       />
     ),
-    [capture, landmark, openFocus, openPoiFocus, quality, selected, selectedPoi],
+    [capture, launchProject, openPoiFocus, quality, selectedPoi],
   );
 
   if (plain || reduced) {
@@ -418,20 +498,24 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
             onNext={() => goAdjacent(1)}
             onReplay={replay}
             landmarks={LANDMARKS}
-            selectedId={selected}
-            onSelectLandmark={openFocus}
+            onSelectLandmark={launchProject}
             onClearLandmark={closeFocus}
             pois={WORLD_POIS}
             selectedPoiId={selectedPoi}
             onSelectPoi={openPoiFocus}
           />
+
+          {launchDeparture ? (
+            <ReturnToVillage
+              projectName={launchDeparture.projectName}
+              onReturn={returnToVillage}
+              onDismiss={dismissLaunchNotice}
+            />
+          ) : null}
         </div>
       </div>
 
-      {landmark ? (
-        <FocusPanel landmark={landmark} onClose={closeFocus} />
-      ) : null}
-      {!landmark && poi ? <PoiPanel poi={poi} onClose={closeFocus} /> : null}
+      {poi ? <PoiPanel poi={poi} onClose={closeFocus} /> : null}
 
       <div className="chapters-notes">
         <div className="container">

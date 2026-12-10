@@ -138,7 +138,6 @@ test.describe("journey HUD contracts", () => {
         ".journey-wordmark",
         ".chapter-jump > summary",
         ".places-menu-trigger",
-        ".journey-hud .plain-toggle",
         ".compass",
         ".journey-controls",
         ".skip-link",
@@ -181,5 +180,16 @@ test.describe("journey HUD contracts", () => {
         ).toBeLessThanOrEqual(geometry.width + 1);
       }
     }
+
+    // Simplification contract: the HUD no longer carries a project-index
+    // shortcut or a plain-mode toggle. Plain mode belongs to the footer.
+    const hud = page.locator(".journey-hud");
+    await expect(hud.locator('a[href="/work"]')).toHaveCount(0);
+    await expect(hud.locator(".plain-toggle")).toHaveCount(0);
+
+    const footerToggle = page.locator(".site-footer .plain-toggle");
+    await footerToggle.scrollIntoViewIfNeeded();
+    await expect(footerToggle).toBeVisible();
+    await expect(footerToggle).toBeInViewport();
   });
 });

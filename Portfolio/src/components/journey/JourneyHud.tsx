@@ -1,13 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { createPortal } from "react-dom";
 import ChapterJump from "@/components/journey/ChapterJump";
 import Compass from "@/components/journey/Compass";
 import DialogueCard from "@/components/journey/DialogueCard";
 import JourneyControls from "@/components/journey/JourneyControls";
 import PlacesMenu from "@/components/journey/PlacesMenu";
-import PlainModeToggle from "@/components/site/PlainModeToggle";
 import type { Chapter } from "@/data/journey";
 import {
   LANDMARKS,
@@ -52,7 +50,6 @@ export default function JourneyHud({
   progress,
   atStart,
   atEnd,
-  plain,
   onJump,
   onPrevious,
   onNext,
@@ -132,10 +129,6 @@ export default function JourneyHud({
               onSelectPoi={onSelectPoi}
             />
           ) : null}
-          <Link className="hud-link" href="/work">
-            Project index
-          </Link>
-          <PlainModeToggle plain={plain} />
           <Compass
             progress={progress}
             chapters={chapters}
