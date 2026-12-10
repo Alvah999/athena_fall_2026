@@ -1,0 +1,29 @@
+Beyond the Sketchbook — endpoint + parity verification
+Generated: 2026-12-10T07:42:14.672Z
+URL: http://127.0.0.1:3100/?capture=1&quality=high
+Viewport: 1440x900 @1x (HUD hidden, animations frozen)
+Renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version) / Google Inc. (Apple)
+Threshold: ≤0.15% pixels differing and mean channel Δ < 1
+
+Endpoints
+endpoint-p0-vs-p1: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+endpoint-p0-vs-p0-return: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+endpoint-p0-vs-p0-after-reverse: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+
+Forward vs reverse checkpoints
+checkpoint-008: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+checkpoint-018: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+checkpoint-028: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+checkpoint-035: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+checkpoint-050: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+checkpoint-065: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+checkpoint-078: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+checkpoint-090: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+checkpoint-096: 0.0000% pixels differ (0/1296000), mean Δ 0.0000, max Δ 0, >2Δ 0.0000% — PASS
+
+Application console errors: 0
+Infrastructure console errors (HMR websocket, not a failure): 0
+Page errors: 0
+Failed requests: 1
+
+Overall: PASS
