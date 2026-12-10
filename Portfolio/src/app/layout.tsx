@@ -24,9 +24,28 @@ export default async function RootLayout({
 }) {
   const plain = await readPlainMode();
 
+  // The pre-paint script below sets data-motion before hydration to match the
+  // user's media query. The server cannot know that preference, so it emits
+  // the same default the script falls back to and lets React skip the
+  // attribute diff for this element.
   return (
-    <html lang="en" data-plain={plain ? "true" : undefined}>
+    <html
+      lang="en"
+      data-plain={plain ? "true" : undefined}
+      data-motion="full"
+      suppressHydrationWarning
+    >
       <body>
+        {/*
+          Runs before hydration/paint so CSS and the 3D shell agree on motion
+          preference from the very first frame. Keep the payload static.
+        */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){try{var q=window.matchMedia('(prefers-reduced-motion: reduce)');document.documentElement.dataset.motion=q.matches?'reduced':'full';}catch(e){document.documentElement.dataset.motion='full';}})();",
+          }}
+        />
         <a className="visually-hidden" href="#main">
           Skip to content
         </a>

@@ -9,8 +9,10 @@ import {
 } from "react";
 import SceneFallback from "@/components/journey/SceneFallback";
 import { supportsWebGL } from "@/lib/webgl";
-import type { MementosTab } from "@/lib/mementos";
+import type { Landmark, LandmarkId } from "@/data/landmarks";
+import type { HobbyPoiId } from "@/data/hobbies";
 import type { ProgressRef } from "@/types/journey";
+import type { QualityTier } from "@/world/config";
 
 const SketchbookCanvas = dynamic(
   () => import("@/components/scene/SketchbookCanvas"),
@@ -46,23 +48,37 @@ class SceneErrorBoundary extends Component<
 
 type Props = {
   progressRef: ProgressRef;
-  activeTab: MementosTab;
+  quality: QualityTier;
+  focus: Landmark | null;
+  selected?: LandmarkId | null;
+  onSelect?: (id: LandmarkId) => void;
+  selectedPoi?: HobbyPoiId | null;
+  onPoiFocus?: (id: HobbyPoiId) => void;
+  capture?: boolean;
   disabled?: boolean;
 };
 
+type SceneStatus = "checking" | "ready" | "unsupported";
+
 export default function SceneMount({
   progressRef,
-  activeTab,
+  quality,
+  focus,
+  selected,
+  onSelect,
+  selectedPoi,
+  onPoiFocus,
+  capture = false,
   disabled = false,
 }: Props) {
-  const [webgl, setWebgl] = useState<boolean | null>(null);
+  const [status, setStatus] = useState<SceneStatus>("checking");
 
   useEffect(() => {
-    setWebgl(supportsWebGL());
+    setStatus(supportsWebGL() ? "ready" : "unsupported");
   }, []);
 
   if (disabled) return <SceneFallback reason="reduced" />;
-  if (webgl === null) {
+  if (status === "checking") {
     return (
       <div className="scene-skeleton" data-testid="scene-loading">
         <div>
@@ -72,11 +88,20 @@ export default function SceneMount({
       </div>
     );
   }
-  if (!webgl) return <SceneFallback reason="webgl" />;
+  if (status === "unsupported") return <SceneFallback reason="webgl" />;
 
   return (
     <SceneErrorBoundary fallback={<SceneFallback reason="error" />}>
-      <SketchbookCanvas progressRef={progressRef} activeTab={activeTab} />
+      <SketchbookCanvas
+        progressRef={progressRef}
+        quality={quality}
+        focus={focus}
+        selected={selected}
+        onSelect={onSelect}
+        selectedPoi={selectedPoi}
+        onPoiFocus={onPoiFocus}
+        capture={capture}
+      />
     </SceneErrorBoundary>
   );
 }

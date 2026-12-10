@@ -44,7 +44,7 @@ test.describe("plain mode and fallbacks", () => {
     await expect(page.locator(".plain-banner")).toContainText(
       /Plain version is on/i,
     );
-    await expect(page.locator(".static-chapters li")).toHaveCount(6);
+    await expect(page.locator(".static-chapters li")).toHaveCount(10);
     await expect(
       page.getByRole("heading", { level: 2, name: "MEMENTOS OS" }),
     ).toBeVisible();
@@ -75,7 +75,7 @@ test.describe("plain mode and fallbacks", () => {
     await expect(page.getByTestId("scene-fallback")).toContainText(
       "cannot show WebGL",
     );
-    await expect(page.locator(".static-chapters li")).toHaveCount(6);
+    await expect(page.locator(".static-chapters li")).toHaveCount(10);
   });
 
   test("no JavaScript still exposes the story and tab links", async ({
@@ -86,7 +86,7 @@ test.describe("plain mode and fallbacks", () => {
     await page.goto(`${BASE_URL}/sketchbook`);
 
     await expect(page.locator(".journey")).toBeHidden();
-    await expect(page.locator(".static-chapters li")).toHaveCount(6);
+    await expect(page.locator(".static-chapters li")).toHaveCount(10);
 
     const personTab = page.getByRole("tab", { name: "Person" });
     await expect(personTab).toHaveAttribute(
@@ -119,6 +119,6 @@ test.describe("reduced motion", () => {
     ).toBeVisible();
     await expect(page.locator(".notice")).toContainText(/Reduced motion is on/i);
     await expect(page.locator(".journey")).toHaveCount(0);
-    await expect(page.locator(".static-chapters li")).toHaveCount(6);
+    await expect(page.locator(".static-chapters li")).toHaveCount(10);
   });
 });

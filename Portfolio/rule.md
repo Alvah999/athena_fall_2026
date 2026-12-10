@@ -1,34 +1,35 @@
 # Beyond the Sketchbook — implementation rules
 
-- Work only in the portfolio repository. Featured projects are references. Preserve unrelated changes and follow the repo’s package manager and scripts.
-- Plan mode is read-only. After approval, implement only the named milestone. Keep public release separate from prototype review.
+> The earlier doorway/modern-city rules are superseded by the cozy-fantasy direction. This file is the current contract; see `MASTER_SPEC.md` for the full specification.
 
-## World-first rule
+## World-first
 
-- In the immersive route, the 3D world is the primary experience, not decoration inside a conventional page.
-- Do not add traditional stacked homepage sections, a hero banner, a project-card grid, or independent canvases per chapter inside the journey.
-- Use one persistent fullscreen canvas. Overlay only the minimum readable HUD, controls, captions and accessible alternatives.
-- Scroll is the timeline. Every position, rotation, scale, opacity and camera move must be a pure function of a single normalized progress value, so forward and reverse scroll match.
-- Drive the camera choreography through a paused GSAP timeline scrubbed by the damped scroll progress. Do not use scroll position as a one-way trigger.
-- Keep the book, city and characters in one coordinate space. The city must physically emerge from the pages; never composite a separate scene that looks pasted on.
-- Build handcrafted miniature geometry: buildings, roads, moving cars, trees and characters. Prefer procedural primitives and locally generated textures to external assets.
-- Keep the lavender paper (#F2EDF8), graphite ink (#201A30) and plum controls (#5E448A). Preserve actual project screenshot colors. Use handwriting only for short annotations.
-- Use soft shadows and restrained warm/cool lighting. Cap DPR and draw calls so mid-range mobile devices remain usable.
-- Mini K is one persistent animated rig. Do not spawn duplicate protagonists in separate chapters.
-- The original closed-book composition must be recoverable exactly when the timeline returns to zero.
+- The 3D world is the experience. No conventional hero, project-card grid or stacked sections inside the journey. Keep only the minimal readable HUD, dialogue, controls and accessible alternatives.
+- One persistent fullscreen canvas. One normalized scroll progress. One damping stage. Every structural transform is a pure function of progress; endpoints snap exactly and reverse playback matches.
+- No second camera damping, no hard cuts, no route changes inside the journey, no independent per-chapter canvases.
+- Book, village and character share one coordinate space. The village rises from the pages physically; it is never a separate composited scene.
+- Real geometry, hand-painted canvas textures, warm sunlight, one directional shadow light plus ambient, restrained atmosphere. No excessive bloom or post-processing.
+- Mini KHUSLEN is one persistent character built to the authoritative reference; no substitute and no duplicate protagonists.
+- The original closed-book composition must be recoverable exactly at p=1 and by Replay without a reload.
 
-## Content and accessibility
+## Content and privacy
 
-- Keep project data in one catalog. Render readable content and navigation independently of the 3D canvas.
-- Provide plain mode, reduced motion, a visible WebGL fallback, keyboard access, focus indicators and a skip path to MEMENTOS.
-- Scroll controls crossings in both directions. Provide visible touch alternatives where scrolling alone is insufficient.
-- Verify links, screenshots, credits and project status. Label demo data and temporary assets. Omit unavailable destinations and report missing inputs.
-- Credit KHUSLEN as sole developer of MEMENTOS and label the separate UI/UX contribution name as a placeholder until confirmed.
-- Do not expose AKA OS publicly. Do not fabricate public claims, links or credits.
-- Request camera permission only after the visitor chooses mirroring, if that later feature is built.
+- Keep `src/data/projects.ts` as the single factual catalog. No duplicated or invented claims.
+- AKA OS is never publicly exposed. Virtual Gallery stays out of the world until rights/release approval. Virtual Dog remains withheld.
+- Never invent bio, education, contact details, credits or personal facts. Label demo data and missing content.
+- Keep MEMENTOS credits and the case-study placeholder label intact.
 
-## Verification
+## Accessibility
 
-- Run the production build and typecheck.
-- Exercise the requested journeys through the UI and report checks actually performed, failures and unverified behavior.
-- For visual milestones, stop for approval before expanding the next chapters.
+- Keyboard access to every landmark and interaction; Escape exits focus and restores prior scroll/progress/camera; no focus trap.
+- Reduced motion detected before first paint; never mount the canvas for reduced-motion visitors. Plain mode and WebGL/error/context-loss fallbacks remain.
+- No-JS visitors get the ten written chapters, the project index, MEMENTOS and links.
+- No horizontal overflow at mobile widths; visible focus styles; labelled controls.
+- Audio muted by default, explicit activation, original/synthesised cues only.
+
+## Verification and honest reporting
+
+- Run typecheck, production build and Playwright suites at each milestone.
+- Capture actual browser screenshots at 0, 8, 18, 28, 35, 50, 65, 78, 90, 96, 100% and compare with references. Compilation is not visual proof.
+- Never claim modelling, rigging, tests, performance or deployment without evidence. Report limitations and blockers.
+- No paid assets, external asset services or public deployment without approval.

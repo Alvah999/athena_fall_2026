@@ -660,6 +660,316 @@ dd {
   border-radius: 999px;
 }
 
+/* ---------- journey HUD (parchment + copper) ---------- */
+
+/* The focus chip is portaled out of .journey-hud (see JourneyHud), so its
+   layer repeats the parchment palette instead of inheriting it. */
+.journey-hud,
+.journey-focus-chip-layer {
+  --parchment: rgba(246, 236, 216, 0.9);
+  --parchment-solid: #f4e6cc;
+  --parchment-line: rgba(122, 84, 48, 0.34);
+  --copper: #9c5f33;
+  --copper-deep: #6e4021;
+  --gold: #c9973f;
+  --hud-ink: #3a2a1c;
+  color: var(--hud-ink);
+}
+
+.journey-wordmark {
+  margin: 0;
+  color: var(--copper-deep);
+  letter-spacing: 0.01em;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.journey-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  pointer-events: auto;
+}
+
+/* The journey is full-bleed: the global chrome is replaced by the HUD, which
+   carries its own wordmark, project link and plain-mode toggle. */
+body:has(.journey) .site-header {
+  display: none;
+}
+
+.journey-tools .plain-toggle {
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--parchment-line);
+  border-radius: 999px;
+  background: var(--parchment);
+  color: var(--copper-deep);
+  font-size: 0.8rem;
+  font-weight: 650;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: background-color 200ms ease;
+}
+
+.journey-tools .plain-toggle:hover {
+  background: var(--parchment-solid);
+  color: var(--copper-deep);
+}
+
+.hud-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--parchment-line);
+  border-radius: 999px;
+  background: var(--parchment);
+  color: var(--copper-deep);
+  font-size: 0.8rem;
+  font-weight: 650;
+  backdrop-filter: blur(6px);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.hud-link:hover {
+  background: var(--parchment-solid);
+  transform: translateY(-1px);
+}
+
+.chapter-jump {
+  position: relative;
+}
+
+.chapter-jump > summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--parchment-line);
+  border-radius: 999px;
+  background: var(--parchment);
+  color: var(--copper-deep);
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  user-select: none;
+  backdrop-filter: blur(6px);
+  transition: background-color 200ms ease;
+}
+
+.chapter-jump > summary::-webkit-details-marker {
+  display: none;
+}
+
+.chapter-jump > summary:hover,
+.chapter-jump[open] > summary {
+  background: var(--parchment-solid);
+}
+
+.chapter-jump nav {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  right: 0;
+  z-index: 8;
+  width: min(300px, calc(100vw - 2.4rem));
+  max-height: min(60vh, 460px);
+  overflow: auto;
+  padding: 0.45rem;
+  background: var(--parchment-solid);
+  border: 1px solid var(--parchment-line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.chapter-jump ol {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.12rem;
+}
+
+.chapter-jump button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.7rem 1fr;
+  gap: 0.55rem;
+  align-items: baseline;
+  padding: 0.45rem 0.55rem;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--hud-ink);
+  font-size: 0.86rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chapter-jump button:hover {
+  background: rgba(156, 95, 51, 0.1);
+}
+
+.chapter-jump button[aria-current="step"] {
+  background: rgba(156, 95, 51, 0.16);
+  font-weight: 700;
+}
+
+.chapter-jump-number {
+  font-family: var(--serif);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: var(--copper);
+}
+
+.compass {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  flex: none;
+  filter: drop-shadow(0 6px 14px rgba(74, 48, 26, 0.18));
+}
+
+.compass svg {
+  width: 100%;
+  height: 100%;
+}
+
+.compass-face {
+  fill: #f6ead2;
+  stroke: rgba(122, 84, 48, 0.55);
+  stroke-width: 1;
+}
+
+.compass-ring {
+  fill: none;
+  stroke: rgba(122, 84, 48, 0.35);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 2.4;
+}
+
+.compass-tick {
+  stroke: rgba(110, 64, 33, 0.55);
+  stroke-width: 1.6;
+}
+
+.compass-needle {
+  fill: var(--copper);
+  transform-box: view-box;
+  transform-origin: 50px 50px;
+  transition: transform 180ms linear;
+}
+
+.compass-pin {
+  fill: var(--gold);
+  stroke: rgba(110, 64, 33, 0.6);
+  stroke-width: 0.8;
+}
+
+.compass-letter {
+  position: absolute;
+  left: 50%;
+  bottom: 0.2rem;
+  transform: translateX(-50%);
+  font-family: var(--serif);
+  font-size: 0.5rem;
+  letter-spacing: 0.08em;
+  color: var(--copper-deep);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.journey-lower {
+  pointer-events: none;
+}
+
+.chapter-copy {
+  position: absolute;
+  left: clamp(1.1rem, 4vw, 3rem);
+  top: auto;
+  bottom: clamp(4.6rem, 11vh, 6.5rem);
+  max-width: min(360px, 40vw);
+  padding: 1rem 1.2rem 1.05rem;
+  background: var(--parchment);
+  border: 1px solid var(--parchment-line);
+  border-radius: 4px 14px 14px 14px;
+  backdrop-filter: blur(7px);
+  box-shadow: var(--shadow-soft);
+  pointer-events: auto;
+}
+
+.chapter-copy .chapter-kicker {
+  color: var(--copper);
+  margin-bottom: 0.3rem;
+}
+
+.chapter-copy h2 {
+  color: var(--hud-ink);
+}
+
+.chapter-dialogue {
+  margin: 0.45rem 0 0.5rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--copper-deep);
+}
+
+.chapter-speaker {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--copper);
+}
+
+.chapter-body {
+  color: #4f4032;
+  font-size: 0.9rem;
+}
+
+.journey-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  pointer-events: auto;
+}
+
+.journey-arrow {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--parchment-line);
+  border-radius: 50%;
+  background: var(--parchment);
+  color: var(--copper-deep);
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 200ms ease, transform 200ms ease;
+}
+
+.journey-arrow:hover:not(:disabled) {
+  background: var(--parchment-solid);
+  transform: translateY(-1px);
+}
+
+.journey-arrow:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.journey-controls .btn {
+  background: var(--parchment);
+  border-color: var(--parchment-line);
+  color: var(--copper-deep);
+}
+
+.journey-controls .btn:hover {
+  background: var(--parchment-solid);
+}
+
 .mobile-only {
   display: none;
 }
@@ -752,13 +1062,60 @@ dd {
   .chapter-copy {
     left: 1rem;
     right: 1rem;
-    top: 4.4rem;
+    top: auto;
+    bottom: 5.4rem;
     max-width: none;
+    max-height: 38vh;
+    overflow: auto;
     padding: 0.8rem 1rem;
+    border-radius: 4px 12px 12px 12px;
   }
 
   .chapter-copy p:last-child {
     font-size: 0.86rem;
+  }
+
+  .chapter-copy h2 {
+    font-size: 1.25rem;
+  }
+
+  .journey-wordmark {
+    font-size: 0.95rem;
+  }
+
+  .hud-link {
+    display: none;
+  }
+
+  .journey-tools {
+    gap: 0.35rem;
+  }
+
+  .journey-tools .plain-toggle {
+    padding: 0.36rem 0.6rem;
+    font-size: 0.72rem;
+  }
+
+  .chapter-jump-label {
+    display: none;
+  }
+
+  .compass {
+    width: 48px;
+    height: 48px;
+  }
+
+  .compass-letter {
+    display: none;
+  }
+
+  .journey-controls {
+    gap: 0.4rem;
+  }
+
+  .journey-arrow {
+    width: 38px;
+    height: 38px;
   }
 
   .desktop-only {
@@ -1723,5 +2080,1020 @@ html[data-plain="true"] .chevron {
 
   .case-flow li {
     padding-left: 2.2rem;
+  }
+}
+
+/* ---------- focus card, places index and HUD polish ---------- */
+
+/* The HUD stays in the margins. Top controls may wrap on narrow phones but
+   never force horizontal overflow. Safe-area padding keeps the controls clear
+   of notches and home indicators. */
+.journey-hud {
+  padding-top: max(1.4rem, env(safe-area-inset-top));
+  padding-bottom: max(1.8rem, env(safe-area-inset-bottom));
+}
+
+.journey-top {
+  flex-wrap: wrap;
+  row-gap: 0.4rem;
+}
+
+.journey-wordmark {
+  margin-right: auto;
+}
+
+.journey-tools {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.journey-tools > * {
+  flex: none;
+}
+
+/* Focus status pill: small, top-right, and only present while a card is open.
+   It is portaled to <body> so the focus card's scrim cannot cover it; this
+   fixed layer sits below the HUD's top margin and above the scrim (60/70). */
+.journey-focus-chip-layer {
+  position: fixed;
+  top: max(6rem, calc(env(safe-area-inset-top) + 5.55rem));
+  right: clamp(1.1rem, 4vw, 3rem);
+  z-index: 80;
+  display: flex;
+  justify-content: flex-end;
+  max-width: calc(100vw - 2.2rem);
+  pointer-events: none;
+}
+
+.journey-focus-chip {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  margin: 0;
+  pointer-events: none;
+}
+
+.journey-focus-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 32px;
+  padding: 0.2rem 0.3rem 0.2rem 0.55rem;
+  border: 1px solid var(--parchment-line);
+  border-radius: 999px;
+  background: var(--parchment);
+  color: var(--copper-deep);
+  font-size: 0.76rem;
+  font-weight: 650;
+  line-height: 1.2;
+  pointer-events: auto;
+  backdrop-filter: blur(6px);
+}
+
+.journey-focus-swatch {
+  width: 9px;
+  height: 9px;
+  flex: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+/* Long landmark names must not push the pill past the viewport at 320px. */
+.journey-focus-pill > span:nth-child(2) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.journey-focus-close {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--parchment-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--copper-deep);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.journey-focus-close:hover {
+  background: var(--parchment-solid);
+}
+
+/* ---------- places index ---------- */
+
+.places-menu {
+  position: relative;
+}
+
+.places-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  border: 1px solid var(--parchment-line);
+  border-radius: 999px;
+  background: var(--parchment);
+  color: var(--copper-deep);
+  font-size: 0.8rem;
+  font-weight: 650;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 200ms ease;
+}
+
+.places-menu-trigger:hover,
+.places-menu-trigger[aria-expanded="true"] {
+  background: var(--parchment-solid);
+}
+
+/* The trigger is narrow and lives near the right edge, so a wider panel is
+   centred beneath it rather than right-aligned; the two-column layout (see the
+   min-width:720px rule) then stays inside the viewport down to 720px. */
+.places-menu-panel {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  right: auto;
+  z-index: 9;
+  width: min(320px, calc(100vw - 2.4rem));
+  max-height: min(82vh, 760px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  transform: translateX(-50%);
+  padding: 0.45rem;
+  background: var(--parchment-solid);
+  border: 1px solid var(--parchment-line);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+}
+
+.places-menu-heading {
+  padding: 0.3rem 0.55rem 0.45rem;
+  color: var(--copper);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.places-menu-heading-sub {
+  margin-top: 0.35rem;
+  padding-top: 0.6rem;
+  border-top: 1px dashed color-mix(in srgb, var(--copper) 28%, transparent);
+}
+
+.places-menu-list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.12rem;
+}
+
+.places-menu-item {
+  width: 100%;
+  min-height: 46px;
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr);
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.55rem;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--hud-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.places-menu-item:hover {
+  background: rgba(156, 95, 51, 0.1);
+}
+
+.places-menu-item[aria-current="true"] {
+  background: rgba(201, 151, 63, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(156, 95, 51, 0.32);
+}
+
+.places-menu-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+
+.places-menu-item[aria-current="true"] .places-menu-dot {
+  box-shadow:
+    0 0 0 2px var(--parchment-solid),
+    0 0 0 3.5px var(--gold);
+}
+
+.places-menu-text {
+  display: grid;
+  gap: 0.05rem;
+  min-width: 0;
+}
+
+.places-menu-short {
+  font-family: var(--serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--hud-ink);
+}
+
+.places-menu-full {
+  overflow: hidden;
+  color: var(--copper);
+  font-size: 0.66rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.places-menu-item:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ---------- diegetic compass detail ---------- */
+
+.compass-face {
+  fill: url(#compass-face-glow);
+  stroke: rgba(122, 84, 48, 0.55);
+  stroke-width: 1;
+}
+
+.compass-gold-ring {
+  fill: none;
+  stroke-width: 2.4;
+}
+
+.compass-inner-ring {
+  fill: none;
+  stroke: rgba(122, 84, 48, 0.24);
+  stroke-width: 0.7;
+}
+
+.compass-rose {
+  fill: rgba(156, 95, 51, 0.14);
+}
+
+.compass-rose path:first-child {
+  fill: rgba(201, 151, 63, 0.5);
+}
+
+.compass-landmark {
+  stroke: rgba(255, 249, 235, 0.9);
+  stroke-width: 0.7;
+}
+
+.compass-landmark-active {
+  stroke: var(--copper-deep);
+  stroke-width: 1.1;
+  filter: drop-shadow(0 0 2px rgba(201, 151, 63, 0.95));
+}
+
+.compass-needle-north {
+  fill: var(--copper);
+}
+
+.compass-needle-tail {
+  fill: var(--gold);
+  opacity: 0.85;
+}
+
+.compass-cardinals text {
+  fill: var(--copper-deep);
+  font-family: var(--serif);
+  font-size: 7.5px;
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+  dominant-baseline: middle;
+  opacity: 0.78;
+}
+
+/* ---------- focus card ---------- */
+
+.focus-panel-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+}
+
+.focus-panel-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  background:
+    radial-gradient(110% 120% at 82% 50%, rgba(36, 26, 52, 0.38), transparent 62%),
+    rgba(17, 12, 28, 0.62);
+  backdrop-filter: blur(2px);
+  animation: focus-fade 180ms ease-out;
+}
+
+.focus-panel {
+  --focus-paper: #f6ead2;
+  --focus-paper-deep: #eeddbc;
+  --focus-ink: #3a2a1c;
+  --focus-soft: #4f4032;
+  --focus-line: rgba(122, 84, 48, 0.36);
+  --focus-copper: #6e4021;
+  --focus-gold: #b58b3f;
+  position: absolute;
+  top: 50%;
+  right: clamp(1rem, 3.5vw, 2.75rem);
+  width: min(430px, calc(100vw - 2rem));
+  max-height: min(82vh, 760px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateY(-50%);
+  padding: 0;
+  color: var(--focus-ink);
+  background:
+    radial-gradient(120% 80% at 100% 0, rgba(255, 255, 255, 0.5), transparent 56%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(122, 84, 48, 0.035) 0 1px,
+      transparent 1px 5px
+    ),
+    var(--focus-paper);
+  border: 1px solid var(--focus-line);
+  border-radius: 18px 4px 18px 18px;
+  box-shadow:
+    0 30px 80px rgba(12, 9, 20, 0.52),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.32);
+  pointer-events: auto;
+  animation: focus-rise 220ms ease-out;
+}
+
+.focus-panel-accent {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: block;
+  height: 4px;
+  margin-bottom: -4px;
+  background: var(--focus-accent, var(--plum));
+  border-radius: 18px 4px 0 0;
+}
+
+.focus-botanical {
+  position: absolute;
+  z-index: 0;
+  width: 58px;
+  height: 58px;
+  color: var(--focus-gold);
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.focus-botanical-tl {
+  top: 0.55rem;
+  left: 0.55rem;
+}
+
+.focus-botanical-tr {
+  top: 0.55rem;
+  right: 0.55rem;
+  transform: scaleX(-1);
+}
+
+.focus-botanical-bl {
+  bottom: 0.55rem;
+  left: 0.55rem;
+  transform: scaleY(-1);
+}
+
+.focus-botanical-br {
+  right: 0.55rem;
+  bottom: 0.55rem;
+  transform: scale(-1);
+}
+
+.focus-panel-head {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem 0.9rem;
+  padding: 1.15rem 1.35rem 0.65rem;
+  background: linear-gradient(
+    180deg,
+    var(--focus-paper) 0%,
+    rgba(246, 234, 210, 0.94) 88%,
+    rgba(246, 234, 210, 0.86) 100%
+  );
+  border-bottom: 1px solid rgba(122, 84, 48, 0.16);
+  border-radius: 18px 4px 0 0;
+}
+
+.focus-panel-heading {
+  min-width: 0;
+  flex: 1 1 12rem;
+}
+
+.focus-panel-kicker {
+  color: var(--focus-copper);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.focus-panel h2 {
+  margin: 0.18rem 0 0.15rem;
+  color: var(--focus-ink);
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3.4vw, 1.95rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+
+.focus-panel-subtitle {
+  color: var(--focus-soft);
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.focus-panel-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 40px;
+  margin-left: auto;
+  padding: 0.38rem 0.72rem;
+  border: 1px solid var(--focus-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.34);
+  color: var(--focus-copper);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.focus-panel-close:hover {
+  background: rgba(255, 255, 255, 0.62);
+}
+
+.focus-panel-close span:first-child {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.focus-panel-body {
+  position: relative;
+  z-index: 1;
+  padding: 0.8rem 1.35rem max(1.35rem, env(safe-area-inset-bottom));
+}
+
+.focus-panel-reaction {
+  margin-bottom: 0.9rem;
+  padding: 0.1rem 0 0.1rem 0.75rem;
+  border-left: 3px solid var(--focus-accent, var(--gold));
+  color: var(--focus-copper);
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-style: italic;
+  line-height: 1.45;
+}
+
+.focus-panel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.focus-panel-status,
+.focus-panel-evidence {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 0.14rem 0.55rem;
+  border: 1px solid var(--focus-line);
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.focus-panel-status {
+  background: rgba(122, 84, 48, 0.07);
+  color: var(--focus-copper);
+}
+
+.focus-panel-evidence[data-evidence="live-verified"] {
+  border-color: rgba(47, 74, 43, 0.34);
+  background: #e3ecd9;
+  color: #2f4a2b;
+}
+
+.focus-panel-evidence[data-evidence="source-only"] {
+  border-color: rgba(110, 64, 33, 0.34);
+  background: #efe2d2;
+  color: #6e4021;
+}
+
+.focus-panel-evidence[data-evidence="local-build-only"] {
+  border-color: rgba(60, 53, 96, 0.32);
+  background: #e4e2ee;
+  color: #3c3560;
+}
+
+.focus-panel-evidence[data-evidence="wireframe-only"] {
+  border-color: rgba(74, 47, 107, 0.32);
+  background: #eadff2;
+  color: #4a2f6b;
+}
+
+.focus-panel-evidence-note {
+  margin-top: 0.4rem;
+  color: var(--focus-soft);
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.focus-panel-section {
+  margin-top: 1rem;
+}
+
+.focus-panel-section h3 {
+  margin-bottom: 0.25rem;
+  color: var(--focus-copper);
+  font-family: var(--sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.focus-panel-section p {
+  color: var(--focus-soft);
+  font-size: 0.89rem;
+  line-height: 1.55;
+}
+
+.focus-panel-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0;
+  list-style: none;
+}
+
+.focus-panel-tech li {
+  padding: 0.2rem 0.5rem;
+  border: 1px solid rgba(122, 84, 48, 0.26);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  color: var(--focus-copper);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.focus-panel-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+
+.focus-panel-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid rgba(110, 64, 33, 0.38);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  color: var(--focus-copper);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: rgba(110, 64, 33, 0.4);
+  text-underline-offset: 3px;
+}
+
+.focus-panel-links a:hover {
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.focus-panel-note {
+  padding: 0.65rem 0.7rem;
+  border-left: 2px solid rgba(181, 139, 63, 0.7);
+  border-radius: 0 8px 8px 0;
+  background: rgba(122, 84, 48, 0.06);
+}
+
+.focus-panel-empty {
+  margin-top: 0.6rem;
+  color: var(--focus-soft);
+  font-size: 0.9rem;
+}
+
+.focus-panel :focus-visible {
+  outline-color: var(--focus-copper);
+  outline-offset: 2px;
+}
+
+.focus-panel-links a:focus-visible {
+  outline-offset: 2px;
+}
+
+@keyframes focus-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes focus-rise {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-50% + 14px));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes focus-sheet {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- responsive polish: phones, short landscape, touch ---------- */
+
+@media (max-width: 760px) {
+  /* The trigger sits inside a wrapped tool row, so anchoring the popover to it
+     would push the panel off the left edge. Anchor it to the viewport instead. */
+  .places-menu-panel {
+    position: fixed;
+    top: max(6rem, calc(env(safe-area-inset-top) + 5.55rem));
+    right: max(0.8rem, env(safe-area-inset-right));
+    left: auto;
+    width: min(320px, calc(100vw - 1.6rem));
+    max-height: min(82vh, 760px);
+    transform: none;
+    z-index: 20;
+  }
+
+  .focus-panel-layer {
+    z-index: 70;
+  }
+
+  .focus-panel {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    max-height: 82vh;
+    transform: none;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 20px 20px 0 0;
+    animation-name: focus-sheet;
+  }
+
+  .focus-panel-accent {
+    height: 5px;
+    margin-bottom: -5px;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .focus-panel-head {
+    padding: 1.05rem 1.05rem 0.6rem;
+    border-radius: 20px 20px 0 0;
+  }
+
+  .focus-panel-body {
+    padding-right: 1.05rem;
+    padding-bottom: max(1.25rem, calc(env(safe-area-inset-bottom) + 0.9rem));
+    padding-left: 1.05rem;
+  }
+
+  .focus-panel-links a {
+    min-height: 44px;
+  }
+}
+
+/* Wide enough for the panel to show both halves of the index side by side.
+   This must follow the 760px block so it wins the width/max-height cascade. */
+@media (min-width: 720px) {
+  .places-menu-panel {
+    width: min(560px, calc(100vw - 1.6rem));
+  }
+
+  .places-menu-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 0.5rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .journey-hud {
+    padding-top: max(0.8rem, env(safe-area-inset-top));
+    padding-right: 0.8rem;
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+    padding-left: 0.8rem;
+  }
+
+  .journey-wordmark {
+    font-size: 0.88rem;
+  }
+
+  .journey-top {
+    gap: 0.35rem 0.5rem;
+  }
+
+  .journey-tools {
+    gap: 0.28rem;
+  }
+
+  .journey-tools .plain-toggle {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0.34rem 0.48rem;
+    font-size: 0.66rem;
+  }
+
+  .chapter-jump > summary,
+  .places-menu-trigger {
+    justify-content: center;
+    min-width: 44px;
+    padding: 0.38rem 0.46rem;
+    font-size: 0.7rem;
+  }
+
+  .chapter-jump-label,
+  .places-menu-label {
+    display: none;
+  }
+
+  .compass {
+    width: 44px;
+    height: 44px;
+  }
+
+  .journey-arrow {
+    width: 40px;
+    height: 40px;
+  }
+
+  /* On phones the chapter card becomes a compact bottom sheet: full width,
+     sitting just above the control row, with its own scroll for long chapters. */
+  .chapter-copy {
+    left: 0;
+    right: 0;
+    bottom: calc(4.4rem + env(safe-area-inset-bottom));
+    max-width: none;
+    max-height: min(34svh, 260px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.7rem 1rem 0.8rem;
+    border-right: 0;
+    border-bottom: 0;
+    border-left: 0;
+    border-radius: 16px 16px 0 0;
+    box-shadow: 0 -12px 28px rgba(58, 42, 28, 0.14);
+  }
+
+  .chapter-copy .chapter-kicker {
+    margin-bottom: 0.2rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+  }
+
+  .chapter-copy h2 {
+    font-size: 1.08rem;
+    line-height: 1.12;
+  }
+
+  .chapter-dialogue {
+    margin: 0.3rem 0 0.35rem;
+    font-size: 0.88rem;
+    line-height: 1.35;
+  }
+
+  .chapter-body {
+    font-size: 0.82rem;
+    line-height: 1.42;
+  }
+
+  .journey-bottom {
+    gap: 0.4rem;
+  }
+
+  .skip-link {
+    padding: 0.35rem 0.5rem;
+    font-size: 0.72rem;
+  }
+
+  .places-menu-panel {
+    width: min(300px, calc(100vw - 1.6rem));
+  }
+
+  .journey-focus-chip-layer {
+    right: 0.8rem;
+  }
+
+  .journey-focus-pill {
+    max-width: calc(100vw - 1.6rem);
+  }
+
+  .focus-panel h2 {
+    font-size: 1.42rem;
+  }
+
+  .focus-panel-close {
+    padding: 0.34rem 0.6rem;
+    font-size: 0.68rem;
+  }
+}
+
+/* A phone held sideways: the card becomes a right-hand column, never a sheet
+   taller than the viewport. */
+@media (max-height: 560px) and (orientation: landscape) {
+  .journey-hud {
+    padding-top: max(0.55rem, env(safe-area-inset-top));
+    padding-bottom: max(0.55rem, env(safe-area-inset-bottom));
+  }
+
+  .journey-wordmark {
+    font-size: 0.82rem;
+  }
+
+  .journey-tools {
+    gap: 0.25rem;
+  }
+
+  .chapter-jump > summary,
+  .places-menu-trigger,
+  .journey-tools .plain-toggle {
+    padding: 0.28rem 0.5rem;
+    font-size: 0.68rem;
+  }
+
+  .compass {
+    width: 42px;
+    height: 42px;
+  }
+
+  /* The focus card owns the right column here; the status pill would sit over
+     it, so the panel's own close button is the affordance in this orientation. */
+  .journey-focus-chip-layer {
+    display: none;
+  }
+
+  .places-menu-panel {
+    max-height: min(82vh, calc(100svh - 6.6rem));
+  }
+
+  .chapter-copy {
+    top: 3.6rem;
+    bottom: 3.2rem;
+    max-width: min(330px, 44vw);
+    max-height: calc(100svh - 7rem);
+    overflow: auto;
+  }
+
+  .focus-panel {
+    top: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    left: auto;
+    width: min(430px, 56vw);
+    max-height: none;
+    transform: none;
+    border: 1px solid var(--focus-line);
+    border-radius: 16px;
+    animation-name: none;
+  }
+
+  .focus-panel-accent {
+    border-radius: 16px 16px 0 0;
+  }
+
+  .focus-panel-head {
+    flex-wrap: nowrap;
+    gap: 0.4rem 0.55rem;
+    padding: 0.7rem 0.95rem 0.5rem;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .focus-panel-heading {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .focus-panel-kicker {
+    font-size: 0.58rem;
+  }
+
+  .focus-panel h2 {
+    margin: 0.08rem 0;
+    font-size: 1.22rem;
+  }
+
+  .focus-panel-subtitle {
+    font-size: 0.76rem;
+  }
+
+  .focus-panel-close {
+    min-height: 36px;
+    gap: 0.25rem;
+    padding: 0.28rem 0.55rem;
+    font-size: 0.64rem;
+  }
+
+  .focus-panel-close span:first-child {
+    font-size: 0.9rem;
+  }
+
+  .focus-panel-body {
+    padding: 0.6rem 0.95rem 0.9rem;
+  }
+
+  .focus-panel-reaction {
+    margin-bottom: 0.6rem;
+    font-size: 0.9rem;
+  }
+
+  .focus-panel-section {
+    margin-top: 0.7rem;
+  }
+}
+
+@media (pointer: coarse) {
+  .chapter-jump > summary,
+  .places-menu-trigger,
+  .journey-tools .plain-toggle,
+  .hud-link,
+  .skip-link,
+  .journey-controls .btn,
+  .focus-panel-close,
+  .focus-panel-links a {
+    min-height: 44px;
+  }
+
+  .journey-arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .journey-focus-pill {
+    min-height: 48px;
+  }
+
+  .journey-focus-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .places-menu-item {
+    min-height: 48px;
+  }
+
+  .site-header .desktop-nav a,
+  .site-header .desktop-nav button,
+  .mobile-menu > summary,
+  .mobile-menu nav a,
+  .mobile-menu nav button,
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .focus-panel-scrim,
+  .focus-panel {
+    animation: none;
   }
 }

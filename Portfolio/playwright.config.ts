@@ -10,6 +10,8 @@ export default defineConfig({
   use: {
     baseURL: "http://127.0.0.1:3100",
     channel: "chrome",
+    // Owner directive: never open visible browser windows (tests or captures).
+    headless: true,
     trace: "retain-on-failure",
   },
   projects: [

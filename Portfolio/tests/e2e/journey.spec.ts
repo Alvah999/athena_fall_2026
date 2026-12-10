@@ -31,7 +31,9 @@ test.describe("sketchbook journey", () => {
       .toBeGreaterThan(0.5);
 
     await expect(
-      page.getByTestId("chapter-copy").getByRole("heading", { name: "The book becomes a door." }),
+      page.getByTestId("chapter-copy").getByRole("heading", {
+        name: "I do have a life outside coding, you know.",
+      }),
     ).toBeVisible();
 
     await page.getByRole("link", { name: /Skip to MEMENTOS/i }).click();

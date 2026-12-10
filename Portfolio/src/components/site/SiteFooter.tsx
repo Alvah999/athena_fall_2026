@@ -12,7 +12,7 @@ export default function SiteFooter({ plain }: Props) {
         </span>
         <nav className="footer-links" aria-label="Footer">
           <Link href="/work">Work</Link>
-          <Link href="/sketchbook">Sketchbook</Link>
+          <Link href="/">Sketchbook</Link>
           <a
             href="https://github.com/Alvah999"
             target="_blank"

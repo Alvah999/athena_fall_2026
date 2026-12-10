@@ -1,4 +1,4 @@
-import { CHAPTERS } from "@/data/chapters";
+import { CHAPTERS } from "@/data/journey";
 
 export default function ChaptersStatic() {
   return (

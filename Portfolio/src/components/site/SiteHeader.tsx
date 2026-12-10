@@ -13,7 +13,7 @@ export default function SiteHeader({ plain }: Props) {
 
         <nav className="desktop-nav" aria-label="Primary">
           <Link href="/work">Work</Link>
-          <Link href="/sketchbook">Sketchbook</Link>
+          <Link href="/">Sketchbook</Link>
           <PlainModeToggle plain={plain} />
         </nav>
 
@@ -21,7 +21,7 @@ export default function SiteHeader({ plain }: Props) {
           <summary aria-label="Open menu">Menu</summary>
           <nav aria-label="Mobile">
             <Link href="/work">Work</Link>
-            <Link href="/sketchbook">Sketchbook</Link>
+            <Link href="/">Sketchbook</Link>
             <PlainModeToggle plain={plain} />
           </nav>
         </details>

@@ -1,0 +1,79 @@
+{
+  "generatedAt": "2026-12-10T04:15:44.685Z",
+  "baseUrl": "http://127.0.0.1:3100",
+  "url": "http://127.0.0.1:3100/?quality=high",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "deviceScaleFactor": 1,
+  "durationMs": 6000,
+  "warmupMs": 2000,
+  "targetProgress": 0.5,
+  "progressMove": {
+    "ok": true,
+    "hook": false,
+    "progress": 0.4908,
+    "elapsedMs": 657.2000000476837
+  },
+  "measured": {
+    "sampledFrames": 361,
+    "sampledWallMs": 6004.799999999999,
+    "averageFrameMs": 16.633795013850413,
+    "averageFps": 60.1185718092193,
+    "onePercentLowFps": 59.52380952380566,
+    "onePercentLowFrameMs": 16.80000000000109,
+    "slowestFrameMs": 16.80000000000109,
+    "p95FrameMs": 16.799999999999272,
+    "p99FrameMs": 16.80000000000109,
+    "framesOver33ms": 0,
+    "framesOver50ms": 0,
+    "longTaskCount": 0,
+    "longestTaskMs": 0,
+    "totalBlockingTimeMs": 0,
+    "longAnimationFrameCount": 0,
+    "totalLoafBlockingMs": 0,
+    "definition": "1% low = 1000 / mean of the slowest 1% of sampled rAF intervals; FPS is rAF cadence, not renderer draw rate"
+  },
+  "environment": {
+    "webgl": {
+      "vendor": "Google Inc. (Apple)",
+      "renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M1, Unspecified Version)",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    "canvas": {
+      "pixelWidth": 1440,
+      "pixelHeight": 900,
+      "cssWidth": 1440,
+      "cssHeight": 900
+    },
+    "devicePixelRatio": 1,
+    "visibility": "visible",
+    "progress": 0.5,
+    "captureHookAvailable": false,
+    "memory": {
+      "usedJSHeapSize": 97229373,
+      "totalJSHeapSize": 154512661,
+      "jsHeapSizeLimit": 4395630592
+    }
+  },
+  "rendererTelemetry": {
+    "available": true,
+    "stats": {
+      "fps": 60,
+      "drawCalls": 408,
+      "triangles": 194934,
+      "geometries": 421,
+      "textures": 25,
+      "updatedAt": "2026-12-10T04:15:57.532Z"
+    }
+  },
+  "consoleErrors": [
+    "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== 'undefined')`.\n- Variable input such as `Date.now()` or `Math.random()` which changes each time it's called.\n- Date formatting in a user's locale which doesn't match the server.\n- External changing data without sending a snapshot of it along with the HTML.\n- Invalid HTML tag nesting.\n\nIt can also happen if the client has a browser extension installed which messes with the HTML before React loaded.\n\n%s%s https://react.dev/link/hydration-mismatch \n\n  ...\n    <HotReload globalError={[...]} webSocket={WebSocket} staticIndicatorState={{pathname:null, ...}}>\n      <AppDevOverlayErrorBoundary globalError={[...]}>\n        <ReplaySsrOnlyErrors>\n        <DevRootHTTPAccessFallbackBoundary>\n          <HTTPAccessFallbackBoundary notFound={<NotAllowedRootHTTPFallbackError>}>\n            <HTTPAccessFallbackErrorBoundary pathname=\"/\" notFound={<NotAllowedRootHTTPFallbackError>} ...>\n              <RedirectBoundary>\n                <RedirectErrorBoundary router={{...}}>\n                  <Head>\n                  <__next_root_layout_boundary__>\n                    <SegmentViewNode type=\"layout\" pagePath=\"layout.tsx\">\n                      <SegmentTrieNode>\n                      <link>\n                      <script>\n                      <RootLayout>\n                        <html\n                          lang=\"en\"\n-                         data-motion=\"full\"\n                        >\n                          ...\n                            <div className=\"compass\" role=\"img\" aria-label=\"Journey pr...\">\n                              <svg viewBox=\"0 0 100 100\" aria-hidden=\"true\">\n                                <defs>\n                                <circle>\n                                <circle>\n                                <circle>\n                                <circle>\n                                <g>\n                                <line>\n                                <line>\n                                <line>\n                                <line>\n                                <line>\n                                <line>\n                                <line>\n                                <line>\n                                <line>\n                                <line>\n                                <circle>\n                                <circle\n                                  className=\"compass-landmark\"\n+                                 cx={22.05720128548323}\n-                                 cx=\"22.057201285483234\"\n+                                 cy={37.775025562398916}\n-                                 cy=\"37.77502556239891\"\n                                  r={1.9}\n                                  style={{fill:\"#6f5aa8\"}}\n                                >\n                                <circle>\n                                <circle>\n                                <circle>\n                                <circle\n                                  className=\"compass-landmark\"\n                                  cx={61.52585842151166}\n+                                 cy={21.761646867296445}\n-                                 cy=\"21.76164686729644\"\n                                  r={1.9}\n                                  style={{fill:\"#22304f\"}}\n                                >\n                                ...\n                                ...\n                  ...\n"
+  ],
+  "pageErrors": [],
+  "summary": {
+    "pass": true,
+    "failureReasons": []
+  }
+}
