@@ -1,52 +1,128 @@
 /**
- * Mini KHUSLEN's walk through the village.
+ * Mini KHUSLEN's route through the Round 3 kingdom.
  *
- * The curve and its arc-length table are computed once. Position is a pure
+ * One continuous Catmull-Rom curve: the landing point at the top of the page,
+ * seven project stops, the western run to the mansion gate, the interior
+ * walk through the hobby room to the study, and the campfire terrace. The
+ * curve and its arc-length table are computed once. Position is a pure
  * function of progress; the controller only adds gait/idle decoration on top.
+ *
+ * The anchors below put her *at* a stop while its chapter explains the
+ * building (t does not change across the hold), then walk her to the next.
+ * Chapter thresholds are in `src/data/journey.ts`; stop holds here match the
+ * camera's `STOP_POSES` windows in `src/world/camera/cameraPath.ts`.
  */
 
 import { clamp } from "@/lib/motion";
 
-/** [x, z] waypoints on the open page. */
+/** [x, z] waypoints on the kingdom ground. */
 export const WAYPOINTS: Array<[number, number]> = [
-  [-9.0, 13.6],
-  [-9.2, 11.0],
-  [-9.8, 8.4],
-  [-10.4, 6.0],
-  [-10.6, 3.6],
-  [-9.8, 1.2],
-  [-7.6, -0.6],
-  [-5.0, -1.8],
-  [-2.6, -2.2],
-  [-0.4, -3.4],
-  [0.6, -6.2],
-  [0.0, -8.8],
-  [-2.0, -10.6],
-  [-5.6, -8.6],
-  [-8.6, -8.0],
-  [-11.6, -7.4],
-  [-14.6, -6.6],
-  [-17.0, -5.2],
-  [-19.4, -3.0],
-  [-21.0, -0.2],
-  [-22.8, 2.4],
-  [-24.4, 4.6],
-  [-25.6, 6.8],
-  [-26.2, 8.6],
-  [-26.4, 9.8],
+  // Landing at the top of the page and the first stop.
+  [-11.0, 12.6],
+  [-10.6, 10.2],
+  [-9.8, 8.0],
+  [-8.8, 6.4],
+  [-7.4, 5.8],
+  // Landing → Унана.
+  [-8.0, 3.2],
+  [-10.4, 0.4],
+  [-12.8, -2.6],
+  [-14.8, -4.6],
+  [-16.2, -6.2],
+  // Унана → LOUVE.
+  [-14.4, -8.6],
+  [-12.2, -10.4],
+  [-9.8, -10.2],
+  [-7.8, -9.0],
+  [-6.0, -6.8],
+  // LOUVE → FORMA.
+  [-4.4, -5.6],
+  [-2.8, -4.0],
+  [-1.2, -2.0],
+  [0.2, 0.2],
+  [1.0, 2.0],
+  // FORMA → MONAD.
+  [-0.2, 0.4],
+  [-1.2, -2.4],
+  [-1.8, -5.2],
+  [-2.4, -7.6],
+  [-2.8, -9.4],
+  // MONAD → SOLARIS.
+  [-0.6, -10.2],
+  [0.8, -9.2],
+  // SOLARIS → ТАЛЫН ТУУРАЙ.
+  [-1.6, -8.4],
+  [-4.0, -8.2],
+  [-6.6, -8.8],
+  [-8.4, -9.6],
+  // ТАЛЫН ТУУРАЙ → the western meadow → mansion gate.
+  [-10.6, -11.6],
+  [-13.8, -13.0],
+  [-17.4, -13.2],
+  [-20.8, -11.8],
+  [-23.6, -9.8],
+  [-26.0, -7.2],
+  [-28.0, -4.4],
+  [-29.8, -1.2],
+  [-31.0, 2.2],
+  [-31.4, 5.6],
+  [-30.6, 8.2],
+  [-28.8, 9.6],
+  // Through the front door, the entrance hall and the hobby room.
+  [-27.4, 10.4],
+  [-27.0, 11.8],
+  [-28.6, 13.2],
+  [-26.4, 13.6],
+  [-24.2, 13.0],
+  [-22.6, 14.0],
+  [-23.4, 15.8],
+  [-26.0, 16.4],
+  [-28.6, 16.0],
+  [-30.4, 14.4],
+  [-30.0, 12.0],
+  // The study desk and out to the rear terrace.
+  [-27.8, 17.4],
+  [-27.0, 19.6],
+  [-26.6, 22.0],
+  [-26.8, 24.0],
+  [-27.0, 25.2],
 ];
 
-/** Progress anchors → normalized path parameter. */
+/**
+ * Progress anchors → normalized path parameter. Stop holds keep `t` constant
+ * for the length of the explanation, so the character is stationary while the
+ * camera pulls back and the visitor reads the chapter.
+ */
 const ANCHORS: Array<[number, number]> = [
-  [0.24, 0],
-  [0.35, 0.17],
-  [0.45, 0.33],
-  [0.52, 0.46],
-  [0.58, 0.58],
-  [0.65, 0.72],
-  [0.78, 0.88],
-  [0.84, 0.94],
-  [0.9, 1],
+  [0, 0],
+  [0.22, 0],
+  // Унана hold
+  [0.295, 0.1534],
+  [0.325, 0.1534],
+  // LOUVE hold
+  [0.355, 0.2419],
+  [0.385, 0.2419],
+  // FORMA hold
+  [0.415, 0.3171],
+  [0.445, 0.3171],
+  // MONAD hold
+  [0.475, 0.3967],
+  [0.505, 0.3967],
+  // SOLARIS hold
+  [0.535, 0.4247],
+  [0.565, 0.4247],
+  // ТАЛЫН ТУУРАЙ hold
+  [0.595, 0.4872],
+  [0.625, 0.4872],
+  // The long western run to the mansion, then the interior.
+  [0.74, 0.7489],
+  [0.8, 0.8271],
+  // Study desk hold
+  [0.86, 0.9463],
+  [0.92, 0.9463],
+  // Campfire
+  [0.965, 1],
+  [1, 1],
 ];
 
 const SAMPLES_PER_SEGMENT = 22;

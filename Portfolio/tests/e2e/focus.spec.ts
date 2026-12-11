@@ -1,98 +1,59 @@
 import { expect, test, type Page } from "@playwright/test";
+import {
+  PLACES_TRIGGER,
+  POI_PANEL,
+  STAGE,
+  openCapture,
+  openPlaces,
+  scrollToProgress,
+} from "./helpers";
 
 /**
- * Places-menu and focus-card contracts for the garden/cottage objects.
+ * Places-menu and focus-card contracts for the garden and study objects.
  *
- * These cover the DOM path that is live today: the menu index, the modal
- * dialog opened from it, scroll locking, the focus chip, and focus
- * restoration. The last case uses a real document scroll rather than the
+ * These cover the DOM path: the menu index (six project landmarks followed by
+ * ten objects), the dialog opened from it, scroll locking, the focus chip and
+ * focus restoration. The last case uses a real document scroll rather than the
  * capture hook, because capture mode hid a regression where locking
  * `html{overflow:hidden}` collapsed the sticky stage and left a blank page.
- * They do not cover 3D hotspot picking, which has no stable browser-level
- * hook yet.
+ * They do not cover 3D hotspot picking, which has no stable browser-level hook
+ * yet.
  */
 
-const PLACES_TRIGGER = ".places-menu-trigger";
-const POI_PANEL = '[data-testid="poi-panel"]';
-const STAGE = '[data-testid="journey-stage"]';
+const POI_IDS = [
+  "garden-chess",
+  "garden-library",
+  "garden-music",
+  "garden-stream",
+  "garden-flowers",
+  "studio-desk",
+  "studio-window",
+  "studio-globe",
+  "studio-shelf",
+  "studio-daybed",
+];
 
-async function openCapture(page: Page) {
-  await page.goto("/?capture=1");
-  await page.waitForFunction(
-    () =>
-      typeof (window as unknown as { __journeySetProgress?: unknown })
-        .__journeySetProgress === "function",
-    undefined,
-    { timeout: 20_000 },
-  );
-  await page.waitForSelector(
-    '[data-testid="scene-canvas"], [data-testid="scene-fallback"]',
-    { timeout: 20_000 },
-  );
-}
-
-async function openPlaces(page: Page) {
-  await page.locator(PLACES_TRIGGER).click();
-  await expect(page.locator("#places-menu-panel")).toBeVisible();
-}
-
-/**
- * Opens the normal experience and scrolls the document itself to a progress
- * value. Inline `scroll-behavior: auto` overrides the stylesheet's smooth
- * scrolling so the position is applied in one frame.
- */
-async function scrollToProgress(page: Page, target: number) {
-  await page.goto("/?quality=high");
-  await page.waitForSelector('[data-testid="scene-canvas"] canvas', {
-    timeout: 20_000,
-  });
-  await page.waitForSelector(STAGE, { timeout: 20_000 });
-  await page.evaluate(async (value) => {
-    await document.fonts.ready;
-    const track = document.querySelector(".journey");
-    if (!(track instanceof HTMLElement)) throw new Error("journey missing");
-    const top = track.getBoundingClientRect().top + window.scrollY;
-    const total = Math.max(1, track.offsetHeight - window.innerHeight);
-    const html = document.documentElement;
-    const previous = html.style.scrollBehavior;
-    html.style.scrollBehavior = "auto";
-    window.scrollTo(0, top + total * value);
-    html.style.scrollBehavior = previous;
-  }, target);
-
-  // The visible progress is damped; wait for it to reach the scroll position.
-  await expect
-    .poll(
-      async () => Number(await page.locator(STAGE).getAttribute("data-progress")),
-      { timeout: 15_000 },
-    )
-    .toBeGreaterThan(target - 0.03);
-  await expect
-    .poll(
-      async () => Number(await page.locator(STAGE).getAttribute("data-progress")),
-      { timeout: 15_000 },
-    )
-    .toBeLessThan(target + 0.03);
-}
+const LANDMARK_COUNT = 6;
 
 test.describe("Places menu and object focus cards", () => {
-  test("indexes seven landmarks and ten garden/cottage objects", async ({
+  test("indexes six landmarks and ten garden/study objects", async ({
     page,
   }) => {
     await openCapture(page);
     await openPlaces(page);
 
     const panel = page.locator("#places-menu-panel");
-    await expect(panel.locator("[data-place-item]")).toHaveCount(17);
-    await expect(panel.locator('[data-place-id^="garden-"]')).toHaveCount(5);
-    await expect(panel.locator('[data-place-id^="studio-"]')).toHaveCount(5);
+    await expect(panel.locator("[data-place-item]")).toHaveCount(16);
+    await expect(panel.locator("[data-place-id^=\"garden-\"]")).toHaveCount(5);
+    await expect(panel.locator("[data-place-id^=\"studio-\"]")).toHaveCount(5);
     await expect(
-      panel.getByText("Garden and cottage", { exact: true }),
+      panel.getByText("Garden and study", { exact: true }),
     ).toBeVisible();
+    await expect(panel.getByText("MEMENTOS", { exact: true })).toHaveCount(0);
 
     // The menu moves focus to its first item and supports End/arrow movement;
     // focusing an off-screen row must scroll it into the panel viewport.
-    await expect(page.locator('[data-place-id="mementos"]')).toBeFocused();
+    await expect(page.locator('[data-place-id="unana"]')).toBeFocused();
     await page.keyboard.press("End");
     const last = page.locator('[data-place-id="studio-daybed"]');
     await expect(last).toBeFocused();
@@ -147,6 +108,20 @@ test.describe("Places menu and object focus cards", () => {
     expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
   });
 
+  test("study objects are labelled as part of the study", async ({ page }) => {
+    await openCapture(page);
+    await openPlaces(page);
+    await page.locator('[data-place-id="studio-desk"]').click();
+
+    const dialog = page.getByRole("dialog", { name: "The Idea Desk" });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).toContainText("In the study");
+    await expect(dialog).not.toContainText("cottage");
+    await expect(page.locator(".journey-focus-chip")).toContainText(
+      "Focus card: The Idea Desk",
+    );
+  });
+
   test("the focus chip's close control sits above the scrim and closes the card", async ({
     page,
   }) => {
@@ -164,8 +139,9 @@ test.describe("Places menu and object focus cards", () => {
       const x = rect.left + rect.width / 2;
       const y = rect.top + rect.height / 2;
       return {
-        onTop: document.elementFromPoint(x, y)?.closest(".journey-focus-close")
-          === element,
+        onTop:
+          document.elementFromPoint(x, y)?.closest(".journey-focus-close") ===
+          element,
         inside:
           rect.top >= 0 &&
           rect.left >= 0 &&
@@ -182,35 +158,23 @@ test.describe("Places menu and object focus cards", () => {
     await expect(page.locator(PLACES_TRIGGER)).toBeFocused();
   });
 
-  test("every garden and cottage object is reachable by mouse and keyboard", async ({
+  test("every garden and study object is reachable by mouse and keyboard", async ({
     page,
   }) => {
-    const poiIds = [
-      "garden-chess",
-      "garden-library",
-      "garden-music",
-      "garden-stream",
-      "garden-flowers",
-      "studio-desk",
-      "studio-window",
-      "studio-globe",
-      "studio-shelf",
-      "studio-daybed",
-    ];
-
     await openCapture(page);
 
     // Mouse: open the index, click the object, close the card, repeat.
-    for (const id of poiIds) {
+    for (const id of POI_IDS) {
       await openPlaces(page);
       await page.locator(`[data-place-id="${id}"]`).click();
-      await expect(page.locator(`[data-testid="poi-panel"][data-poi="${id}"]`))
-        .toHaveCount(1);
+      await expect(
+        page.locator(`[data-testid="poi-panel"][data-poi="${id}"]`),
+      ).toHaveCount(1);
       await page.keyboard.press("Escape");
       await expect(page.locator(POI_PANEL)).toHaveCount(0);
     }
 
-    // Keyboard: the first POI is the eighth item (seven landmarks precede it).
+    // Keyboard: the first object follows the six landmark rows.
     await openPlaces(page);
 
     // At desktop widths the panel must show the whole index without clipping
@@ -240,7 +204,9 @@ test.describe("Places menu and object focus cards", () => {
       expect(metrics.right).toBeLessThanOrEqual(metrics.viewportWidth);
       expect(metrics.top).toBeGreaterThanOrEqual(0);
       expect(metrics.bottom).toBeLessThanOrEqual(metrics.viewportHeight);
-      expect(metrics.scrollHeight).toBeLessThanOrEqual(metrics.clientHeight + 1);
+      expect(metrics.scrollHeight).toBeLessThanOrEqual(
+        metrics.clientHeight + 1,
+      );
       expect(metrics.lastTop).not.toBeNull();
       expect(metrics.lastBottom).not.toBeNull();
       if (metrics.lastTop !== null && metrics.lastBottom !== null) {
@@ -249,22 +215,24 @@ test.describe("Places menu and object focus cards", () => {
       }
     }
 
-    await expect(page.locator('[data-place-id="mementos"]')).toBeFocused();
-    for (let step = 0; step < 7; step += 1) {
+    await expect(page.locator('[data-place-id="unana"]')).toBeFocused();
+    for (let step = 0; step < LANDMARK_COUNT; step += 1) {
       await page.keyboard.press("ArrowDown");
     }
-    for (const id of poiIds) {
+    for (const id of POI_IDS) {
       const item = page.locator(`[data-place-id="${id}"]`);
       await expect(item).toBeFocused();
       await expect(item).toBeInViewport();
-      if (id !== poiIds[poiIds.length - 1]) {
+      if (id !== POI_IDS[POI_IDS.length - 1]) {
         await page.keyboard.press("ArrowDown");
       }
     }
     // End must still land on the last object and keep it scrolled into view.
     await page.keyboard.press("End");
     await expect(page.locator('[data-place-id="studio-daybed"]')).toBeFocused();
-    await expect(page.locator('[data-place-id="studio-daybed"]')).toBeInViewport();
+    await expect(
+      page.locator('[data-place-id="studio-daybed"]'),
+    ).toBeInViewport();
   });
 
   test("real-scroll focus pins the world and restores the exact position", async ({
@@ -286,9 +254,9 @@ test.describe("Places menu and object focus cards", () => {
         page.evaluate(
           () =>
             (
-              document.querySelector('[data-testid="journey-stage"]') as
-                | HTMLElement
-                | null
+              document.querySelector(
+                '[data-testid="journey-stage"]',
+              ) as HTMLElement | null
             )?.style.position ?? null,
         ),
       )
@@ -358,9 +326,9 @@ test.describe("Places menu and object focus cards", () => {
         page.evaluate(
           () =>
             (
-              document.querySelector('[data-testid="journey-stage"]') as
-                | HTMLElement
-                | null
+              document.querySelector(
+                '[data-testid="journey-stage"]',
+              ) as HTMLElement | null
             )?.style.position ?? null,
         ),
       )

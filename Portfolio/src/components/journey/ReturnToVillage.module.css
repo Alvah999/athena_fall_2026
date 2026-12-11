@@ -3,12 +3,14 @@
    journey stage, not inside .journey-hud (whose parchment tokens are scoped to
    the HUD and the portaled focus chip).
 
-   Stacking: the stage contains the scene layer (z-index 1, painted first) and
-   the HUD (z-index 2, containing the Places index and the dialogue card). This
-   chip is a later sibling of the scene at z-index 1, so it paints above the
-   canvas but always below the HUD: the Places menu, chapter card and focus
-   cards can never be covered by it, and it cannot swallow their pointer input.
-   It is fixed, not modal, and does not trap focus. */
+   Stacking: the stage contains the scene layer (z-index 1, painted first), the
+   speech layer (z-index 3, the avatar-anchored bubble) and the HUD (z-index 4,
+   holding the Places index and chapter card). This chip is a later sibling of
+   the speech layer at the same z-index, so it paints above the bubble - which
+   otherwise covers its Dismiss button while the opening greeting is still on
+   screen - and always below the HUD, so the Places menu and focus cards can
+   never be covered by it or have their pointer input swallowed. It is fixed,
+   not modal, and does not trap focus. */
 .chip {
   --rtv-parchment: rgba(246, 236, 216, 0.94);
   --rtv-parchment-solid: #f4e6cc;
@@ -20,7 +22,7 @@
   position: fixed;
   top: max(7.5rem, calc(env(safe-area-inset-top) + 7rem));
   left: 50%;
-  z-index: 1;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;

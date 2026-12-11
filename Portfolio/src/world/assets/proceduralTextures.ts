@@ -845,12 +845,12 @@ export function coverTexture(): THREE.Texture | null {
     ctx.fillStyle = "#f7e9c4";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
+    ctx.font = `600 52px ${SIGN_FONT}`;
+    ctx.fillText("KHUSLEN'S", cx, 408);
     ctx.font = `600 58px ${SIGN_FONT}`;
-    ctx.fillText("BEYOND", cx, 396);
-    ctx.font = `500 36px ${SIGN_FONT}`;
-    ctx.fillText("THE", cx, 456);
-    ctx.font = `600 50px ${SIGN_FONT}`;
-    ctx.fillText("SKETCHBOOK", cx, 516);
+    ctx.fillText("KINGDOM", cx, 492);
+    ctx.font = `500 22px ${SIGN_FONT}`;
+    ctx.fillText("· A STORY OF HER OWN ·", cx, 552);
 
     // Crescent moon and scattered stars below the frame.
     ctx.strokeStyle = gold;

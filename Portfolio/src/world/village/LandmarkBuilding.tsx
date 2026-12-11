@@ -27,7 +27,6 @@ type Spec = {
 };
 
 const SPECS: Record<LandmarkKind, Spec> = {
-  guild: { width: 5.6, depth: 4.8, height: 3.5, roofHeight: 1.9, ridge: "x" },
   tailor: { width: 3.5, depth: 3.1, height: 2.6, roofHeight: 1.35, ridge: "z" },
   apothecary: { width: 3.3, depth: 3.0, height: 2.7, roofHeight: 1.5, ridge: "z" },
   cafe: { width: 3.9, depth: 3.3, height: 2.7, roofHeight: 1.45, ridge: "z" },
@@ -292,35 +291,7 @@ function buildLandmark(kind: LandmarkKind): BatchMap {
     sideFacade();
 
     // Kind-specific volumes and façade furniture.
-    if (kind === "guild") {
-      box("trim", 0.95, 0.75, 0.95, 0, roofBase + rh + 0.35, -0.1);
-      box("trim", 1.15, 0.1, 1.15, 0, roofBase + rh + 0.74, -0.1);
-      cylinder("accent", 0.75, 0.82, 0.75, 4, 0, roofBase + rh + 1.15, -0.1, [
-        0,
-        Math.PI / 4,
-        0,
-      ]);
-      sphere("gold", 0.12, 0, roofBase + rh + 1.58, -0.1, 8, 6);
-      for (const sx of [-1, 1]) {
-        box("gold", 0.5, 0.05, 0.05, sx * 1.75, BASE + 2.62, frontZ + 0.16);
-        add(
-          "cloth",
-          new THREE.PlaneGeometry(0.48, 1.25),
-          sx * 1.75,
-          BASE + 2.0,
-          frontZ + 0.16,
-        );
-      }
-      addWindow(-2.0, BASE + 1.0, 0.7, 1.6, frontZ + 0.01);
-      addWindow(2.0, BASE + 1.0, 0.7, 1.6, frontZ + 0.01);
-      addWindow(-1.05, BASE + 1.15, 0.58, 1.25, frontZ + 0.01);
-      addWindow(1.05, BASE + 1.15, 0.58, 1.25, frontZ + 0.01);
-      addDoor(1.35, 2.05);
-      dormer(-1.1);
-      dormer(1.1);
-      chimney(-w * 0.28, 1.35);
-      smoke();
-    } else if (kind === "tailor") {
+    if (kind === "tailor") {
       addWindow(-1.12, BASE + 1.0, 0.66, 1.05, frontZ + 0.01);
       addWindow(1.12, BASE + 1.0, 0.66, 1.05, frontZ + 0.01);
       addDoor(0.92, 1.68);

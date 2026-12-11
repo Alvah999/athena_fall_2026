@@ -1,195 +1,145 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import {
+  EXPERIENCE_PATH,
+  STAGE,
+  horizontalOverflow,
+  openCapture,
+  openExperience,
+  readProgress,
+  setProgress,
+} from "./helpers";
 
 /**
- * Stable HUD contracts that are implemented today.
+ * HUD contract for Round 3.
  *
- * Scope is deliberately narrow: ten-chapter jump, capture-hook progress,
- * endpoint control states, and 320px geometry. Focus-card, Places-menu and
- * garden/cottage dialog contracts live in focus.spec.ts.
- *
- * The chapter-jump target here is chapter 04 (threshold 0.35). Chapter 06
- * (0.52) is avoided because `scrollToProgress` rounds the requested pixel
- * scroll down on a 375x839 viewport (1396 / 2685 = 0.5199), leaving the active
- * chapter one behind. That is a recorded current-state defect, not a contract;
- * see docs/QA.md (D-1).
+ * The overlay is deliberately minimal: wordmark, chapter index, places menu
+ * and compass. The old previous/next arrows, fixed dialogue card and plain
+ * version control are gone. The compass is the only progress readout, and it
+ * must track the same `data-progress` the world uses.
  */
 
-const STAGE = '[data-testid="journey-stage"]';
+const CHAPTER_COUNT = 12;
 
-async function openCapture(page: Page) {
-  await page.goto("/?capture=1");
-  await page.waitForFunction(
-    () =>
-      typeof (window as unknown as { __journeySetProgress?: unknown })
-        .__journeySetProgress === "function",
-    undefined,
-    { timeout: 20_000 },
-  );
-  await page.waitForSelector(
-    '[data-testid="scene-canvas"], [data-testid="scene-fallback"]',
-    { timeout: 20_000 },
-  );
-}
-
-async function setProgress(page: Page, value: number) {
-  await page.evaluate((next) => {
-    (
-      window as unknown as { __journeySetProgress?: (v: number) => void }
-    ).__journeySetProgress?.(next);
-  }, value);
-  await expect(page.locator(STAGE)).toHaveAttribute(
-    "data-progress",
-    value.toFixed(4),
-  );
-}
-
-test.describe("journey HUD contracts", () => {
-  test("capture hook settles endpoints and updates controls", async ({
+test.describe("journey HUD", () => {
+  test("the compass follows progress from start to campfire", async ({
     page,
   }) => {
     await openCapture(page);
-    const stage = page.locator(STAGE);
     const compass = page.getByRole("img", { name: /Journey progress/ });
-    const previous = page.getByRole("button", { name: "Previous chapter" });
-    const next = page.getByRole("button", { name: "Next chapter" });
-    const replay = page.getByRole("button", { name: "Open the book again" });
-
-    await setProgress(page, 0);
     await expect(compass).toHaveAttribute(
       "aria-label",
       "Journey progress: 0 percent",
     );
-    await expect(previous).toBeDisabled();
-    await expect(next).toBeEnabled();
-    await expect(replay).toHaveCount(0);
-    await expect(page.locator('[data-testid="chapter-copy"]')).toContainText(
-      "A lavender book, closed.",
+
+    await setProgress(page, 0.5);
+    await expect(compass).toHaveAttribute(
+      "aria-label",
+      "Journey progress: 50 percent",
     );
 
     await setProgress(page, 1);
-    await expect(stage).toHaveAttribute("data-progress", "1.0000");
     await expect(compass).toHaveAttribute(
       "aria-label",
       "Journey progress: 100 percent",
     );
-    await expect(previous).toBeEnabled();
-    await expect(next).toBeDisabled();
-    await expect(replay).toBeVisible();
-    await expect(page.locator('[data-testid="chapter-copy"]')).toContainText(
-      "Exactly where we started.",
-    );
-
-    // Returning to the start on the same page restores the opening controls.
-    await setProgress(page, 0);
-    await expect(previous).toBeDisabled();
-    await expect(next).toBeEnabled();
-    await expect(replay).toHaveCount(0);
   });
 
-  test("chapter jump lists ten chapters and marks the active one", async ({
+  test("the chapter index lists twelve chapters and marks exactly one current", async ({
     page,
   }) => {
-    await openCapture(page);
+    await openExperience(page);
     await page.locator(".chapter-jump > summary").click();
 
     const nav = page.getByRole("navigation", { name: "Journey chapters" });
     await expect(nav).toBeVisible();
-    const buttons = nav.getByRole("button");
-    await expect(buttons).toHaveCount(10);
+    await expect(nav.getByRole("button")).toHaveCount(CHAPTER_COUNT);
     await expect(nav.locator('[aria-current="step"]')).toHaveCount(1);
     await expect(
-      nav.getByRole("button", { name: /A lavender book, closed/ }),
-    ).toHaveAttribute("aria-current", "step");
+      nav.locator('[aria-current="step"]'),
+    ).toContainText("The book on the desk");
 
-    await nav
-      .getByRole("button", { name: /MEMENTOS OS keeps the work in order/ })
-      .click();
-
-    await expect(page.locator('[data-testid="chapter-copy"]')).toContainText(
-      "MEMENTOS OS keeps the work in order.",
-      { timeout: 15_000 },
+    // The first chapter is the bedroom; the last is the campfire.
+    await expect(nav.getByRole("button").first()).toContainText(
+      "The book on the desk",
     );
-    await expect
-      .poll(
-        async () =>
-          Number(await page.locator(STAGE).getAttribute("data-progress")),
-        { timeout: 15_000 },
-      )
-      .toBeCloseTo(0.35, 2);
-
-    // Selecting a chapter closes the native disclosure, so the active button
-    // is no longer exposed by role; query it in the DOM instead.
-    const active = page.locator('.chapter-jump button[aria-current="step"]');
-    await expect(active).toHaveCount(1);
-    await expect(active).toContainText("MEMENTOS OS keeps the work in order.");
-    await expect(active).toHaveAttribute("aria-current", "step");
+    await expect(nav.getByRole("button").last()).toContainText(
+      "The campfire",
+    );
   });
 
-  test("320px viewport has no horizontal overflow and a contained HUD", async ({
+  test("choosing a chapter scrolls to its beat", async ({ page }) => {
+    await openExperience(page);
+    await page.locator(".chapter-jump > summary").click();
+    await page
+      .getByRole("navigation", { name: "Journey chapters" })
+      .getByRole("button", { name: /The hobby room/ })
+      .click();
+
+    await expect
+      .poll(() => readProgress(page), { timeout: 15_000 })
+      .toBeGreaterThan(0.69);
+    await expect
+      .poll(() => readProgress(page), { timeout: 15_000 })
+      .toBeLessThan(0.74);
+    // Choosing a chapter closes the disclosure.
+    await expect(page.locator(".chapter-jump")).not.toHaveAttribute("open", "");
+  });
+
+  test("Begin again returns the journey to the first page", async ({ page }) => {
+    await openExperience(page);
+    await page.evaluate(() => {
+      const track = document.querySelector(".journey");
+      if (!(track instanceof HTMLElement)) throw new Error("journey missing");
+      const top = track.getBoundingClientRect().top + window.scrollY;
+      const total = Math.max(1, track.offsetHeight - window.innerHeight);
+      window.scrollTo(0, top + total * 0.7);
+    });
+    await expect
+      .poll(() => readProgress(page), { timeout: 15_000 })
+      .toBeGreaterThan(0.6);
+
+    await page.getByRole("button", { name: "Begin again" }).click();
+    await expect
+      .poll(() => readProgress(page), { timeout: 15_000 })
+      .toBeLessThanOrEqual(0.02);
+  });
+
+  test("the old navigation controls are absent", async ({ page }) => {
+    await openExperience(page);
+    await expect(page.locator(".journey-arrow")).toHaveCount(0);
+    await expect(page.locator(".plain-toggle")).toHaveCount(0);
+    await expect(page.locator('[data-testid="chapter-copy"]')).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: /Previous chapter|Next chapter/ }),
+    ).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /Skip to MEMENTOS/i }))
+      .toHaveCount(0);
+  });
+
+  test("at 320px the HUD controls stay inside the viewport", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await openCapture(page);
-    await setProgress(page, 0.5);
+    await page.goto(EXPERIENCE_PATH);
+    await expect(page.locator(STAGE)).toBeVisible({ timeout: 20_000 });
+    await expect
+      .poll(() => horizontalOverflow(page), { timeout: 10_000 })
+      .toBeLessThanOrEqual(1);
 
-    const geometry = await page.evaluate(() => {
-      const width = window.innerWidth;
-      const sels = [
-        ".journey-wordmark",
-        ".chapter-jump > summary",
-        ".places-menu-trigger",
-        ".compass",
-        ".journey-controls",
-        ".skip-link",
-      ];
-      const items = sels.map((selector) => {
-        const el = document.querySelector(selector);
-        if (!el) return { selector, missing: true };
-        const style = getComputedStyle(el);
-        const rect = el.getBoundingClientRect();
-        return {
-          selector,
-          missing: false,
-          visible:
-            rect.width > 0 &&
-            rect.height > 0 &&
-            style.visibility !== "hidden" &&
-            style.display !== "none",
-          left: rect.left,
-          right: rect.right,
-        };
-      });
-      return {
-        width,
-        overflow: document.documentElement.scrollWidth - width,
-        items,
-      };
-    });
-
-    expect(geometry.overflow).toBeLessThanOrEqual(1);
-    for (const item of geometry.items) {
-      expect(item.missing, `${item.selector} exists`).toBe(false);
-      if (!item.missing) {
-        expect(item.visible, `${item.selector} is visible`).toBe(true);
-        expect(item.left, `${item.selector} left edge`).toBeGreaterThanOrEqual(
-          -1,
-        );
-        expect(
-          item.right,
-          `${item.selector} right edge`,
-        ).toBeLessThanOrEqual(geometry.width + 1);
-      }
+    const controls = [
+      ".journey-wordmark",
+      ".chapter-jump > summary",
+      ".places-menu-trigger",
+      ".compass",
+    ];
+    for (const selector of controls) {
+      const box = await page.locator(selector).boundingBox();
+      expect(box, `${selector} should render`).not.toBeNull();
+      if (!box) continue;
+      expect(box.x, selector).toBeGreaterThanOrEqual(0);
+      expect(box.y, selector).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width, selector).toBeLessThanOrEqual(321);
+      expect(box.y + box.height, selector).toBeLessThanOrEqual(641);
     }
-
-    // Simplification contract: the HUD no longer carries a project-index
-    // shortcut or a plain-mode toggle. Plain mode belongs to the footer.
-    const hud = page.locator(".journey-hud");
-    await expect(hud.locator('a[href="/work"]')).toHaveCount(0);
-    await expect(hud.locator(".plain-toggle")).toHaveCount(0);
-
-    const footerToggle = page.locator(".site-footer .plain-toggle");
-    await footerToggle.scrollIntoViewIfNeeded();
-    await expect(footerToggle).toBeVisible();
-    await expect(footerToggle).toBeInViewport();
   });
 });

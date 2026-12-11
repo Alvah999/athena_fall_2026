@@ -1,5 +1,5 @@
 /**
- * Typed interaction registry for the hobby garden and inventor's cottage.
+ * Typed interaction registry for the garden and the mansion study.
  *
  * Positions are authored in two spaces:
  *  - `local` is village-local (ground at y≈0), for meshes mounted inside the
@@ -7,7 +7,7 @@
  *  - `position` is world space (village-local + BOOK.villageY), for camera
  *    focus poses, HUD projections and any UI that points at the object.
  *
- * This registry intentionally contains no project-linked entries: the seven
+ * This registry intentionally contains no project-linked entries: the six
  * landmark POIs already live in `src/data/landmarks.ts`.
  */
 
@@ -33,7 +33,7 @@ export type WorldPoi = {
   verb: string;
   reaction: string;
   accessibleLabel: string;
-  /** Reserved for future location-linked POIs; never used for the 7 landmarks. */
+  /** Reserved for future location-linked POIs; never used for the landmarks. */
   landmark?: LandmarkId;
 };
 
@@ -58,18 +58,20 @@ function worldY(localY: number): number {
 
 const GARDEN_CHESS = at(-27.9, 0.86, 6.4);
 const GARDEN_LIBRARY = at(-31.0, 0.55, 8.2);
-const GARDEN_MUSIC = at(-24.2, 0.9, 11.2);
+// The music pavilion sits across the rill on the south lawn, reached from the
+// garden bridge; the Round 2 gazebo stood where the mansion now stands.
+const GARDEN_MUSIC = at(-23.2, 0.9, 1.0);
 const GARDEN_STREAM = at(-20.9, 0.08, 3.55);
-const GARDEN_FLOWERS = at(-21.5, 0.35, 6.0);
+const GARDEN_FLOWERS = at(-21.35, 0.35, 5.95);
 
-// Studio interior: the desk sits under the south window so the garden light
-// falls across the work; the door is at the south-east corner, reached from the
-// end of the garden path.
-const STUDIO_DESK = at(-30.45, 1.03, 11.72);
-const STUDIO_WINDOW = at(-30.45, 1.55, 11.12);
-const STUDIO_GLOBE = at(-29.25, 1.25, 11.66);
-const STUDIO_SHELF = at(-27.6, 1.1, 14.02);
-const STUDIO_DAYBED = at(-31.5, 0.72, 13.15);
+// Study interior, measured from the furniture in Mansion.tsx: the desk under
+// the west window, the standing globe at its west end, the low bookshelf along
+// the west wall and the daybed by the north wall.
+const STUDIO_DESK = at(-28.9, 0.95, 18.35);
+const STUDIO_WINDOW = at(-33.35, 1.9, 19.6);
+const STUDIO_GLOBE = at(-30.55, 1.13, 18.85);
+const STUDIO_SHELF = at(-33.0, 1.3, 16.4);
+const STUDIO_DAYBED = at(-30.15, 0.75, 16.85);
 
 const SPECS: Record<HobbyPoiId, PoiSpec> = {
   "garden-chess": {
@@ -89,11 +91,11 @@ const SPECS: Record<HobbyPoiId, PoiSpec> = {
   "garden-music": {
     local: GARDEN_MUSIC,
     focus: {
-      // Stand back and high enough that the sightline clears the gazebo's
-      // south railing and garlands; the old pose looked through them from
-      // just outside, filling the foreground with rails and foliage.
-      position: at(-24.0, worldY(2.7), 15.4),
-      target: at(-24.2, worldY(0.95), 11.35),
+      // The pavilion now stands on the south lawn across the rill, so the
+      // pose looks north from the open meadow: dome, posts and keys read
+      // whole, with the mansion façade as the far backdrop.
+      position: at(-23.2, worldY(2.4), -5.2),
+      target: at(GARDEN_MUSIC[0], worldY(0.95), GARDEN_MUSIC[2]),
     },
   },
   "garden-stream": {
@@ -115,51 +117,49 @@ const SPECS: Record<HobbyPoiId, PoiSpec> = {
   "studio-desk": {
     local: STUDIO_DESK,
     focus: {
-      // Door-side three-quarter view. The old head-on pose sat 0.4 units
-      // behind the chair, so its ribboned back filled the frame.
-      position: at(-28.55, worldY(1.55), 12.95),
-      target: at(-30.45, worldY(1.0), 11.72),
+      // Three-quarter view from the room's open east side, looking south-west
+      // across the writing desk: lamp, papers and the leather top read
+      // together, and the chair sits off the right edge of the frame.
+      position: at(-26.4, worldY(1.9), 20.0),
+      target: at(STUDIO_DESK[0], worldY(0.9), STUDIO_DESK[2]),
     },
   },
   "studio-window": {
     local: STUDIO_WINDOW,
     focus: {
-      // Offset east of the desk chair so the window, sill plants and the desk
-      // corner read together; the chair stays out of the sightline.
-      position: at(-28.9, worldY(1.8), 13.6),
-      target: at(-30.45, worldY(1.5), 11.1),
+      // Set back from the west wall looking out through the window; the desk
+      // and globe stay low in the foreground while the night garden reads
+      // through the glass.
+      position: at(-30.6, worldY(2.0), 20.4),
+      target: at(STUDIO_WINDOW[0], worldY(1.9), STUDIO_WINDOW[2]),
     },
   },
   "studio-globe": {
     local: STUDIO_GLOBE,
     focus: {
-      // Eased back to the room's centre line so the whole globe and its stand
-      // read; the old pose sat 1.2 units from the ring and cropped the table.
-      position: at(-29.25, worldY(1.6), 13.45),
-      target: at(STUDIO_GLOBE[0], worldY(1.2), STUDIO_GLOBE[2]),
+      // Eased back along the desk's north side so the whole brass globe, its
+      // stand and the ring read without cropping against the lamp.
+      position: at(-28.4, worldY(1.8), 20.3),
+      target: at(STUDIO_GLOBE[0], worldY(1.13), STUDIO_GLOBE[2]),
     },
   },
   "studio-shelf": {
     local: STUDIO_SHELF,
     focus: {
-      // Stand back in the south-west corner so the whole overstuffed shelf
-      // reads against the north wall. The old pose sat inside the
-      // inward-swung door leaf, which filled the frame with a black slab.
-      position: at(-31.4, worldY(1.7), 11.5),
-      target: at(-27.6, worldY(1.15), 14.02),
+      // Stand in the room's south-west quarter so the low bookshelf reads
+      // whole against the west wall, above the daybed's north edge.
+      position: at(-29.8, worldY(1.9), 15.3),
+      target: at(STUDIO_SHELF[0], worldY(1.3), STUDIO_SHELF[2]),
     },
   },
   "studio-daybed": {
     local: STUDIO_DAYBED,
     focus: {
-      // Looking in from the cottage door: the whole bed reads at a diagonal,
-      // headboard and cushions centre-left, the quilt and ribbon bow under the
-      // focus card at the right. The chair sits ~12° right of the sightline,
-      // behind the card, and the inward-swung door leaf is behind the camera.
-      // Closer poses either crossed the chair or filled the frame with the
-      // mattress.
-      position: at(-27.0, worldY(1.6), 12.15),
-      target: at(-31.5, worldY(0.58), 13.4),
+      // Diagonal from beside the desk: the daybed, cushions and the sleeping
+      // cat read head-on, with the west bookshelf behind. The sightline
+      // clears the desk top and passes south of the chair.
+      position: at(-26.2, worldY(1.6), 19.4),
+      target: at(STUDIO_DAYBED[0], worldY(0.72), STUDIO_DAYBED[2]),
     },
   },
 };

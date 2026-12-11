@@ -2,6 +2,118 @@
 
 Newest decisions first.
 
+## 2026-12-11 (later) — Final Round 3 directive supersedes the storyboard details
+
+The owner issued a final directive after the Round 3 plan was approved. It
+supersedes the earlier storyboard and the decisions it contradicts. All items
+below are implemented in the current source unless marked otherwise.
+
+1. **Chapters and segments: 12 / 14, not 13 / 15.** Removing MEMENTOS collapses
+   one timed segment; the bedroom, book and jump segments form one "Home"
+   chapter. `src/data/journey.ts` (14 segments), `src/content/copy.ts` (12
+   thresholds) and the 16 checkpoints are the shipped contract. The earlier
+   13/15 numbers in this log, `plan.md` and `MASTER_SPEC.md` are historical.
+2. **MEMENTOS is removed entirely** from the public kingdom: its landmark
+   building, dedicated section, navigation entry and project presentation are
+   gone. The `/work/mementos-os` route and `/work` index were deleted. Its
+   catalog entry in `src/data/projects.ts` remains only as historical data and
+   is filtered out of `PROFILE.work`, so no dead case-study link is rendered.
+3. **Work, plain version, "Skip to MEMENTOS", previous/next arrows and
+   conventional dialogue cards are removed.** No "Story in words" section
+   exists; it was deleted rather than renamed or restyled. The global header is
+   a wordmark only.
+4. **Chapters, Places and Sketchbook are retained.** The Sketchbook alias stays
+   at `/sketchbook`.
+5. **Narration is a character-anchored speech bubble above Mini KHUSLEN's
+   head**, with the full sentence exposed to `aria-live`. This replaces the
+   fixed dialogue card.
+6. **Automatic fallbacks are retained.** Reduced-motion, WebGL-failure and
+   no-JS visitors still receive written chapters (12), six public project
+   doors and safe external links; there is no separate Plain route.
+7. **Six public landmarks**, not seven: Унана, LOUVE, FORMA, MONAD, SOLARIS,
+   ТАЛЫН ТУУРАЙ.
+8. **`/launch/[slug]` was not built.** External projects open directly in a new
+   tab from real anchors; this supersedes decision 10 of the earlier Round 3
+   entry. No fake preview or intermediate route is used.
+9. **Audio.** Original WebAudio synthesis with a visible sound toggle and
+   `aria-pressed`; muted by default and never auto-started; the context is
+   created only on explicit activation or a restored-preference gesture.
+10. **Scene integration.** All kingdom, mansion, terrace, campfire, wildlife,
+    alpine, waterfall, flower and star set pieces are mounted inside one shared
+    `BOOK.villageY` group in `WorldScene`; `MiniKhuslenGlb` positions itself at
+    the same height outside that group. The day→dusk→night tint and the
+    study-only opening window are pure functions of `p` (no re-emergence of the
+    bedroom sky at the campfire).
+
+## 2026-12-11 — Round 3: KHUSLEN'S KINGDOM replaces the ten-chapter journey
+
+Round 3 is the final creative approval round. The owner approved the plan and
+the following decisions:
+
+1. **Title.** The site and nav remain **Beyond the Sketchbook**; the physical
+   book cover reads **KHUSLEN'S KINGDOM**.
+2. **Thirteen chapters from fifteen segments.** `journey.ts` now groups the
+   bedroom, book and assembly segments into "Home" and separates the hobby room
+   from the study, giving 13 navigable chapters while the timeline keeps 15
+   timed segments. The normalized scroll, single canvas and single damping stage
+   are unchanged.
+3. **Endpoint parity is retired.** The bedroom (`p=0`) and campfire (`p=1`) are
+   intentionally different. `tools/verify-endpoints.mjs` and the endpoint spec
+   now verify deterministic forward/reverse traversal at checkpoints and that
+   Replay returns to `p=0`; they no longer compare `p=0` with `p=1` pixels. This
+   is a contract change, not a regression.
+4. **Cottage and hobby garden become a mansion.** One mansion exterior plus an
+   entrance hall, large zoned hobby room (chess, boxing, dancing, badminton,
+   series, running, reading, music, dogs) and a study. Existing pergola/library/
+   music/studio set pieces are reused as interior furniture where practical.
+5. **Campfire ending.** The old book-close ending is superseded. The visitor
+   may stay at the campfire indefinitely; Replay restarts the journey at the
+   bedroom without a reload.
+6. **Avatar.** Keep the Blender-authored GLB and its exact likeness, one
+   signature pink outfit. Missing clips (`sit`, `jump`, `point`, `run`, `turn`,
+   `goodbye`) and blink/breathing are added by extending
+   `tools/blender/build_mini_khuslen.py` where Blender is available, otherwise
+   through additive procedural animation layers. No substitute avatar.
+7. **Village inhabitants are animals only.** No invented human identities or
+   user photos.
+8. **Language and audio.** English copy now, extracted into an i18n-ready
+   module. Audio is original WebAudio synthesis, muted until explicit
+   activation; no licensed or paid audio.
+9. **Hobby depth.** Ambient animation and a one-tap reaction for all nine
+   hobbies; short real mini-games only for chess, boxing and dancing.
+10. **External projects.** Live projects open a same-origin, themed
+    `/launch/[slug]` transition in a new tab (synchronously from the user
+    gesture), validated against an explicit public allowlist from
+    `projects.ts`, then navigate to the real external site. The kingdom tab
+    keeps its exact scroll/camera/character state, so returning is switching
+    tabs. No fake embedded previews. MEMENTOS OS remains internal via
+    `/work/mementos-os` and `ReturnToVillage`. AKA OS and Virtual Gallery stay
+    absent.
+11. **Privacy.** The visitor's optional name is stored only in `sessionStorage`
+    for the session and is never required. No invented personal facts; the
+    study uses only owner-supplied education/skills facts.
+12. **Stale documentation corrected.** README no longer calls the build
+    "Milestone 1" or the avatar procedural; the master spec's desk/cottage/
+    endpoint text is superseded here and in the spec; the unverified
+    post-integration status in PROGRESS is stated explicitly.
+13. **Scope honesty.** The owner's 9.5-hour estimate is optimistic; the core
+    spine is prioritized. Every milestone reports finished versus deferred work,
+    and no build/test/deployment claim is made without evidence.
+14. **Dead code removed.** `JourneyScene.tsx`, `City.tsx`, `MiniK.tsx`,
+    `CoverBook.tsx`, `data/chapters.ts` and `FocusPanel.tsx` had no remaining
+    importers and were deleted after a final grep.
+15. **The real bedroom supersedes the rejected "dollhouse" book.** The
+    2026-12-10 rejection of a scaled-down book assumed one coordinate space for
+    the whole journey. Round 3 requires a human-scale 3D bedroom at `p=0`, which
+    cannot share a space with the 44×30 kingdom spread without shrinking one of
+    them. This entry explicitly supersedes that rejection: the bedroom is a
+    separate human-scale set near the origin (1 unit = 1 room metre), the
+    kingdom keeps its authored scale and offset, and the two are joined by the
+    dive through the open page plus the particle wash — a deliberate scale
+    hand-off, not a scene swap at an arbitrary point. Both sets remain real
+    geometry in the same persistent canvas; no painted or image-based room is
+    permitted, and no HTML card substitutes for either view.
+
 ## 2026-12-10 — Landmarks are project doors; chrome is one wordmark
 
 The owner asked for the village to behave as the portfolio's front door. Three

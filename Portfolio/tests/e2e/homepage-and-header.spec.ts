@@ -1,49 +1,34 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { STAGE, horizontalOverflow, openExperience } from "./helpers";
 
 /**
- * Homepage and global-chrome contracts for the simplification pass.
+ * Global chrome contract after the Round 3 simplification.
  *
- * `/` and `/sketchbook` must both be the scroll journey, the global header is
- * a wordmark only (no nav, no Work link, no plain toggle), and the journey HUD
- * no longer carries a project-index shortcut or a plain-mode control. Plain
- * mode lives in the footer, which stays reachable at 320px.
- *
- * The header is intentionally CSS-hidden while the journey is mounted; DOM
- * simplicity is asserted on both routes, while visible-on-inner-page
- * behaviour is asserted on `/work`.
+ * The journey is full-bleed, so the global header is a wordmark only and is
+ * CSS-suppressed while `.journey` is mounted. It returns, still navless, on
+ * ordinary pages such as the 404. The footer is the single navigation surface
+ * and carries no Work or plain-version control.
  */
 
-const STAGE = '[data-testid="journey-stage"]';
-const SCENE = '[data-testid="scene-canvas"], [data-testid="scene-fallback"]';
-
-async function waitForJourney(page: Page) {
-  await expect(page.locator(STAGE)).toBeVisible({ timeout: 20_000 });
-  await expect(page.locator(SCENE)).toHaveCount(1, { timeout: 20_000 });
-  await expect(
-    page.getByRole("heading", { level: 1, name: "The sketchbook" }),
-  ).toBeAttached();
-}
-
 test.describe("homepage and global header", () => {
-  test("serves the sketchbook at / and its /sketchbook alias", async ({
-    page,
-  }) => {
-    await page.goto("/");
-    await waitForJourney(page);
+  test("both routes are the kingdom journey", async ({ page }) => {
+    await openExperience(page);
     await expect(page.locator(".journey-wordmark")).toHaveText(
-      "Beyond the Sketchbook",
+      "KHUSLEN'S KINGDOM",
     );
 
     await page.goto("/sketchbook");
-    await waitForJourney(page);
+    await expect(page.locator(STAGE)).toBeVisible({ timeout: 20_000 });
     await expect(page.locator(STAGE)).toHaveAttribute(
       "data-progress",
       "0.0000",
     );
   });
 
-  test("the global header is a wordmark only", async ({ page }) => {
-    await page.goto("/");
+  test("the global header is a hidden, navless wordmark on the journey", async ({
+    page,
+  }) => {
+    await openExperience(page);
     const header = page.locator(".site-header");
     await expect(header).toHaveCount(1);
     await expect(header.locator(".wordmark")).toContainText("KHUSLEN");
@@ -52,76 +37,52 @@ test.describe("homepage and global header", () => {
     await expect(header.locator("nav")).toHaveCount(0);
     await expect(header.locator('a[href="/work"]')).toHaveCount(0);
     await expect(header.locator(".plain-toggle")).toHaveCount(0);
+    await expect(header.locator('a[href="/"]')).toContainText("KHUSLEN");
+  });
 
-    // The header is not CSS-hidden on an inner page, and it stays navless.
-    await page.goto("/work");
+  test("the header returns on ordinary pages", async ({ page }) => {
+    await page.goto("/this-page-does-not-exist");
+    await expect(
+      page.getByRole("heading", { name: /not in the sketchbook/i }),
+    ).toBeVisible();
     await expect(page.locator(".site-header")).toBeVisible();
-    await expect(page.locator(".site-header .wordmark")).toContainText(
-      "KHUSLEN",
-    );
     await expect(page.locator(".site-header nav")).toHaveCount(0);
     await expect(page.locator('.site-header a[href="/work"]')).toHaveCount(0);
     await expect(page.locator(".site-header .plain-toggle")).toHaveCount(0);
+  });
 
-    // The footer is the single navigation surface for these links, and it
-    // carries the plain-mode control.
+  test("the footer is the only navigation surface", async ({ page }) => {
+    await openExperience(page);
     const footer = page.locator(".site-footer");
+    await footer.scrollIntoViewIfNeeded();
     await expect(footer).toBeVisible();
+    await expect(footer).toContainText("KHUSLEN'S KINGDOM");
+
+    const nav = footer.getByRole("navigation", { name: "Footer" });
+    await expect(nav.getByRole("link")).toHaveCount(2);
     await expect(
-      footer.getByRole("link", { name: "Work", exact: true }),
-    ).toHaveAttribute("href", "/work");
-    await expect(
-      footer.getByRole("link", { name: "Sketchbook", exact: true }),
+      nav.getByRole("link", { name: "Sketchbook", exact: true }),
     ).toHaveAttribute("href", "/");
     await expect(
-      footer.getByRole("link", { name: "GitHub", exact: true }),
+      nav.getByRole("link", { name: "GitHub", exact: true }),
     ).toHaveAttribute("href", "https://github.com/Alvah999");
-    await expect(footer.locator(".plain-toggle")).toBeVisible();
+
+    await expect(footer.locator('a[href="/work"]')).toHaveCount(0);
+    await expect(footer.locator(".plain-toggle")).toHaveCount(0);
   });
 
-  test("the journey HUD has no project index or plain toggle", async ({
-    page,
-  }) => {
-    await page.goto("/sketchbook");
-    await expect(page.locator(STAGE)).toBeVisible({ timeout: 20_000 });
-
-    const hud = page.locator(".journey-hud");
-    await expect(hud).toBeVisible();
-    await expect(hud.locator('a[href="/work"]')).toHaveCount(0);
-    await expect(
-      hud.getByRole("link", { name: /Project index/i }),
-    ).toHaveCount(0);
-    await expect(hud.locator(".plain-toggle")).toHaveCount(0);
-
-    const footerToggle = page.locator(".site-footer .plain-toggle");
-    await footerToggle.scrollIntoViewIfNeeded();
-    await expect(footerToggle).toBeVisible();
-    await expect(footerToggle).toBeInViewport();
-  });
-
-  test("320px has no horizontal overflow and a reachable footer toggle", async ({
+  test("320px keeps the HUD and footer inside the viewport", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto("/");
-    await expect(page.locator(STAGE)).toBeVisible({ timeout: 20_000 });
-
+    await openExperience(page);
     await expect
-      .poll(
-        () =>
-          page.evaluate(
-            () =>
-              document.documentElement.scrollWidth - window.innerWidth,
-          ),
-        { timeout: 10_000 },
-      )
+      .poll(() => horizontalOverflow(page), { timeout: 10_000 })
       .toBeLessThanOrEqual(1);
 
-    const footerToggle = page.locator(".site-footer .plain-toggle");
-    await footerToggle.scrollIntoViewIfNeeded();
-    await expect(footerToggle).toBeVisible();
-    await expect(footerToggle).toBeInViewport();
-    await expect(footerToggle).toBeEnabled();
-    await expect(footerToggle).toHaveAccessibleName(/Plain version/i);
+    const footer = page.locator(".site-footer");
+    await footer.scrollIntoViewIfNeeded();
+    await expect(footer).toBeInViewport();
+    await expect(footer.getByRole("link", { name: "Sketchbook" })).toBeVisible();
   });
 });

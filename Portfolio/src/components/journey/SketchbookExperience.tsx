@@ -1,35 +1,23 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import ChaptersStatic from "@/components/journey/ChaptersStatic";
 import PoiPanel from "@/components/journey/PoiPanel";
 import ReturnToVillage from "@/components/journey/ReturnToVillage";
 import JourneyHud from "@/components/journey/JourneyHud";
 import SceneMount from "@/components/journey/SceneMount";
-import MementosSection from "@/components/mementos/MementosSection";
-import { getLandmark, LANDMARKS, type LandmarkId } from "@/data/landmarks";
+import SpeechBubble from "@/components/journey/SpeechBubble";
+import StaticJourney from "@/components/journey/StaticJourney";
+import { CHAPTERS, chapterIndexForProgress } from "@/data/journey";
+import { LANDMARKS, type LandmarkId } from "@/data/landmarks";
 import type { HobbyPoiId } from "@/data/hobbies";
 import { getPoi, WORLD_POIS } from "@/world/interactions/registry";
-import {
-  CHAPTERS,
-  adjacentThreshold,
-  chapterIndexForProgress,
-} from "@/data/journey";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { getProject, isExternalHref } from "@/lib/catalog";
-import { MEMENTOS_HASH } from "@/lib/constants";
-import type { MementosTab } from "@/lib/mementos";
 import { clamp, damp } from "@/lib/motion";
-import {
-  readJourneySnapshot,
-  saveJourneySnapshot,
-} from "@/lib/session";
+import { saveJourneySnapshot } from "@/lib/session";
 import type { QualityTier } from "@/world/config";
 
 type Props = {
-  initialTab: MementosTab;
   plain: boolean;
 };
 
@@ -48,10 +36,8 @@ function readQuality(): QualityTier {
   return window.innerWidth < 720 ? "medium" : "high";
 }
 
-export default function SketchbookExperience({ initialTab, plain }: Props) {
-  const router = useRouter();
+export default function SketchbookExperience({ plain }: Props) {
   const reduced = usePrefersReducedMotion();
-  const [activeTab, setActiveTab] = useState<MementosTab>(initialTab);
   const [chapterIndex, setChapterIndex] = useState(0);
   const [progress, setProgress] = useState(0);
   const [quality, setQuality] = useState<QualityTier>("high");
@@ -143,25 +129,6 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
     };
   }, [measure, plain, reduced]);
 
-  useEffect(() => {
-    if (window.location.hash !== MEMENTOS_HASH) return;
-    const snapshot = readJourneySnapshot();
-    if (!snapshot || snapshot.scrollY <= 0) return;
-
-    let second = 0;
-    const first = requestAnimationFrame(() => {
-      second = requestAnimationFrame(() => {
-        window.scrollTo(0, snapshot.scrollY);
-        measure();
-      });
-    });
-
-    return () => {
-      cancelAnimationFrame(first);
-      cancelAnimationFrame(second);
-    };
-  }, [measure]);
-
   // Capture mode: settle the world at an exact progress for screenshots.
   useEffect(() => {
     if (!capture) return;
@@ -208,13 +175,6 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
     [scrollToProgress],
   );
 
-  const goAdjacent = useCallback(
-    (direction: 1 | -1) => {
-      scrollToProgress(adjacentThreshold(targetRef.current, direction));
-    },
-    [scrollToProgress],
-  );
-
   /**
    * Pinning: `html{overflow:hidden}` stops the page scrolling while a card is
    * open, but in Chrome it also collapses the sticky stage back to the
@@ -244,8 +204,8 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
    * Object focus is a modal pause, not a waypoint: opening a garden or cottage
    * object snapshots the exact scroll position, locks document scroll so the
    * world behind the card cannot drift, and remembers where keyboard focus came
-   * from. Landmark rows no longer open focus cards; they launch the project, so
-   * this lock is used only by the hobby/studio object cards.
+   * from. Landmark rows launch the project directly, so this lock is used only
+   * by the hobby/studio object cards.
    */
   const beginFocusLock = useCallback(() => {
     if (focusLockRef.current) return;
@@ -264,56 +224,43 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
   }, [pinStage]);
 
   /**
-   * Landmarks are project doors, not focus cards. A live project opens in its
-   * own tab through a real anchor click (so no WindowProxy or iframe is
-   * involved); the departure position is written to the session snapshot
-   * first. MEMENTOS OS has no live site, so its catalogued case study opens in
-   * this tab. Neither path touches the scroll position, camera, chapter or POI
-   * selection: the village waits exactly where it was left.
+   * Landmarks are project doors. A live project opens in its own tab through
+   * a real anchor click (so no WindowProxy or iframe is involved); the
+   * departure position is written to the session snapshot first. No path
+   * touches the scroll position, camera, chapter or POI selection: the village
+   * waits exactly where it was left.
    */
-  const launchProject = useCallback(
-    (id: LandmarkId) => {
-      const landmarkEntry = getLandmark(id);
-      if (!landmarkEntry) return;
-      const project = getProject(landmarkEntry.slug);
-      if (!project) return;
+  const launchProject = useCallback((id: LandmarkId) => {
+    const landmarkEntry = LANDMARKS.find((entry) => entry.id === id);
+    if (!landmarkEntry) return;
+    const project = getProject(landmarkEntry.slug);
+    if (!project) return;
 
-      saveJourneySnapshot({
-        tab: activeTab,
-        scrollY: window.scrollY,
-        progress: currentRef.current,
-      });
+    saveJourneySnapshot({
+      scrollY: window.scrollY,
+      progress: currentRef.current,
+    });
 
-      const live = project.links.find(
-        (link) => link.kind === "live" && isExternalHref(link.href),
-      );
-      if (live) {
-        const anchor = document.createElement("a");
-        anchor.href = live.href;
-        anchor.target = "_blank";
-        anchor.rel = "noopener noreferrer";
-        anchor.hidden = true;
-        anchor.setAttribute("aria-hidden", "true");
-        anchor.tabIndex = -1;
-        document.body.appendChild(anchor);
-        anchor.click();
-        anchor.remove();
-        setLaunchDeparture({
-          projectName: project.title,
-          scrollY: window.scrollY,
-        });
-        return;
-      }
+    const live = project.links.find(
+      (link) => link.kind === "live" && isExternalHref(link.href),
+    );
+    if (!live) return;
 
-      const caseStudy = project.links.find(
-        (link) => link.kind === "case-study" && !isExternalHref(link.href),
-      );
-      if (caseStudy) {
-        router.push(`${caseStudy.href}?from=${activeTab}`);
-      }
-    },
-    [activeTab, router],
-  );
+    const anchor = document.createElement("a");
+    anchor.href = live.href;
+    anchor.target = "_blank";
+    anchor.rel = "noopener noreferrer";
+    anchor.hidden = true;
+    anchor.setAttribute("aria-hidden", "true");
+    anchor.tabIndex = -1;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setLaunchDeparture({
+      projectName: project.title,
+      scrollY: window.scrollY,
+    });
+  }, []);
 
   const openPoiFocus = useCallback(
     (id: HobbyPoiId) => {
@@ -392,28 +339,6 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
     focusPlacesTrigger();
   }, [focusPlacesTrigger]);
 
-  const handleTabChange = useCallback((tab: MementosTab) => {
-    setActiveTab(tab);
-    saveJourneySnapshot({
-      tab,
-      scrollY: window.scrollY,
-      progress: currentRef.current,
-    });
-    window.history.replaceState(
-      null,
-      "",
-      `/sketchbook?tab=${tab}${MEMENTOS_HASH}`,
-    );
-  }, []);
-
-  const handleCaseStudyClick = useCallback(() => {
-    saveJourneySnapshot({
-      tab: activeTab,
-      scrollY: window.scrollY,
-      progress: currentRef.current,
-    });
-  }, [activeTab]);
-
   const scene = useMemo(
     () => (
       <SceneMount
@@ -432,47 +357,26 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
 
   if (plain || reduced) {
     return (
-      <>
-        <section className="static-journey container">
-          <p className="kicker">The sketchbook</p>
-          <h1>The story, with the motion turned down.</h1>
-          <p className="notice">
-            {plain
-              ? "Plain version is on. The 3D scene, scroll journey and animation are paused; every chapter and project link still works."
-              : "Reduced motion is on. The 3D scene and scroll animation are paused; the written story is below."}
-          </p>
-          <p>
-            Beyond the Sketchbook follows Mini KHUSLEN, a small guide drawn
-            from a lavender sketchbook, from the cover to the project index.
-            This is the text version of that opening sequence.
-          </p>
-          <ChaptersStatic />
-          <div className="cover-actions">
-            <Link className="btn btn-primary" href="/work">
-              View projects →
-            </Link>
-            <a className="btn btn-secondary" href="#mementos">
-              Jump to MEMENTOS →
-            </a>
-          </div>
-        </section>
-        <MementosSection
-          activeTab={activeTab}
-          onTabChange={handleTabChange}
-          onCaseStudyClick={handleCaseStudyClick}
-        />
-      </>
+      <StaticJourney
+        heading="The story, with the motion turned down."
+        notice={
+          plain
+            ? "The written version is on. The 3D scene, scroll journey and animation are paused; every chapter and project door still works."
+            : "Reduced motion is on. The 3D scene and scroll animation are paused; the written story is below."
+        }
+      />
     );
   }
 
   return (
     <>
-      <h1 className="visually-hidden">The sketchbook</h1>
+      <h1 className="visually-hidden">KHUSLEN&apos;S KINGDOM</h1>
 
       <noscript>
-        {/* Without JS the canvas-based journey cannot run, so hide the track and
-            restore the global header that the full-bleed rule suppresses. */}
-        <style>{`.journey{display:none !important}.site-header{display:block !important}`}</style>
+        {/* Without JS the canvas-based journey cannot run, so hide the track,
+            restore the global header that the full-bleed rule suppresses, and
+            reveal the server-rendered written journey below it. */}
+        <style>{`.journey{display:none !important}.site-header{display:block !important}.nojs-static{display:block !important}`}</style>
       </noscript>
 
       <div className="journey" ref={trackRef}>
@@ -486,16 +390,16 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
             {scene}
           </div>
 
+          {/* Outside the aria-hidden scene: a live conversation must stay
+              readable and focusable. It follows the character through the
+              opening, the fall and every chapter. */}
+          <SpeechBubble capture={capture} />
+
           <JourneyHud
             chapters={CHAPTERS}
             chapterIndex={chapterIndex}
             progress={progress}
-            atStart={progress <= ENDPOINT_EPSILON}
-            atEnd={progress >= 1 - ENDPOINT_EPSILON}
-            plain={plain}
             onJump={jumpToChapter}
-            onPrevious={() => goAdjacent(-1)}
-            onNext={() => goAdjacent(1)}
             onReplay={replay}
             landmarks={LANDMARKS}
             onSelectLandmark={launchProject}
@@ -515,25 +419,17 @@ export default function SketchbookExperience({ initialTab, plain }: Props) {
         </div>
       </div>
 
-      {poi ? <PoiPanel poi={poi} onClose={closeFocus} /> : null}
-
-      <div className="chapters-notes">
-        <div className="container">
-          <p className="kicker">The story, in words</p>
-          <h2>Ten small chapters.</h2>
-          <p>
-            The same sequence, readable without the 3D scene. When you are
-            ready to leave the book, the project index is one click away.
-          </p>
-          <ChaptersStatic />
-        </div>
+      {/* With JavaScript disabled React still server-renders this, and the
+          noscript stylesheet above reveals it. It is display:none otherwise,
+          so it never duplicates the live journey. */}
+      <div className="nojs-static">
+        <StaticJourney
+          heading="The written story."
+          notice="JavaScript is off. The animated journey cannot run, so the chapters and project doors are here in words."
+        />
       </div>
 
-      <MementosSection
-        activeTab={activeTab}
-        onTabChange={handleTabChange}
-        onCaseStudyClick={handleCaseStudyClick}
-      />
+      {poi ? <PoiPanel poi={poi} onClose={closeFocus} /> : null}
     </>
   );
 }

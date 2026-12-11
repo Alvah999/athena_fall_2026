@@ -1,118 +1,76 @@
 /**
  * Single source of truth for the scroll timeline.
  *
+ * Round 3: twelve navigable chapters grouped from fourteen timed segments.
  * Every value here is narrative data only. Scene structure is derived from the
  * normalized progress value in `src/world/timeline.ts`, never from timers.
+ *
+ * Chapter copy lives in `src/content/copy.ts` so a future locale can replace it
+ * without touching progress logic.
  */
 
+import { CHAPTER_COPY, type ChapterCopy } from "@/content/copy";
+
+/**
+ * Progress states. The Round 3 names are used by the journey; the older names
+ * are kept as aliases until their last importers move, so no consumer breaks
+ * mid-migration.
+ */
 export type JourneyState =
   | "LOADING"
+  | "HOME"
+  | "DESCENT"
+  | "PROJECT_TOUR"
+  | "MANSION"
+  | "HOBBY"
+  | "STUDY"
+  | "CAMPFIRE"
+  | "PLAIN"
+  | "FALLBACK"
+  // Deprecated Round 2 aliases, retained for type compatibility.
   | "OPENING"
   | "ENTERING"
   | "GUIDED_TOUR"
   | "FOCUS"
-  | "HOBBY"
   | "STUDIO"
   | "CLOSING"
-  | "COMPLETED"
-  | "PLAIN"
-  | "FALLBACK";
+  | "COMPLETED";
 
-export type Chapter = {
+export type Chapter = ChapterCopy;
+
+/** Fourteen timed segments. Chapters group these; see CHAPTERS. */
+export type Segment = {
   id: string;
-  threshold: number;
-  kicker: string;
-  title: string;
-  body: string;
-  dialogue?: string;
-  speaker?: string;
+  /** Inclusive start. */
+  start: number;
+  /** Exclusive end, except the final segment which includes 1. */
+  end: number;
+  label: string;
 };
 
-/** Percentages captured for visual review. */
-export const CHECKPOINTS = [0, 0.08, 0.18, 0.28, 0.35, 0.5, 0.65, 0.78, 0.9, 0.96, 1] as const;
-
-export const CHAPTERS: Chapter[] = [
-  {
-    id: "cover",
-    threshold: 0,
-    kicker: "01 · The desk",
-    title: "A lavender book, closed.",
-    body: "Morning light on warm wood. Gold botanicals trace the cover; a plum ribbon marks a page nobody has opened yet.",
-  },
-  {
-    id: "opening",
-    threshold: 0.08,
-    kicker: "02 · The cover turns",
-    title: "Oh. You're here.",
-    body: "The spine creaks, the paper sighs, and a whole village folds itself upright out of the illustrations.",
-    dialogue: "Oh. You're here.",
-    speaker: "Mini KHUSLEN",
-  },
-  {
-    id: "descent",
-    threshold: 0.18,
-    kicker: "03 · The descent",
-    title: "Well? Follow me.",
-    body: "The book edge slips out of frame. Roofs rise to shoulder height, cobbles grow underfoot, and the drawing becomes a street.",
-    dialogue: "Well? Follow me.",
-    speaker: "Mini KHUSLEN",
-  },
-  {
-    id: "guild",
-    threshold: 0.35,
-    kicker: "04 · The guild",
-    title: "MEMENTOS OS keeps the work in order.",
-    body: "The tall guild hall holds the project / task / person prototype: one assignment followed across three connected views, with sample data clearly labelled.",
-  },
-  {
-    id: "shops",
-    threshold: 0.45,
-    kicker: "05 · The shop row",
-    title: "Three doors, three storefronts.",
-    body: "Унана's tailor shop, LOUVE's rose apothecary and FORMA's forest café share a lane — different façades, one hand-built world.",
-  },
-  {
-    id: "lane",
-    threshold: 0.52,
-    kicker: "06 · The upper lane",
-    title: "Maps, stars, and a patient horse.",
-    body: "MONAD's lodge, SOLARIS's brass observatory and ТАЛЫН ТУУРАЙ's stable stand above the road, each carrying its real project evidence.",
-  },
-  {
-    id: "garden",
-    threshold: 0.65,
-    kicker: "07 · The garden",
-    title: "I do have a life outside coding, you know.",
-    body: "Chess under the pagoda, a library of dog-eared volumes, a music gazebo and a stream that never quite runs straight.",
-    dialogue: "I do have a life outside coding, you know.",
-    speaker: "Mini KHUSLEN",
-  },
-  {
-    id: "studio",
-    threshold: 0.78,
-    kicker: "08 · The cottage",
-    title: "Don't touch anything.",
-    body: "A warm inventor's cottage: desk, laptop, sketchbooks, plants, a brass globe. The personal work lives here — and so does she.",
-    dialogue: "Don't touch anything.",
-    speaker: "Mini KHUSLEN",
-  },
-  {
-    id: "closing",
-    threshold: 0.9,
-    kicker: "09 · Come back sometime",
-    title: "Not that I care.",
-    body: "The village folds itself back into the drawings. The camera climbs, the desk returns, and the cover waits where it began.",
-    dialogue: "Come back sometime. Not that I care.",
-    speaker: "Mini KHUSLEN",
-  },
-  {
-    id: "replay",
-    threshold: 0.96,
-    kicker: "10 · The cover closes",
-    title: "Exactly where we started.",
-    body: "Gold botanicals, plum ribbon, cream pages. Scroll back, or open the book again without reloading the page.",
-  },
+export const SEGMENTS: Segment[] = [
+  { id: "bedroom", start: 0, end: 0.05, label: "The bedroom" },
+  { id: "book", start: 0.05, end: 0.1, label: "The book and a name" },
+  { id: "jump", start: 0.1, end: 0.15, label: "The jump and the assembly" },
+  { id: "fall", start: 0.15, end: 0.28, label: "Into the kingdom" },
+  { id: "unana", start: 0.28, end: 0.34, label: "Унана" },
+  { id: "louve", start: 0.34, end: 0.4, label: "LOUVE" },
+  { id: "forma", start: 0.4, end: 0.46, label: "FORMA" },
+  { id: "monad", start: 0.46, end: 0.52, label: "MONAD" },
+  { id: "solaris", start: 0.52, end: 0.58, label: "SOLARIS" },
+  { id: "talyn", start: 0.58, end: 0.64, label: "ТАЛЫН ТУУРАЙ" },
+  { id: "mansion", start: 0.64, end: 0.72, label: "The mansion" },
+  { id: "hobbies", start: 0.72, end: 0.85, label: "The hobby room" },
+  { id: "study", start: 0.85, end: 0.92, label: "The study" },
+  { id: "campfire", start: 0.92, end: 1, label: "The campfire" },
 ];
+
+/** Percentages captured for visual review (16 checkpoints). */
+export const CHECKPOINTS = [
+  0, 0.05, 0.1, 0.15, 0.22, 0.28, 0.34, 0.4, 0.46, 0.52, 0.58, 0.64, 0.72, 0.85, 0.92, 1,
+] as const;
+
+export const CHAPTERS: Chapter[] = CHAPTER_COPY;
 
 export function chapterIndexForProgress(progress: number): number {
   let index = 0;
@@ -122,25 +80,25 @@ export function chapterIndexForProgress(progress: number): number {
   return index;
 }
 
-export function stateForProgress(progress: number): JourneyState {
-  if (progress <= 0.001) return "OPENING";
-  if (progress < 0.18) return "OPENING";
-  if (progress < 0.35) return "ENTERING";
-  if (progress < 0.65) return "GUIDED_TOUR";
-  if (progress < 0.78) return "HOBBY";
-  if (progress < 0.9) return "STUDIO";
-  if (progress < 0.999) return "CLOSING";
-  return "COMPLETED";
+/** Index into SEGMENTS for a normalized progress value. */
+export function segmentIndexForProgress(progress: number): number {
+  let index = 0;
+  for (let i = 0; i < SEGMENTS.length; i += 1) {
+    if (progress >= SEGMENTS[i].start) index = i;
+  }
+  return index;
 }
 
-/** One-beat scroll targets used by the touch next/previous controls. */
-export function adjacentThreshold(progress: number, direction: 1 | -1): number {
-  const thresholds = CHAPTERS.map((chapter) => chapter.threshold);
-  if (direction === 1) {
-    return thresholds.find((value) => value > progress + 0.001) ?? 1;
-  }
-  const previous = [...thresholds]
-    .reverse()
-    .find((value) => value < progress - 0.001);
-  return previous ?? 0;
+export function segmentForProgress(progress: number): Segment {
+  return SEGMENTS[segmentIndexForProgress(progress)];
+}
+
+export function stateForProgress(progress: number): JourneyState {
+  if (progress < 0.1) return "HOME";
+  if (progress < 0.22) return "DESCENT";
+  if (progress < 0.64) return "PROJECT_TOUR";
+  if (progress < 0.72) return "MANSION";
+  if (progress < 0.85) return "HOBBY";
+  if (progress < 0.92) return "STUDY";
+  return "CAMPFIRE";
 }

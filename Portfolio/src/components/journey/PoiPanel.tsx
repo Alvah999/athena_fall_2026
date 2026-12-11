@@ -14,7 +14,7 @@ const ACCENTS: Record<WorldPoi["kind"], string> = {
 };
 
 /**
- * The focus card for a hobby-garden or cottage object.
+ * The focus card for a garden or study object.
  *
  * It shares the landmark card's parchment language and the same non-modal
  * dialog contract: the parent owns scroll locking and focus restoration, this
@@ -64,9 +64,7 @@ export default function PoiPanel({ poi, onClose }: Props) {
         <header className="focus-panel-head">
           <div className="focus-panel-heading">
             <p className="focus-panel-kicker">
-              {poi.kind === "hobby"
-                ? "In the garden"
-                : "In the inventor's cottage"}
+              {poi.kind === "hobby" ? "In the garden" : "In the study"}
             </p>
             <h2 id={titleId}>{poi.label}</h2>
             <p className="focus-panel-subtitle">{poi.accessibleLabel}</p>

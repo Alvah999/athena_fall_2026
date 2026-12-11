@@ -1,12 +1,12 @@
 /**
- * The seven public landmarks inside the village.
+ * The six public landmarks inside the village.
  *
- * AKA OS and Virtual Gallery are deliberately absent: AKA OS is local-only and
- * must never be exposed, and Virtual Gallery waits for artwork permissions.
+ * MEMENTOS OS is not part of the public kingdom. AKA OS and Virtual Gallery are
+ * deliberately absent too: AKA OS is local-only and must never be exposed, and
+ * Virtual Gallery waits for artwork permissions.
  */
 
 export type LandmarkId =
-  | "mementos"
   | "unana"
   | "louve"
   | "forma"
@@ -15,7 +15,6 @@ export type LandmarkId =
   | "talyn";
 
 export type LandmarkKind =
-  | "guild"
   | "tailor"
   | "apothecary"
   | "cafe"
@@ -49,23 +48,6 @@ export type Landmark = {
 };
 
 export const LANDMARKS: Landmark[] = [
-  {
-    id: "mementos",
-    slug: "mementos-os",
-    name: "MEMENTOS OS",
-    shortName: "Guild HQ",
-    kind: "guild",
-    // Set back far enough that the guide's path clears its footprint; the old
-    // position left 0.19 m and the façade filled the descent frame.
-    position: [-4.2, 4.6],
-    rotation: -0.3,
-    accent: "#5e448a",
-    wall: "#e8dccb",
-    roof: "#9b86bd",
-    focus: { position: [-6.1, 3.2, 10.8], target: [-4.2, 2.5, 4.6] },
-    lookAt: [-4.2, 2.3, 4.6],
-    reaction: "She squares her shoulders. Guild business.",
-  },
   {
     id: "unana",
     slug: "unana",

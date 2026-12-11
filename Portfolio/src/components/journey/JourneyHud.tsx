@@ -3,9 +3,9 @@
 import { createPortal } from "react-dom";
 import ChapterJump from "@/components/journey/ChapterJump";
 import Compass from "@/components/journey/Compass";
-import DialogueCard from "@/components/journey/DialogueCard";
-import JourneyControls from "@/components/journey/JourneyControls";
 import PlacesMenu from "@/components/journey/PlacesMenu";
+import SoundControl from "@/components/journey/SoundControl";
+import { HUD_COPY } from "@/content/copy";
 import type { Chapter } from "@/data/journey";
 import {
   LANDMARKS,
@@ -19,12 +19,7 @@ type Props = {
   chapters: Chapter[];
   chapterIndex: number;
   progress: number;
-  atStart: boolean;
-  atEnd: boolean;
-  plain: boolean;
   onJump: (index: number) => void;
-  onPrevious: () => void;
-  onNext: () => void;
   onReplay: () => void;
   /**
    * Focus integration. The experience owns `selected`; the menu only renders
@@ -42,17 +37,14 @@ type Props = {
 
 /**
  * The persistent overlay. It never covers the centre of the frame, where the
- * world lives; the card, compass and controls sit in the margins.
+ * world lives; narration is spoken by the character bubble, and the chapter
+ * chips, places menu and compass sit in the margins.
  */
 export default function JourneyHud({
   chapters,
   chapterIndex,
   progress,
-  atStart,
-  atEnd,
   onJump,
-  onPrevious,
-  onNext,
   onReplay,
   landmarks = LANDMARKS,
   selectedId = null,
@@ -112,7 +104,7 @@ export default function JourneyHud({
   return (
     <div className="journey-hud">
       <div className="journey-top">
-        <p className="hand journey-wordmark">Beyond the Sketchbook</p>
+        <p className="hand journey-wordmark">{HUD_COPY.wordmark}</p>
         <div className="journey-tools">
           <ChapterJump
             chapters={chapters}
@@ -135,6 +127,7 @@ export default function JourneyHud({
             landmarks={landmarks}
             activeId={selectedId}
           />
+          <SoundControl />
         </div>
       </div>
 
@@ -144,7 +137,6 @@ export default function JourneyHud({
       ) : null}
 
       <div className="journey-lower">
-        <DialogueCard chapter={chapter} />
         <p className="visually-hidden" aria-live="polite">
           {chapter.kicker}. {chapter.title}
         </p>
@@ -157,16 +149,13 @@ export default function JourneyHud({
             ↓
           </span>
         </span>
-        <JourneyControls
-          atStart={atStart}
-          atEnd={atEnd}
-          onPrevious={onPrevious}
-          onNext={onNext}
-          onReplay={onReplay}
-        />
-        <a className="skip-link" href="#mementos">
-          Skip to MEMENTOS ↓
-        </a>
+        <button
+          type="button"
+          className="btn journey-replay"
+          onClick={onReplay}
+        >
+          {HUD_COPY.replay}
+        </button>
       </div>
     </div>
   );

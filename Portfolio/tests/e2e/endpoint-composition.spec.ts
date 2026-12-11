@@ -1,39 +1,48 @@
 import { expect, test, type Page } from "@playwright/test";
-import { mkdir, readFile } from "node:fs/promises";
-import path from "node:path";
+import {
+  STAGE,
+  openCapture,
+  scrollToProgress,
+} from "./helpers";
 
 /**
- * Endpoint composition evidence for the closed-book opening and its replay.
+ * Timeline determinism after endpoint parity was retired.
  *
- * This spec is deliberately desktop-only: the artefact is a 1440x900 @1x
- * comparison frame, matching docs/captures/qa. It captures p=0 and p=1 with
- * the HUD and Next.js overlay hidden, the same convention as
- * tools/verify-endpoints.mjs, and confirms the public p=1 replay state before
- * hiding the HUD.
- *
- * Pixel comparison is NOT duplicated here. tools/verify-endpoints.mjs already
- * compares p=0, p=1 and the replay frame with its dependency-free canvas and
- * fixed thresholds (MAX_PCT_DIFF=0.15%, MAX_MEAN_DELTA=1.0). Run that tool for
- * the numeric pass/fail; this spec only proves the final files exist at the
- * expected size and that replay returns the state to p=0.
+ * The bedroom (p=0) and the campfire (p=1) are intentionally different views,
+ * so "p=0 equals p=1" is no longer a contract. What must hold is that the
+ * timeline is a pure, reversible function of progress: every checkpoint shows
+ * the same chapter when approached forward or backward, intermediate values
+ * stay inside their chapter, and replay returns the real scroll to the start.
  */
 
-const STAGE = '[data-testid="journey-stage"]';
-const SCENE = '[data-testid="scene-canvas"], [data-testid="scene-fallback"]';
-const OUT_DIR = path.join(process.cwd(), "docs", "captures", "qa");
+/** 12 chapter starts, in the order CHAPTER_COPY declares them. */
+const CHAPTER_STARTS = [
+  { threshold: 0, label: "Prologue. The book on the desk" },
+  { threshold: 0.15, label: "The cover opens. A kingdom, assembled" },
+  { threshold: 0.28, label: "Chapter one. Унана" },
+  { threshold: 0.34, label: "Chapter two. LOUVE" },
+  { threshold: 0.4, label: "Chapter three. FORMA" },
+  { threshold: 0.46, label: "Chapter four. MONAD" },
+  { threshold: 0.52, label: "Chapter five. SOLARIS" },
+  { threshold: 0.58, label: "Chapter six. ТАЛЫН ТУУРАЙ" },
+  { threshold: 0.64, label: "Chapter seven. The mansion door" },
+  { threshold: 0.72, label: "Inside. The hobby room" },
+  { threshold: 0.85, label: "The study. KHUSLEN.exe" },
+  { threshold: 0.92, label: "Afterward. The campfire" },
+] as const;
 
-async function openCapture(page: Page) {
-  await page.goto("/sketchbook?capture=1&quality=high");
-  await page.waitForFunction(
-    () =>
-      typeof (window as unknown as { __journeySetProgress?: unknown })
-        .__journeySetProgress === "function",
-    undefined,
-    { timeout: 20_000 },
-  );
-  await page.waitForSelector(SCENE, { timeout: 20_000 });
-  await page.waitForSelector(STAGE, { timeout: 20_000 });
-  await page.evaluate(() => document.fonts.ready);
+/** The 16 capture checkpoints used by tools/capture.mjs. */
+const CHECKPOINTS = [
+  0, 0.05, 0.1, 0.15, 0.22, 0.28, 0.34, 0.4, 0.46, 0.52, 0.58, 0.64, 0.72,
+  0.85, 0.92, 1,
+] as const;
+
+function chapterLabelFor(progress: number): string {
+  let label = CHAPTER_STARTS[0].label;
+  for (const chapter of CHAPTER_STARTS) {
+    if (progress >= chapter.threshold) label = chapter.label;
+  }
+  return label;
 }
 
 async function setProgress(page: Page, value: number) {
@@ -46,115 +55,91 @@ async function setProgress(page: Page, value: number) {
     "data-progress",
     value.toFixed(4),
   );
-  await page.waitForTimeout(320);
 }
 
-/** PNG IHDR width/height, without adding an image dependency. */
-async function pngSize(file: string) {
-  const buffer = await readFile(file);
-  expect(buffer.subarray(1, 4).toString("ascii"), `${file} is a PNG`).toBe(
-    "PNG",
-  );
-  return {
-    width: buffer.readUInt32BE(16),
-    height: buffer.readUInt32BE(20),
-    bytes: buffer.byteLength,
-  };
+async function readLabel(page: Page): Promise<string> {
+  return (await page.locator(".journey-lower [aria-live]").textContent()) ?? "";
 }
 
-test.describe("endpoint composition", () => {
-  test.skip(({ isMobile }) => isMobile, "1440x900 desktop artefact only");
-
-  test("captures the closed-book endpoints and replays to the opening", async ({
+test.describe("deterministic timeline traversal", () => {
+  test("every checkpoint reads identically forward and in reverse", async ({
     page,
   }) => {
-    await page.setViewportSize({ width: 1440, height: 900 });
     await openCapture(page);
 
-    const stage = page.locator(STAGE);
-    const previous = page.getByRole("button", { name: "Previous chapter" });
-    const next = page.getByRole("button", { name: "Next chapter" });
-    const replay = page.getByRole("button", { name: "Open the book again" });
+    const forward: { progress: string; label: string }[] = [];
+    for (const value of CHECKPOINTS) {
+      await setProgress(page, value);
+      const label = await readLabel(page);
+      expect(label, `checkpoint ${value} chapter`).toBe(
+        chapterLabelFor(value),
+      );
+      forward.push({
+        progress: (await page.locator(STAGE).getAttribute("data-progress")) ?? "",
+        label,
+      });
+    }
 
-    // p=1 state before any screenshot styling hides the HUD.
-    await setProgress(page, 1);
-    await expect(previous).toBeEnabled();
-    await expect(next).toBeDisabled();
-    await expect(replay).toBeVisible();
-    await expect(page.locator('[data-testid="chapter-copy"]')).toContainText(
-      "Exactly where we started.",
+    // The same checkpoints approached from the end. A reversible timeline
+    // must land on the same progress and announce the same chapter; no
+    // window is allowed to depend on the direction of travel.
+    for (let index = CHECKPOINTS.length - 1; index >= 0; index -= 1) {
+      const value = CHECKPOINTS[index];
+      await setProgress(page, value);
+      const reverseLabel = await readLabel(page);
+      expect(reverseLabel, `reverse checkpoint ${value} chapter`).toBe(
+        forward[index].label,
+      );
+      expect(
+        await page.locator(STAGE).getAttribute("data-progress"),
+        `reverse checkpoint ${value} progress`,
+      ).toBe(forward[index].progress);
+    }
+  });
+
+  test("intermediate values stay inside their announced chapter", async ({
+    page,
+  }) => {
+    await openCapture(page);
+
+    // Between consecutive checkpoint pairs, sample the middle. These values
+    // are not render captures, but the chapter announcement must still agree
+    // with the timeline's own thresholds.
+    for (let index = 0; index < CHECKPOINTS.length - 1; index += 1) {
+      const start = CHECKPOINTS[index];
+      const end = CHECKPOINTS[index + 1];
+      const middle = (start + end) / 2;
+      await setProgress(page, middle);
+      expect(
+        await readLabel(page),
+        `midpoint ${middle} chapter`,
+      ).toBe(chapterLabelFor(middle));
+    }
+  });
+
+  test("replay from the campfire returns the real scroll to the opening", async ({
+    page,
+  }) => {
+    await scrollToProgress(page, 1);
+    await expect(page.locator(".journey-lower [aria-live]")).toContainText(
+      "The campfire",
     );
+    expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 
-    // Capture mode does not scroll the document, so move the real scroll to
-    // the end before replay; this makes the replay path exercise scroll and
-    // measurement rather than a no-op scrollTo(0).
-    await page.evaluate(async () => {
-      await document.fonts.ready;
-      const track = document.querySelector(".journey");
-      if (!(track instanceof HTMLElement)) throw new Error("journey missing");
-      const top = track.getBoundingClientRect().top + window.scrollY;
-      const total = Math.max(1, track.offsetHeight - window.innerHeight);
-      const html = document.documentElement;
-      const previousBehavior = html.style.scrollBehavior;
-      html.style.scrollBehavior = "auto";
-      window.scrollTo(0, top + total);
-      html.style.scrollBehavior = previousBehavior;
-    });
-    await expect
-      .poll(
-        async () =>
-          Number(await stage.getAttribute("data-progress")),
-        { timeout: 10_000 },
-      )
-      .toBeGreaterThan(0.99);
+    await page.getByRole("button", { name: "Begin again", exact: true }).click();
 
-    await replay.click();
     await expect
-      .poll(
-        async () =>
-          Number(await stage.getAttribute("data-progress")),
+      .poll(async () =>
+        Number(await page.locator(STAGE).getAttribute("data-progress")),
         { timeout: 15_000 },
       )
       .toBeLessThanOrEqual(0.01);
-    await expect(previous).toBeDisabled();
-    await expect(next).toBeEnabled();
-    await expect(replay).toHaveCount(0);
-    await expect(page.locator('[data-testid="chapter-copy"]')).toContainText(
-      "A lavender book, closed.",
+    await expect
+      .poll(() => page.evaluate(() => window.scrollY), { timeout: 15_000 })
+      .toBeLessThanOrEqual(2);
+    await expect(page.locator(".journey-lower [aria-live]")).toContainText(
+      "The book on the desk",
     );
-
-    // Freeze the same layers as tools/verify-endpoints.mjs.
-    await page.addStyleTag({
-      content: [
-        ".journey-hud{display:none !important}",
-        "nextjs-portal{display:none !important}",
-        "*{animation:none !important;transition:none !important;caret-color:transparent !important}",
-      ].join("\n"),
-    });
-
-    await mkdir(OUT_DIR, { recursive: true });
-
-    await setProgress(page, 0);
-    const p0File = path.join(OUT_DIR, "update-endpoint-p000.png");
-    await page.screenshot({
-      path: p0File,
-      animations: "disabled",
-      caret: "hide",
-    });
-
-    await setProgress(page, 1);
-    const p1File = path.join(OUT_DIR, "update-endpoint-p100.png");
-    await page.screenshot({
-      path: p1File,
-      animations: "disabled",
-      caret: "hide",
-    });
-
-    for (const file of [p0File, p1File]) {
-      const size = await pngSize(file);
-      expect(size.width, `${file} width`).toBe(1440);
-      expect(size.height, `${file} height`).toBe(900);
-      expect(size.bytes, `${file} is non-empty`).toBeGreaterThan(10_000);
-    }
+    await expect(page.getByTestId("return-to-village")).toHaveCount(0);
   });
 });

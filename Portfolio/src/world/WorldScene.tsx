@@ -18,14 +18,26 @@ import {
   getPoi,
 } from "@/world/interactions/registry";
 import { gardenPresence, studioPresence } from "@/world/interactions/presence";
-import { fogLevelAt, skyVisibleAt } from "@/world/timeline";
+import { dayPhaseAt, fogLevelAt } from "@/world/timeline";
+import { smoothstep } from "@/lib/motion";
 import { skyTexture, studyTexture } from "@/world/assets/proceduralTextures";
 import Book from "@/world/book/Book";
 import Village from "@/world/village/Village";
 import MiniKhuslenAvatar from "@/world/character/MiniKhuslenAvatar";
 import CameraDirector from "@/world/camera/CameraDirector";
 import HobbyGarden from "@/world/hobbies/HobbyGarden";
-import StudioCottage from "@/world/studio/StudioCottage";
+import Mansion from "@/world/mansion/Mansion";
+import MansionPois from "@/world/mansion/MansionPois";
+import Terrace from "@/world/mansion/Terrace";
+import Campfire from "@/world/ending/Campfire";
+import StarField from "@/world/ending/StarField";
+import AlpineRange from "@/world/kingdom/AlpineRange";
+import Waterfall from "@/world/kingdom/Waterfall";
+import FlowerFields from "@/world/kingdom/FlowerFields";
+import Wildlife from "@/world/kingdom/Wildlife";
+import Bedroom from "@/world/room/Bedroom";
+import BedroomAvatar from "@/world/character/BedroomAvatar";
+import { AssemblyParticles } from "@/world/effects/MagicParticles";
 
 type Props = {
   progressRef: ProgressRef;
@@ -59,14 +71,34 @@ export default function WorldScene({
 
   const sky = useRef<THREE.Mesh>(null);
   const skyMaterial = useRef<THREE.MeshBasicMaterial>(null);
+  /** The authored kingdom. Hidden until the bedroom has fully dissolved: the
+   *  Round 2 book and village occupy the same columns as the bedroom and would
+   *  otherwise intersect its walls. The particle wash covers the swap. */
+  const kingdom = useRef<THREE.Group>(null);
   const study = useRef<THREE.Mesh>(null);
   const studyMaterial = useRef<THREE.MeshBasicMaterial>(null);
   const keyLight = useRef<THREE.DirectionalLight>(null);
+  const hemiLight = useRef<THREE.HemisphereLight>(null);
+  const ambientLight = useRef<THREE.AmbientLight>(null);
   const lightTarget = useMemo(() => new THREE.Object3D(), []);
   const skyMap = useMemo(() => skyTexture(), []);
   const studyMap = useMemo(() => studyTexture(), []);
   const fog = useMemo(
     () => new THREE.Fog(PALETTE.fog, 120, 260),
+    [],
+  );
+  // Day → dusk → night colour keys. Interpolated into reusable colours so the
+  // per-frame update allocates nothing.
+  const tint = useMemo(
+    () => ({
+      bgDay: new THREE.Color("#efe0c8"),
+      bgDusk: new THREE.Color("#e2b795"),
+      bgNight: new THREE.Color("#1d1830"),
+      keyDay: new THREE.Color("#ffe6c0"),
+      keyNight: new THREE.Color("#9fb0dd"),
+      bg: new THREE.Color("#efe0c8"),
+      key: new THREE.Color("#ffe6c0"),
+    }),
     [],
   );
   // A selected POI only exists inside its set-piece's presence window, so the
@@ -101,6 +133,7 @@ export default function WorldScene({
 
   useFrame(() => {
     const p = progressRef.current;
+    if (kingdom.current) kingdom.current.visible = p >= 0.18;
     const level = fogLevelAt(p);
     // Fog stays beyond the village's own footprint and only closes in to the
     // far hills. Measured at the 18% aerial: the portrait camera sits 72.6
@@ -112,7 +145,31 @@ export default function WorldScene({
     fog.near = 120 - level * 55;
     fog.far = 260 - level * 35;
 
-    const skyLevel = skyVisibleAt(p);
+    // Morning → evening → night. `dayPhaseAt` warms the key light through the
+    // journey; `night` is the late, steeper turn that lets the painted sky dome
+    // hand over to the star field and the deep background.
+    const dayPhase = dayPhaseAt(p);
+    const night = smoothstep(0.88, 0.99, p);
+
+    tint.bg.copy(tint.bgDay).lerp(tint.bgDusk, dayPhase * 0.55);
+    tint.bg.lerp(tint.bgNight, night);
+    tint.key.copy(tint.keyDay).lerp(tint.keyNight, night);
+    if (scene.background instanceof THREE.Color) {
+      scene.background.copy(tint.bg);
+    }
+    fog.color.copy(tint.bg);
+    if (keyLight.current) {
+      keyLight.current.color.copy(tint.key);
+      keyLight.current.intensity = 2.05 - dayPhase * 0.25 - night * 1.4;
+    }
+    if (hemiLight.current) hemiLight.current.intensity = 0.62 - night * 0.3;
+    if (ambientLight.current) {
+      ambientLight.current.intensity = 0.22 - night * 0.07;
+    }
+
+    // The painted dome arrives with the kingdom and dissolves into the stars
+    // at the campfire.
+    const skyLevel = smoothstep(0.1, 0.19, p) * (1 - night);
     const material = skyMaterial.current;
     if (material) {
       material.opacity = skyLevel;
@@ -120,7 +177,10 @@ export default function WorldScene({
     }
     if (sky.current) sky.current.visible = skyLevel > 0.003;
 
-    const studyLevel = 1 - skyLevel;
+    // The soft-focus study texture belongs only to the opening descent. It
+    // must not return at the campfire: the ending shows real geometry and the
+    // star field, not the painted interior.
+    const studyLevel = 1 - smoothstep(0.09, 0.18, p);
     const studyMat = studyMaterial.current;
     if (studyMat) {
       studyMat.opacity = studyLevel;
@@ -151,8 +211,11 @@ export default function WorldScene({
         shadow-bias={-0.0004}
         shadow-normalBias={0.035}
       />
-      <hemisphereLight args={["#dfe7f4", "#c8ad8a", 0.62]} />
-      <ambientLight intensity={0.22} color="#fff3e2" />
+      <hemisphereLight
+        ref={hemiLight}
+        args={["#dfe7f4", "#c8ad8a", 0.62]}
+      />
+      <ambientLight ref={ambientLight} intensity={0.22} color="#fff3e2" />
 
       {/* Soft-focus study interior, cross-fading to the sky as the camera
           descends into the miniature world. */}
@@ -192,40 +255,68 @@ export default function WorldScene({
         poiPresence={poiPresence}
         parallax={parallax}
       />
-      <Book progressRef={progressRef} />
-      <Village
+      {/* Opening cinematic: real 3D bedroom at human scale (1 unit = 1 m). */}
+      <Bedroom
         progressRef={progressRef}
-        quality={quality}
-        selected={selected}
-        onSelect={onSelect}
-      />
-      {/* Hobby and studio set-pieces are authored in village-local space, so
-          they share the village group's page-height offset rather than getting
-          a scene of their own. Presence is pure progress; the fold-down hook
-          keeps them inside this one coordinate space. */}
-      <group position={[0, BOOK.villageY, 0]}>
-        <HobbyGarden
-          progressRef={progressRef}
-          quality={quality}
-          focused={selectedPoi}
-          onFocus={(id) => {
-            if (isPoiId(id)) onPoiFocus?.(id);
-          }}
-        />
-        <StudioCottage
-          progressRef={progressRef}
-          quality={quality}
-          focused={selectedPoi}
-          onFocus={(id) => {
-            if (isPoiId(id)) onPoiFocus?.(id);
-          }}
-        />
-      </group>
-      <MiniKhuslenAvatar
-        progressRef={progressRef}
-        focus={focus}
         animateAmbient={animateAmbient}
       />
+      <BedroomAvatar
+        progressRef={progressRef}
+        animateAmbient={animateAmbient}
+      />
+      <AssemblyParticles
+        progressRef={progressRef}
+        animateAmbient={animateAmbient}
+      />
+      <group ref={kingdom} visible={false}>
+        <Book progressRef={progressRef} />
+        <Village
+          progressRef={progressRef}
+          quality={quality}
+          selected={selected}
+          onSelect={onSelect}
+        />
+        {/* The kingdom set-pieces are authored in village-local space, so they
+            share the village group's page-height offset rather than getting a
+            scene of their own. Presence is pure progress. */}
+        <group position={[0, BOOK.villageY, 0]}>
+          <AlpineRange progressRef={progressRef} quality={quality} />
+          <Waterfall progressRef={progressRef} />
+          <FlowerFields progressRef={progressRef} quality={quality} />
+          <Wildlife
+            progressRef={progressRef}
+            quality={quality}
+            animateAmbient={animateAmbient}
+          />
+          <HobbyGarden
+            progressRef={progressRef}
+            quality={quality}
+            focused={selectedPoi}
+            onFocus={(id) => {
+              if (isPoiId(id)) onPoiFocus?.(id);
+            }}
+          />
+          <Mansion progressRef={progressRef} quality={quality} />
+          <MansionPois
+            progressRef={progressRef}
+            focused={selectedPoi}
+            onFocus={(id) => {
+              if (isPoiId(id)) onPoiFocus?.(id);
+            }}
+          />
+          <Terrace progressRef={progressRef} />
+          <Campfire
+            progressRef={progressRef}
+            animateAmbient={animateAmbient}
+          />
+          <StarField progressRef={progressRef} />
+        </group>
+        <MiniKhuslenAvatar
+          progressRef={progressRef}
+          focus={focus}
+          animateAmbient={animateAmbient}
+        />
+      </group>
     </>
   );
 }

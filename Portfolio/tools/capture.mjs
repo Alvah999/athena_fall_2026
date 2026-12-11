@@ -19,7 +19,11 @@ function arg(name, fallback) {
 
 const base = arg("base", "http://127.0.0.1:3100");
 const outDir = path.resolve(arg("out", "docs/captures"));
-const checkpoints = [0, 0.08, 0.18, 0.28, 0.35, 0.5, 0.65, 0.78, 0.9, 0.96, 1];
+// Round 3 contract: the 16 checkpoints in `src/data/journey.ts`.
+const checkpoints = [
+  0, 0.05, 0.1, 0.15, 0.22, 0.28, 0.34, 0.4, 0.46, 0.52, 0.58, 0.64, 0.72,
+  0.85, 0.92, 1,
+];
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const problems = [];
@@ -88,7 +92,7 @@ await capture({
   name: "desktop",
   viewport: { width: 1440, height: 900 },
   scale: 1,
-  points: [0, 0.08, 0.18, 0.28, 0.35, 0.5],
+  points: [0, 0.1, 0.22, 0.34, 0.46, 0.58, 0.72, 0.85, 0.92, 1],
   clean: true,
 });
 
@@ -96,7 +100,7 @@ await capture({
   name: "mobile",
   viewport: { width: 390, height: 844 },
   scale: 2,
-  points: [0, 0.18, 0.35, 0.65],
+  points: checkpoints,
   clean: false,
 });
 

@@ -475,7 +475,11 @@ dd {
 .journey-hud {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  /* Above .speech-layer (3): the opening bubble is anchored to the avatar,
+     so on narrow screens it can sit over the control row. The HUD is
+     pointer-events:none except for its real controls, which lets the bubble
+     show through while keeping Chapters, Places and replay clickable. */
+  z-index: 4;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -554,6 +558,12 @@ dd {
   gap: 1rem;
 }
 
+/* .journey-hud opts out of pointer events as a whole; the replay control has
+   to opt back in or the canvas underneath swallows the click. */
+.journey-replay {
+  pointer-events: auto;
+}
+
 .scroll-cue {
   font-size: 0.85rem;
   font-weight: 650;
@@ -596,7 +606,8 @@ dd {
 /* The focus chip is portaled out of .journey-hud (see JourneyHud), so its
    layer repeats the parchment palette instead of inheriting it. */
 .journey-hud,
-.journey-focus-chip-layer {
+.journey-focus-chip-layer,
+.speech-layer {
   --parchment: rgba(246, 236, 216, 0.9);
   --parchment-solid: #f4e6cc;
   --parchment-line: rgba(122, 84, 48, 0.34);
@@ -1020,6 +1031,10 @@ body:has(.journey) .site-header {
 }
 
 /* ---------- static journey ---------- */
+
+.nojs-static {
+  display: none;
+}
 
 .static-journey {
   padding: clamp(2.5rem, 6vw, 4.5rem) 0;
@@ -2018,6 +2033,39 @@ html[data-plain="true"] .chevron {
   flex: none;
 }
 
+/* Sound is off by default; this is the only control that creates the audio
+   context, so it stays a quiet, match-the-pills circle in the tools row. */
+.sound-toggle {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--parchment-line);
+  border-radius: 50%;
+  background: var(--parchment);
+  color: var(--copper-deep);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 200ms ease, opacity 200ms ease;
+}
+
+.sound-toggle:hover,
+.sound-toggle[aria-pressed="true"] {
+  background: var(--parchment-solid);
+}
+
+.sound-toggle[aria-pressed="false"] s {
+  opacity: 0.55;
+}
+
+.sound-toggle:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 /* Focus status pill: small, top-right, and only present while a card is open.
    It is portaled to <body> so the focus card's scrim cannot cover it; this
    fixed layer sits below the HUD's top margin and above the scrim (60/70). */
@@ -2121,20 +2169,20 @@ html[data-plain="true"] .chevron {
   background: var(--parchment-solid);
 }
 
-/* The trigger is narrow and lives near the right edge, so a wider panel is
-   centred beneath it rather than right-aligned; the two-column layout (see the
-   min-width:720px rule) then stays inside the viewport down to 720px. */
+/* The trigger lives near the right edge. Right-anchoring the panel beneath it
+   keeps the wide (min-width:720px) two-column layout inside the viewport;
+   centring pushed its right edge past 1440px on desktop. */
 .places-menu-panel {
   position: absolute;
   top: calc(100% + 0.55rem);
-  left: 50%;
-  right: auto;
+  left: auto;
+  right: 0;
   z-index: 9;
   width: min(320px, calc(100vw - 2.4rem));
   max-height: min(82vh, 760px);
   overflow: auto;
   overscroll-behavior: contain;
-  transform: translateX(-50%);
+  transform: none;
   padding: 0.45rem;
   background: var(--parchment-solid);
   border: 1px solid var(--parchment-line);
@@ -2986,6 +3034,259 @@ html[data-plain="true"] .chevron {
 @media (prefers-reduced-motion: reduce) {
   .focus-panel-scrim,
   .focus-panel {
+    animation: none;
+  }
+}
+
+/* ---------- opening speech bubble ---------- */
+
+/* Sibling of .scene-layer: the canvas is aria-hidden, so the opening
+   conversation has to live in the DOM. Position is written per frame by
+   SpeechBubble as a transform; layout itself is plain CSS. */
+.speech-layer {
+  --speech-paper: #f6ecd7;
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  visibility: hidden;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.speech-layer[data-dismissed="true"] {
+  display: none;
+}
+
+.speech-bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(21rem, calc(100vw - 2rem));
+  padding: 0.75rem 0.95rem 0.9rem;
+  background: var(--speech-paper);
+  border: 1px solid var(--parchment-line);
+  border-radius: 18px;
+  box-shadow:
+    0 18px 38px rgba(58, 42, 28, 0.18),
+    0 1px 0 rgba(255, 255, 255, 0.55) inset;
+  color: var(--hud-ink);
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.speech-bubble[data-placement="above"] {
+  transform-origin: 50% 100%;
+}
+
+.speech-bubble[data-placement="below"] {
+  transform-origin: 50% 0;
+}
+
+/* The tail is a rotated square sharing the bubble's solid paper tone, so the
+   overlap is invisible; only its two outer edges carry the border. */
+.speech-tail {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--speech-paper);
+  transform: rotate(45deg);
+  pointer-events: none;
+}
+
+.speech-bubble[data-placement="above"] .speech-tail {
+  left: calc(var(--tail-x, 50%) - 7px);
+  top: calc(100% - 7px);
+  border-right: 1px solid var(--parchment-line);
+  border-bottom: 1px solid var(--parchment-line);
+}
+
+.speech-bubble[data-placement="below"] .speech-tail {
+  left: calc(var(--tail-x, 50%) - 7px);
+  bottom: calc(100% - 7px);
+  border-left: 1px solid var(--parchment-line);
+  border-top: 1px solid var(--parchment-line);
+}
+
+.speech-bubble[data-placement="left"] .speech-tail {
+  top: calc(var(--tail-y, 50%) - 7px);
+  left: calc(100% - 7px);
+  border-top: 1px solid var(--parchment-line);
+  border-right: 1px solid var(--parchment-line);
+}
+
+.speech-bubble[data-placement="right"] .speech-tail {
+  top: calc(var(--tail-y, 50%) - 7px);
+  left: -7px;
+  border-left: 1px solid var(--parchment-line);
+  border-bottom: 1px solid var(--parchment-line);
+}
+
+.speech-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.speech-speaker {
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.speech-close {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  margin: -0.25rem -0.35rem -0.25rem 0;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--copper-deep);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.speech-close:hover {
+  border-color: var(--parchment-line);
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.speech-line {
+  margin: 0.35rem 0 0;
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  line-height: 1.42;
+  min-height: 2.9em;
+}
+
+.speech-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 1px;
+  vertical-align: -0.14em;
+  background: var(--copper);
+  animation: speech-caret 1s steps(2, start) infinite;
+}
+
+@keyframes speech-caret {
+  50% { opacity: 0; }
+}
+
+.speech-ask {
+  margin-top: 0.55rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--parchment-line);
+}
+
+.speech-question {
+  margin: 0 0 0.45rem;
+  font-weight: 650;
+  font-size: 0.92rem;
+}
+
+.speech-form {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.speech-label {
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--copper-deep);
+}
+
+.speech-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid var(--parchment-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--hud-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.speech-input::placeholder {
+  color: rgba(58, 42, 28, 0.45);
+}
+
+.speech-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.15rem;
+}
+
+.speech-submit {
+  min-height: 38px;
+  padding: 0.45rem 1rem;
+  border: 1px solid rgba(110, 64, 33, 0.4);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #a96a3c, #8b5129);
+  color: #fdf6e6;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.speech-submit:hover {
+  background: linear-gradient(180deg, #b0713f, #7d4a26);
+}
+
+.speech-skip {
+  min-height: 38px;
+  padding: 0.35rem 0.4rem;
+  border: 0;
+  background: transparent;
+  color: var(--copper-deep);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.speech-hint {
+  margin: 0;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  color: rgba(58, 42, 28, 0.66);
+}
+
+.speech-bubble :focus-visible {
+  outline: 2px solid var(--copper);
+  outline-offset: 2px;
+}
+
+@media (pointer: coarse) {
+  .speech-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .speech-submit,
+  .speech-skip {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .speech-caret {
     animation: none;
   }
 }

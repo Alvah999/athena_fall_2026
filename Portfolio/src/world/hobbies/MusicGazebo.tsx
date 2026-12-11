@@ -456,7 +456,9 @@ export default function MusicGazebo({ quality = "high" }: Props) {
   }, []);
 
   return (
-    <group position={[-24.2, 0, 11.2]}>
+    // South lawn, across the rill from the walled garden: the Round 2 spot is
+    // now inside the mansion footprint.
+    <group position={[-23.2, 0, 1.0]}>
       {/* Two low stone ruffles raise the floor above the grass. */}
       <mesh position={[0, GARDEN_Y + 0.035, 0]} material={materials.stoneShade} receiveShadow>
         <cylinderGeometry args={[RADIUS + 0.2, RADIUS + 0.26, 0.07, 10]} />
