@@ -11,7 +11,7 @@ import SceneFallback from "@/components/journey/SceneFallback";
 import { supportsWebGL } from "@/lib/webgl";
 import type { Landmark, LandmarkId } from "@/data/landmarks";
 import type { HobbyPoiId } from "@/data/hobbies";
-import type { ActiveDialogue, ProgressRef } from "@/types/journey";
+import type { ProgressRef } from "@/types/journey";
 import type { QualityTier } from "@/world/config";
 
 const SketchbookCanvas = dynamic(
@@ -56,9 +56,6 @@ type Props = {
   onPoiFocus?: (id: HobbyPoiId) => void;
   capture?: boolean;
   disabled?: boolean;
-  dialogue?: ActiveDialogue | null;
-  onDialogueReply?: (replyId: string) => void;
-  hideDialogueReplies?: boolean;
 };
 
 type SceneStatus = "checking" | "ready" | "unsupported";
@@ -73,9 +70,6 @@ export default function SceneMount({
   onPoiFocus,
   capture = false,
   disabled = false,
-  dialogue = null,
-  onDialogueReply,
-  hideDialogueReplies = false,
 }: Props) {
   const [status, setStatus] = useState<SceneStatus>("checking");
 
@@ -107,9 +101,6 @@ export default function SceneMount({
         selectedPoi={selectedPoi}
         onPoiFocus={onPoiFocus}
         capture={capture}
-        dialogue={dialogue}
-        onDialogueReply={onDialogueReply}
-        hideDialogueReplies={hideDialogueReplies}
       />
     </SceneErrorBoundary>
   );

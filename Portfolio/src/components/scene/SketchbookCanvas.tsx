@@ -5,7 +5,7 @@ import { useRef } from "react";
 import WorldScene from "@/world/WorldScene";
 import type { Landmark, LandmarkId } from "@/data/landmarks";
 import type { HobbyPoiId } from "@/data/hobbies";
-import type { ActiveDialogue, ProgressRef } from "@/types/journey";
+import type { ProgressRef } from "@/types/journey";
 import { CAMERA, QUALITY_SETTINGS, type QualityTier } from "@/world/config";
 
 /**
@@ -49,9 +49,6 @@ type Props = {
   selectedPoi?: HobbyPoiId | null;
   onPoiFocus?: (id: HobbyPoiId) => void;
   capture?: boolean;
-  dialogue?: ActiveDialogue | null;
-  onDialogueReply?: (replyId: string) => void;
-  hideDialogueReplies?: boolean;
 };
 
 /**
@@ -67,9 +64,6 @@ export default function SketchbookCanvas({
   selectedPoi,
   onPoiFocus,
   capture = false,
-  dialogue = null,
-  onDialogueReply,
-  hideDialogueReplies = false,
 }: Props) {
   const settings = QUALITY_SETTINGS[quality];
 
@@ -102,11 +96,6 @@ export default function SketchbookCanvas({
           onPoiFocus={onPoiFocus}
           parallax={!capture && quality !== "low"}
           animateAmbient={!capture && quality !== "low"}
-          dialogue={dialogue}
-          onDialogueReply={onDialogueReply}
-          // Replies live in the HUD for reliable touch/keyboard; the world
-          // bubble is voice-only so it never steals the centre of the frame.
-          hideDialogueReplies={true}
         />
       </Canvas>
     </div>
