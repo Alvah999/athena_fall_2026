@@ -6,7 +6,12 @@ import * as THREE from "three";
 import type { Landmark } from "@/data/landmarks";
 import { clamp, damp, mix, smoothstep } from "@/lib/motion";
 import type { ProgressRef } from "@/types/journey";
-import { sampleCamera, type CameraPose } from "@/world/camera/cameraPath";
+import { sampleCamera } from "@/world/camera/cameraPath";
+import {
+  portraitWeight,
+  responsivePose,
+  viewPose,
+} from "@/world/camera/portrait";
 
 /** A world-space focus pose supplied by the interaction layer (e.g. a POI). */
 export type FocusTarget = {
@@ -47,87 +52,6 @@ function mixVec(
 }
 
 /**
- * Widen and pull the pose back along its own view ray for portrait screens.
- * The authored path stays untouched on desktop (portrait weight 0), and the
- * target keeps the subject composition, so only the field of view grows.
- */
-function responsivePose(
-  pose: CameraPose,
-  pull: number,
-  fovAdd: number,
-): CameraPose {
-  if (pull === 1 && fovAdd === 0) return pose;
-  const [tx, ty, tz] = pose.target;
-  return {
-    position: [
-      tx + (pose.position[0] - tx) * pull,
-      ty + (pose.position[1] - ty) * pull,
-      tz + (pose.position[2] - tz) * pull,
-    ],
-    target: pose.target,
-    fov: pose.fov + fovAdd,
-  };
-}
-
-/**
- * Portrait adjustment keyed by progress: a pull factor along the view ray and
- * an additive field-of-view widening, authored for a fully portrait frame
- * (weight 1). p=0 and p=1 share one row so the rendered endpoints stay
- * identical on every aspect ratio. The pull eases well back through the
- * opening descent — at the aerial the portrait camera would otherwise sit
- * ~120 units out and be washed out by fog — and collapses around the shop row
- * so it cannot retreat inside the guild hall or café.
- */
-const PORTRAIT_KEYS: Array<[number, number, number]> = [
-  // p, pull, fovAdd
-  [0, 1.62, 28],
-  [0.06, 1.62, 30],
-  [0.1, 1.55, 32],
-  [0.15, 1.32, 38],
-  [0.18, 1.14, 48],
-  [0.21, 1.24, 40],
-  [0.25, 1.3, 32],
-  [0.3, 1.42, 26],
-  [0.35, 1.55, 20],
-  [0.42, 1.25, 20],
-  [0.45, 1.06, 20],
-  [0.5, 1.06, 20],
-  [0.55, 1.1, 20],
-  [0.6, 1.38, 22],
-  // Garden reveal: the pull must stay near 1.0 so the camera does not back
-  // into the MONAD roof; the wider fov carries both garden and studio instead.
-  [0.62, 1.1, 30],
-  [0.64, 1.0, 40],
-  [0.65, 1.05, 40],
-  [0.72, 1.2, 40],
-  [0.78, 1.35, 32],
-  [0.84, 1.5, 20],
-  [0.9, 1.45, 20],
-  [0.95, 1.55, 24],
-  [1, 1.62, 28],
-];
-
-function portraitAdjust(p: number): { pull: number; fovAdd: number } {
-  if (p <= PORTRAIT_KEYS[0][0]) {
-    const [, pull, fovAdd] = PORTRAIT_KEYS[0];
-    return { pull, fovAdd };
-  }
-  for (let i = 0; i < PORTRAIT_KEYS.length - 1; i += 1) {
-    const [p0, pull0, fov0] = PORTRAIT_KEYS[i];
-    const [p1, pull1, fov1] = PORTRAIT_KEYS[i + 1];
-    if (p <= p1) {
-      const local = smoothstep(p0, p1, p);
-      return {
-        pull: pull0 + (pull1 - pull0) * local,
-        fovAdd: fov0 + (fov1 - fov0) * local,
-      };
-    }
-  }
-  const last = PORTRAIT_KEYS[PORTRAIT_KEYS.length - 1];
-  return { pull: last[1], fovAdd: last[2] };
-}
-
-/**
  * Applies the authored camera pose. Structural motion is a pure read of
  * progress; the only damping here is for focus transitions and restrained
  * pointer parallax. Progress itself is damped exactly once, in the
@@ -161,11 +85,8 @@ export default function CameraDirector({
     // view, both authored per progress so the descent and the tour are
     // composed rather than uniformly extrapolated. Desktop is untouched.
     const aspect = size.width / Math.max(1, size.height);
-    const portrait = clamp((1.02 - aspect) / 0.5, 0, 1);
-    const adjustment = portraitAdjust(p);
-    const pull = 1 + portrait * (adjustment.pull - 1);
-    const fovAdd = portrait * adjustment.fovAdd;
-    const view = responsivePose(pose, pull, fovAdd);
+    const portrait = portraitWeight(aspect);
+    const view = viewPose(pose, p, aspect);
 
     // Focus: landmark focus and POI focus share one blend and one remembered
     // pose. Keep the last pose while the blend unwinds, otherwise clearing the
@@ -185,12 +106,12 @@ export default function CameraDirector({
     previousFocus.current = focus;
     previousPoi.current = poi;
 
-    // Only let a focus pose move the camera while the village is actually
-    // present. The focus card may still open over the book beats, but the
-    // camera stays on its pure-p pose there instead of swinging to a
-    // retracted landmark and going dark.
+    // Only let a focus pose move the camera during the project tour, while
+    // the village is actually present. The focus card may still open over the
+    // bedroom or mansion beats, but the camera stays on its pure-p pose there
+    // instead of swinging to a retracted landmark and going dark.
     const focusPresence =
-      smoothstep(0.2, 0.24, p) * (1 - smoothstep(0.91, 0.95, p));
+      smoothstep(0.2, 0.24, p) * (1 - smoothstep(0.62, 0.66, p));
     // A POI additionally only exists while its set-piece has grown: selecting
     // the daybed at p=.35 or from the menu at p=0 must not swing the camera to
     // an object that is not in the scene yet. The card still opens.
@@ -232,8 +153,8 @@ export default function CameraDirector({
       !poi &&
       focusBlend.current === 0 &&
       !nearEndpoint &&
-      p > 0.34 &&
-      p < 0.9;
+      p > 0.3 &&
+      p < 0.62;
     const wantedX = parallaxAllowed ? pointer.x : 0;
     const wantedY = parallaxAllowed ? pointer.y : 0;
     pointerX.current = damp(pointerX.current, wantedX, 4, delta);

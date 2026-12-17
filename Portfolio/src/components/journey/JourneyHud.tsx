@@ -2,11 +2,9 @@
 
 import { createPortal } from "react-dom";
 import ChapterJump from "@/components/journey/ChapterJump";
-import Compass from "@/components/journey/Compass";
-import DialogueCard from "@/components/journey/DialogueCard";
-import JourneyControls from "@/components/journey/JourneyControls";
 import PlacesMenu from "@/components/journey/PlacesMenu";
-import SpeechBubbleOverlay from "@/components/journey/SpeechBubbleOverlay";
+import SoundControl from "@/components/journey/SoundControl";
+import { HUD_COPY } from "@/content/copy";
 import type { Chapter } from "@/data/journey";
 import {
   LANDMARKS,
@@ -14,19 +12,13 @@ import {
   type LandmarkId,
 } from "@/data/landmarks";
 import type { HobbyPoiId } from "@/data/hobbies";
-import type { ActiveDialogue } from "@/types/journey";
 import type { WorldPoi } from "@/world/interactions/registry";
 
 type Props = {
   chapters: Chapter[];
   chapterIndex: number;
   progress: number;
-  atStart: boolean;
-  atEnd: boolean;
-  plain: boolean;
   onJump: (index: number) => void;
-  onPrevious: () => void;
-  onNext: () => void;
   onReplay: () => void;
   /**
    * Focus integration. The experience owns `selected`; the menu only renders
@@ -40,24 +32,18 @@ type Props = {
   pois?: readonly WorldPoi[];
   selectedPoiId?: HobbyPoiId | null;
   onSelectPoi?: (id: HobbyPoiId) => void;
-  /** Live conversation (mirrored for a11y; world bubble is primary). */
-  dialogue?: ActiveDialogue | null;
-  onDialogueReply?: (replyId: string) => void;
 };
 
 /**
  * The persistent overlay. It never covers the centre of the frame, where the
- * world lives; the card, compass and controls sit in the margins.
+ * world lives; narration is spoken by the character bubble. Chrome is title,
+ * Chapters, Places, sound, scroll cue and Replay only.
  */
 export default function JourneyHud({
   chapters,
   chapterIndex,
-  progress,
-  atStart,
-  atEnd,
+  progress: _progress,
   onJump,
-  onPrevious,
-  onNext,
   onReplay,
   landmarks = LANDMARKS,
   selectedId = null,
@@ -66,8 +52,6 @@ export default function JourneyHud({
   pois = [],
   selectedPoiId = null,
   onSelectPoi,
-  dialogue = null,
-  onDialogueReply,
 }: Props) {
   const chapter = chapters[chapterIndex];
   const focused = selectedId
@@ -76,7 +60,6 @@ export default function JourneyHud({
   const focusedPoi = selectedPoiId
     ? pois.find((poi) => poi.id === selectedPoiId)
     : undefined;
-  const voiceInWorld = Boolean(dialogue?.text);
 
   /*
    * The focus chip must stay clickable while the focus card's scrim owns the
@@ -120,7 +103,7 @@ export default function JourneyHud({
   return (
     <div className="journey-hud">
       <div className="journey-top">
-        <p className="hand journey-wordmark">Beyond the Sketchbook</p>
+        <p className="hand journey-wordmark">{HUD_COPY.wordmark}</p>
         <div className="journey-tools">
           <ChapterJump
             chapters={chapters}
@@ -137,12 +120,7 @@ export default function JourneyHud({
               onSelectPoi={onSelectPoi}
             />
           ) : null}
-          <Compass
-            progress={progress}
-            chapters={chapters}
-            landmarks={landmarks}
-            activeId={selectedId}
-          />
+          <SoundControl />
         </div>
       </div>
 
@@ -151,18 +129,9 @@ export default function JourneyHud({
         document.body,
       ) : null}
 
-      <SpeechBubbleOverlay
-        dialogue={dialogue}
-        progress={progress}
-        onReply={onDialogueReply}
-      />
-
       <div className="journey-lower">
-        <DialogueCard chapter={chapter} voiceInWorld={voiceInWorld} />
         <p className="visually-hidden" aria-live="polite">
-          {dialogue?.text
-            ? `Mini KHUSLEN says: ${dialogue.text}`
-            : `${chapter.kicker}. ${chapter.title}`}
+          {chapter.kicker}. {chapter.title}
         </p>
       </div>
 
@@ -173,16 +142,13 @@ export default function JourneyHud({
             ↓
           </span>
         </span>
-        <JourneyControls
-          atStart={atStart}
-          atEnd={atEnd}
-          onPrevious={onPrevious}
-          onNext={onNext}
-          onReplay={onReplay}
-        />
-        <a className="skip-link" href="#mementos">
-          Skip to MEMENTOS ↓
-        </a>
+        <button
+          type="button"
+          className="btn journey-replay"
+          onClick={onReplay}
+        >
+          {HUD_COPY.replay}
+        </button>
       </div>
     </div>
   );

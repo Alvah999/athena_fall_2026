@@ -15,9 +15,9 @@ type Props = {
   activeId?: LandmarkId | null;
   onSelect(id: LandmarkId): void;
   /**
-   * Hobby-garden and cottage objects. These are the DOM alternative to the
-   * in-world hotspots, so every interactive object is reachable without the
-   * mouse or the 3D scene.
+   * Garden and study objects. These are the DOM alternative to the in-world
+   * hotspots, so every interactive object is reachable without the mouse or
+   * the 3D scene.
    */
   pois?: readonly WorldPoi[];
   activePoiId?: HobbyPoiId | null;
@@ -179,7 +179,7 @@ export default function PlacesMenu({
           {onSelectPoi && pois.length > 0 ? (
             <>
               <p className="places-menu-heading places-menu-heading-sub">
-                Garden and cottage
+                Garden and study
               </p>
               <ul className="places-menu-list">
                 {pois.map((poi) => {
@@ -211,7 +211,7 @@ export default function PlacesMenu({
                           <span className="places-menu-full">
                             {poi.kind === "hobby"
                               ? "In the garden"
-                              : "In the cottage"}
+                              : "In the study"}
                           </span>
                         </span>
                       </button>

@@ -1,45 +1,96 @@
 import { expect, test } from "@playwright/test";
+import {
+  openCapture,
+  openExperience,
+  readProgress,
+  scrollDocument,
+  setProgress,
+} from "./helpers";
 
-test.describe("sketchbook journey", () => {
-  test("mounts a scene or an honest fallback", async ({ page }) => {
-    await page.goto("/sketchbook");
+/**
+ * The live, damped scroll path plus settled capture checks for chapter copy.
+ */
 
-    await expect(page.getByTestId("journey-stage")).toBeVisible();
-    await expect(
-      page.locator('[data-testid="scene-canvas"], [data-testid="scene-fallback"]'),
-    ).toHaveCount(1, { timeout: 15_000 });
+test.describe("the journey itself", () => {
+  test("scrolling to the cottage announces its chapter", async ({ page }) => {
+    await openExperience(page);
+    await scrollDocument(page, 0.72);
+
+    const live = page.locator(".journey-lower [aria-live]");
+    await expect(live).toContainText("Cottage and garden", { timeout: 10_000 });
+    expect(await readProgress(page)).toBeGreaterThan(0.69);
   });
 
-  test("scroll progress changes chapters and reaches MEMENTOS", async ({
+  test("the bubble speaks the current chapter above the character", async ({
     page,
   }) => {
-    await page.goto("/sketchbook");
+    await openCapture(page);
+    await setProgress(page, 0.72);
 
-    const stage = page.getByTestId("journey-stage");
-    await expect(stage).toHaveAttribute("data-progress", "0.0000");
+    const layer = page.locator(".speech-layer");
+    await expect(layer).toHaveAttribute("data-mode", "journey");
+    await expect(layer).toBeVisible();
 
-    await page.evaluate(() => {
-      const track = document.querySelector(".journey");
-      if (!(track instanceof HTMLElement)) return;
-      const top = track.getBoundingClientRect().top + window.scrollY;
-      const total = track.offsetHeight - window.innerHeight;
-      window.scrollTo(0, top + total * 0.72);
-    });
+    const bubble = page.locator(".speech-bubble");
+    await expect(bubble).toBeVisible();
+    await expect(bubble).toContainText(
+      "I do have a life outside coding, you know. Don't touch anything.",
+      { timeout: 10_000 },
+    );
+    await expect(bubble.locator(".speech-speaker")).toHaveText(
+      "Mini KHUSLEN",
+    );
 
-    await expect
-      .poll(async () => Number(await stage.getAttribute("data-progress")))
-      .toBeGreaterThan(0.5);
+    await expect(bubble).toHaveAttribute(
+      "data-placement",
+      /^(above|right|left|below)$/,
+    );
+    const transform = await bubble.evaluate(
+      (element) => element.style.transform,
+    );
+    expect(transform).toMatch(
+      /^translate3d\(-?\d+(\.\d+)?px, -?\d+(\.\d+)?px, 0(px)?\)$/,
+    );
+  });
 
-    await expect(
-      page.getByTestId("chapter-copy").getByRole("heading", {
-        name: "I do have a life outside coding, you know.",
-      }),
-    ).toBeVisible();
+  test("a dismissed chapter stays quiet until the story moves on", async ({
+    page,
+  }) => {
+    await openCapture(page);
+    await setProgress(page, 0.72);
+    const bubble = page.locator(".speech-bubble");
+    await expect(bubble).toContainText(
+      "I do have a life outside coding, you know. Don't touch anything.",
+      { timeout: 10_000 },
+    );
 
-    await page.getByRole("link", { name: /Skip to MEMENTOS/i }).click();
-    await expect(page).toHaveURL(/#mementos$/);
-    await expect(
-      page.getByRole("heading", { level: 2, name: "MEMENTOS OS" }),
-    ).toBeVisible();
+    await page.getByRole("button", { name: "Dismiss the greeting" }).click();
+    await expect(page.locator(".speech-layer")).toBeHidden();
+
+    await page.waitForTimeout(400);
+    await expect(page.locator(".speech-layer")).toBeHidden();
+
+    await setProgress(page, 0.86);
+    await expect(page.locator(".speech-layer")).toBeVisible({ timeout: 10_000 });
+    await expect(page.locator(".speech-bubble")).toContainText(
+      "You can stay a minute. Not that I care.",
+      { timeout: 10_000 },
+    );
+  });
+
+  test("the ending restores the closed book without writing progress itself", async ({
+    page,
+  }) => {
+    await openCapture(page);
+    await setProgress(page, 1);
+    await page.waitForTimeout(1_000);
+    const before = await readProgress(page);
+    expect(before).toBeGreaterThanOrEqual(0.97);
+
+    await page.waitForTimeout(750);
+    expect(await readProgress(page)).toBe(before);
+    await expect(page.locator(".journey-lower [aria-live]")).toContainText(
+      "The book closes",
+    );
   });
 });

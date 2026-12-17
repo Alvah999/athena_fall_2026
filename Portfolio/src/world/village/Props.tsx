@@ -64,7 +64,6 @@ const TREES: TreeSpec[] = [
 
 /** Rough footprint radius used to keep flowers out of buildings. */
 const BUILDING_CLEARANCE: Record<string, number> = {
-  mementos: 3.9,
   unana: 2.7,
   louve: 2.5,
   forma: 2.7,

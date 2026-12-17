@@ -6,16 +6,10 @@ export default function NotFound() {
       <div>
         <p className="kicker">404 · a torn page</p>
         <h1>This page is not in the sketchbook.</h1>
-        <p>
-          The cover, the project index and the MEMENTOS walkthrough are still
-          here.
-        </p>
+        <p>The kingdom is still here.</p>
         <div className="cover-actions" style={{ justifyContent: "center" }}>
-          <Link className="btn btn-primary" href="/sketchbook">
+          <Link className="btn btn-primary" href="/">
             Back to the sketchbook →
-          </Link>
-          <Link className="btn btn-secondary" href="/work">
-            View project index
           </Link>
         </div>
       </div>

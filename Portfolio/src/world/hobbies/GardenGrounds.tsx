@@ -1,7 +1,10 @@
 /**
- * Garden grounds: the stream, arched bridge, walled perimeter with a rose
- * arch gate, planting beds, lavender, stepping stones, lanterns and the slack
- * string lights that tie the three set-pieces together.
+ * Garden grounds: the stream, arched bridge, the low front-garden walls, the
+ * planting beds, lavender, stepping stones, lanterns and the slack string
+ * lights that tie the chess terrace, reading nook and music pavilion together.
+ *
+ * Since Round 3 the garden is the mansion's front garden: its north edge is the
+ * mansion façade at z=9, so nothing here is authored past that line.
  *
  * Everything is static geometry. No clock-driven movement, so capture mode
  * sees the same garden on every frame.
@@ -42,10 +45,6 @@ type Bed = {
 const BEDS: Bed[] = [
   // West border beside the lavender, south of the reading nook footing.
   { seed: 101, count: 26, bounds: [-31.88, -30.66, 4.6, 6.05] },
-  // North border behind the gazebo, east of the cottage so plaster stays clear.
-  { seed: 102, count: 34, bounds: [-26.4, -20.1, 13.44, 13.96] },
-  // Narrow border inside the gate.
-  { seed: 104, count: 18, bounds: [-20.24, -19.76, 11.55, 13.1] },
 ];
 
 /**
@@ -305,24 +304,33 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
         });
       }
     };
-    // Lane from the village bridge landing up to the cottage door, keeping east
-    // of the pond and west of the gazebo.
+    // Lane from the village bridge landing up to the mansion's front door,
+    // keeping east of the pond and west of the music pavilion. It stops just
+    // short of the façade so no stone crosses the threshold.
     addPath(
       [
         [-25.5, 6.6],
         [-25.25, 7.2],
         [-25.4, 8.0],
-        [-25.7, 9.3],
-        [-26.6, 10.4],
-        [-27.6, 10.95],
+        [-25.2, 8.6],
       ],
-      24,
+      18,
       701,
     );
     addPath([[-25.55, 6.9], [-24.7, 7.3], [-23.8, 7.5]], 5, 702);
-    addPath([[-25.8, 9.35], [-27.2, 9.3], [-28.4, 9.45], [-29.25, 9.55]], 7, 703);
-    // Spur from the garden bridge north landing, outside the east wall, to the
-    // gate opening.
+    // Terrace walk along the façade from the lane's end to the study windows.
+    addPath(
+      [
+        [-25.2, 8.6],
+        [-26.5, 8.55],
+        [-27.8, 8.6],
+        [-28.9, 8.8],
+      ],
+      9,
+      703,
+    );
+    // Spur from the garden bridge north landing, outside the east wall, up to
+    // the pier where the front-garden return meets the façade.
     addPath(
       [
         [-20.6, 4.6],
@@ -330,11 +338,8 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
         [-19.5, 5.8],
         [-19.15, 6.8],
         [-19.05, 8.0],
-        [-19.05, 9.2],
-        [-19.25, 9.9],
-        [-19.55, 10.2],
       ],
-      14,
+      9,
       705,
     );
 
@@ -369,10 +374,8 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
       y0: number;
       y1: number;
     }> = [
-      { x: -32.16, z: 8.8, span: 3.0, horizontal: false, y0: 0.42, y1: 1.02 },
-      { x: -32.16, z: 6.85, span: 2.2, horizontal: false, y0: 0.38, y1: 0.92 },
-      { x: -23.1, z: 14.04, span: 5.2, horizontal: true, y0: 0.4, y1: 1.05 },
-      { x: -19.58, z: 10.1, span: 1.7, horizontal: false, y0: 1.2, y1: 2.25 },
+      { x: -32.16, z: 6.0, span: 2.6, horizontal: false, y0: 0.42, y1: 1.02 },
+      { x: -32.16, z: 8.0, span: 1.6, horizontal: false, y0: 0.38, y1: 0.92 },
     ];
     roseRuns.forEach((run) => {
       for (let index = 0; index < 30; index += 1) {
@@ -403,13 +406,13 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
       }
     });
 
-    // Mushrooms tucked along the wall footings.
+    // Mushrooms tucked along the west wall and the east return's footing.
     const mushroomStems: InstanceSpec[] = [];
     const mushroomCaps: InstanceSpec[] = [];
     for (let index = 0; index < 18; index += 1) {
       const west = index % 2 === 0;
-      const x = west ? -31.9 + rand() * 0.22 : -26.1 + rand() * 5.6;
-      const z = west ? 4.75 + rand() * 1.25 : 13.88 + rand() * 0.12;
+      const x = west ? -31.9 + rand() * 0.22 : -19.72 + rand() * 0.12;
+      const z = west ? 4.75 + rand() * 1.25 : 6.0 + rand() * 2.4;
       const scale = 0.6 + rand() * 0.7;
       mushroomStems.push({
         position: [x, GARDEN_Y + 0.035 * scale, z],
@@ -471,8 +474,8 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
       ),
       bridgeSlabs: instanceMesh(new THREE.BoxGeometry(1, 1, 1), materials.stoneLight, bridgeSlabs),
       stringLights: [
-        // Pergola corner to the gazebo's south-west post.
-        buildStringLight([-26.24, 2.26, 7.95], [-25.0, 2.55, 9.8], 0.34, 8),
+        // Pergola corner to an iron hook on the mansion's front wall.
+        buildStringLight([-26.24, 2.26, 7.95], [-25.0, 2.55, 8.9], 0.34, 8),
         // Pergola corner to the reading nook's trellis beam.
         buildStringLight([-29.56, 2.26, 8.0], [-31.5, 2.27, 8.95], 0.45, 10),
         // The two cedar poles.
@@ -484,8 +487,8 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
   const lanterns: Array<[number, number]> = [
     [-24.2, 5.1],
     [-25.7, 8.8],
-    [-27.9, 10.55],
-    [-20.15, 10.1],
+    [-29.9, 8.7],
+    [-20.1, 7.7],
   ];
 
   return (
@@ -500,18 +503,10 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
       </mesh>
 
       {/* Grass on the page margin beyond the inner meadow, so the wall planting
-          and the west arm of the rill never sit on bare page. */}
-      <mesh position={[-31.45, 0.018, 8.575]} material={materials.grass} receiveShadow>
-        <boxGeometry args={[2.9, 0.012, 11.75]} />
-      </mesh>
-      <mesh position={[-24.575, 0.018, 13.725]} material={materials.grass} receiveShadow>
-        <boxGeometry args={[10.85, 0.012, 1.45]} />
-      </mesh>
-
-      {/* Narrow gravel threshold along the cottage's east side, covering the
-          unused village road disc where it surfaces beside the gazebo. */}
-      <mesh position={[-26.42, GARDEN_Y + 0.05, 11.7]} material={materials.terrace} receiveShadow>
-        <boxGeometry args={[0.56, 0.06, 3.4]} />
+          and the west arm of the rill never sit on bare page. It stops at the
+          mansion façade. */}
+      <mesh position={[-31.45, 0.018, 5.85]} material={materials.grass} receiveShadow>
+        <boxGeometry args={[2.9, 0.012, 6.3]} />
       </mesh>
 
       {/* --- stream ------------------------------------------------------- */}
@@ -611,13 +606,13 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
       <primitive object={works.stones} />
       <primitive object={works.hedges} />
 
-      {/* --- walls, piers and gate ---------------------------------------- */}
+      {/* --- front-garden walls and piers ---------------------------------- */}
       {(
         [
-          { position: [-32.34, GARDEN_Y + 0.4, 7.5] as const, size: [0.3, 0.8, 6.2] as const },
-          { position: [-22.93, GARDEN_Y + 0.4, 14.2] as const, size: [6.95, 0.8, 0.3] as const },
+          // West wall runs south of the façade; the garden opens to it.
+          { position: [-32.34, GARDEN_Y + 0.4, 6.6] as const, size: [0.3, 0.8, 4.4] as const },
+          // Short east return from the bridge landing to the façade.
           { position: [-19.5, GARDEN_Y + 0.4, 8.35] as const, size: [0.3, 0.8, 1.75] as const },
-          { position: [-19.5, GARDEN_Y + 0.4, 12.55] as const, size: [0.3, 0.8, 3.05] as const },
         ] as const
       ).map((wall, index) => (
         <group key={`wall-${index}`}>
@@ -636,11 +631,8 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
       {(
         [
           [-32.34, 4.35],
-          [-32.34, 10.6],
-          [-26.4, 13.65],
-          [-19.5, 13.65],
+          [-32.34, 8.75],
           [-19.5, 9.05],
-          [-19.5, 11.15],
           [-19.5, 7.6],
         ] as const
       ).map(([x, z]) => (
@@ -657,42 +649,6 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
         </group>
       ))}
 
-      {/* Rose arch over the gate. */}
-      <group position={[-19.48, GARDEN_Y, 10.1]} name="garden-gate">
-        <mesh rotation={[0, Math.PI / 2, 0]} position={[0, 1.3, 0]} material={materials.iron}>
-          <torusGeometry args={[0.95, 0.032, 5, 20, Math.PI]} />
-        </mesh>
-        {[-0.95, 0.95].map((z) => (
-          <mesh key={`gate-arch-foot-${z}`} position={[0, 1.3, z]} material={materials.iron}>
-            <sphereGeometry args={[0.05, 6, 5]} />
-          </mesh>
-        ))}
-        {/* Open iron gate leaf, hinged at the north pier. */}
-        <group position={[0, 0, 0.95]} rotation={[0, 1.18, 0]}>
-          {Array.from({ length: 8 }, (_, index) => (
-            <mesh
-              key={`gate-bar-${index}`}
-              position={[0, 0.68, -0.18 - index * 0.2]}
-              material={materials.iron}
-              castShadow
-            >
-              <cylinderGeometry args={[0.017, 0.017, 1.3, 5]} />
-            </mesh>
-          ))}
-          {[0.22, 1.14].map((y) => (
-            <mesh key={`gate-rail-${y}`} position={[0, y, -0.86]} material={materials.iron}>
-              <boxGeometry args={[0.035, 0.035, 1.62]} />
-            </mesh>
-          ))}
-          <mesh
-            position={[0, 0.72, -0.86]}
-            rotation={[0, Math.PI / 2, 0]}
-            material={materials.iron}
-          >
-            <torusGeometry args={[0.18, 0.02, 4, 12]} />
-          </mesh>
-        </group>
-      </group>
       <primitive object={works.roseLeaves} />
       <primitive object={works.roseBlooms} />
 
@@ -707,26 +663,6 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
         </mesh>
         <mesh position={[-31.27, GARDEN_Y + 0.09, 5.32]} material={materials.soil} receiveShadow>
           <boxGeometry args={[1.22, 0.12, 1.43]} />
-        </mesh>
-        <mesh
-          position={[-23.25, GARDEN_Y + 0.06, 13.69]}
-          material={materials.stoneShade}
-          receiveShadow
-        >
-          <boxGeometry args={[6.6, 0.12, 0.7]} />
-        </mesh>
-        <mesh position={[-23.25, GARDEN_Y + 0.09, 13.69]} material={materials.soil} receiveShadow>
-          <boxGeometry args={[6.45, 0.12, 0.58]} />
-        </mesh>
-        <mesh
-          position={[-20.0, GARDEN_Y + 0.06, 12.35]}
-          material={materials.stoneShade}
-          receiveShadow
-        >
-          <boxGeometry args={[0.66, 0.12, 1.7]} />
-        </mesh>
-        <mesh position={[-20.0, GARDEN_Y + 0.09, 12.35]} material={materials.soil} receiveShadow>
-          <boxGeometry args={[0.54, 0.12, 1.58]} />
         </mesh>
         {/* Oval rose bed. */}
         <mesh
@@ -897,8 +833,8 @@ export default function GardenGrounds({ quality = "high" }: { quality?: QualityT
       <primitive object={works.mushroomStems} />
       <primitive object={works.mushroomCaps} />
 
-      {/* Clipped topiary flanking the gate. */}
-      {[8.65, 11.55].map((z) => (
+      {/* Clipped topiary marking the east pier by the façade. */}
+      {[8.65].map((z) => (
         <group key={`topiary-${z}`} position={[-20.0, GARDEN_Y, z]}>
           <mesh position={[0, 0.12, 0]} material={materials.terracotta} castShadow>
             <cylinderGeometry args={[0.15, 0.12, 0.24, 8]} />

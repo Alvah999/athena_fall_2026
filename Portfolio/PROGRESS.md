@@ -1,19 +1,118 @@
 # Progress log — Beyond the Sketchbook
 
-## 2026-12-16 — Scroll narrative: dialogue, bubbles, campfire
+## 2026-12-16 — KHUSLEN'S KINGDOM storyboard remap + fold-close
 
-Status: implementation complete; verification in progress.
+Status: implementation + verification.
 
-- Added `src/data/dialogue.ts` (story / landmark / idle beats + visitor replies).
-- Character-anchored `SpeechBubble` via `SpeechBubbleAnchor` (drei Html);
-  HUD reply chips + accessible live region.
-- Idle glance/tap/wave driven by dialogue gesture + scroll-settle cooldown.
-- Campfire farewell set-piece (`src/world/hobbies/Campfire.tsx`) with progress
-  presence; chapters reframed (bedroom → book → kingdom → village → hobbies →
-  campfire goodbye → fold-close).
-- Preserved landmark launches, Places, Chapters, Replay, plain/reduced/WebGL
-  fallbacks. Playwright: new `tests/e2e/dialogue.spec.ts`.
-- Pending: production build, full Playwright suite, capture/endpoint parity.
+- Checkpoint branch: `safety/pre-kingdom-2026-12-16` (recoverable pre-rebuild).
+- Working from Round 3 kingdom assets; remapped to owner brief windows;
+  restored fold-close endpoint parity; 13 chapters; HUD compass removed.
+- Preserved: GLB avatar, six live landmark launches + return chip, speech
+  name flow, audio toggle, fallbacks, alpine/forest/cottage/campfire sets.
+- Verification: `npm run typecheck` clean; `npm run build` routes `/`,
+  `/sketchbook`, `/icon.svg`, `/_not-found`. Playwright **82/82 passed**
+  (desktop + mobile). Visual captures in `docs/captures/kingdom/` at the
+  21 brief checkpoints (desktop 1440×900 + mobile 390×844 + clean subset).
+  Fold-close desk book + bedroom avatar restore fixed so p=1 matches p=0.
+
+## Round 3 — KHUSLEN'S KINGDOM (2026-12-11, in progress)
+
+Round 3 is the final creative approval round. The approved plan supersedes the
+ten-chapter desk/village/cottage journey with a bedroom-to-campfire story. The
+final directive re-scoped it to **12 navigable chapters / 14 timed segments**
+(MEMENTOS removed) — see the later 2026-12-11 entry in `DECISIONS.md`. Newest
+status first; historical P0–P7 entries below are kept unchanged and describe
+the pre-Round-3 tree.
+
+### M0 — Foundations and contract reset
+
+- Deleted six confirmed-dead files after a final import grep:
+  `src/components/scene/JourneyScene.tsx`, `City.tsx`, `MiniK.tsx`,
+  `src/components/cover/CoverBook.tsx`, `src/data/chapters.ts` and
+  `src/components/journey/FocusPanel.tsx`. `rg` confirmed no remaining
+  importers.
+- Documentation contract updated: README rewritten; MASTER_SPEC sequence,
+  states and definition of done; `plan.md`; `rule.md`; DECISIONS.md entry dated
+  2026-12-11; this section.
+- **Verification status (updated later):** `npm run typecheck` is clean on the
+  current tree and `npm run build` succeeds (`/`, `/_not-found`, `/icon.svg`,
+  `/sketchbook`). See the "Round 3 integration on the current tree" entry
+  below for the full evidence, including the Playwright result once available.
+- Next: M1 data/timeline/camera skeleton.
+
+### M1 — Data, timeline, camera skeleton
+
+- `src/content/copy.ts` now owns chapter titles and body copy; `journey.ts`
+  consumes it so a future locale replaces strings without touching progress.
+  `src/data/profile.ts` derives the Work list from the public subset of
+  `projects.ts` and records only owner-supplied education/skills facts.
+- `journey.ts`: **12 chapters, 14 segments** after the final directive, with the
+  16 checkpoints `[0,.05,.10,.15,.22,.28,.34,.40,.46,.52,.58,.64,.72,.85,.92,1]`
+  and new states (Round 2 names kept as aliases). `copy.ts` holds the matching
+  12 thresholds: `[0,.15,.28,.34,.40,.46,.52,.58,.64,.72,.85,.92]`.
+- `timeline.ts`: Round 3 windows (`BOOK_ON_DESK`, `AVATAR_SIT`, `AVATAR_JUMP`,
+  `ASSEMBLY`, `FALL`, `MANSION_ENTER`, `CAMPFIRE_IN`, `DAY_PHASE`,
+  `WILDLIFE`) and their pure helpers. Round 2 helpers remain as marked shims
+  until the world components that import them are replaced.
+- `cameraPath.ts`: four phases — bedroom (0→.22), trailing tour (.22→.66),
+  mansion (.66→.92), campfire (.92→1) — with exact pose hand-offs, per-stop
+  pull-back poses converted from the landmark focus data, portrait keys and
+  distinct endpoints. Bedroom coordinates are provisional until the M2 set
+  lands.
+- `characterPath.ts`: new 59-waypoint route and stop anchors; the doc reference
+  to the camera's stop windows was corrected to `STOP_POSES`.
+- Documentation: ASSETS.md gained the Round 3 planned-set table; DECISIONS.md
+  item 15 supersedes the 2026-12-10 "dollhouse" rejection with the explicit
+  bedroom/kingdom scale hand-off.
+- **Verification status (updated later):** typecheck clean and production build
+  successful on the integrated tree; see the integration entry below.
+- Next: M2 bedroom opening (set, book prop, seated/jump avatar, bubble).
+
+### Round 3 integration on the current tree
+
+- **World mounting (root cause of the missing world).** `WorldScene` now mounts
+  every set piece inside one shared `[0, BOOK.villageY, 0]` group: `AlpineRange`,
+  `Waterfall`, `FlowerFields`, `Wildlife`, `HobbyGarden`, `Mansion`,
+  `MansionPois`, `Terrace`, `Campfire` and `StarField`. `StudioCottage` was
+  removed. `MiniKhuslenGlb` still positions itself at `BOOK.villageY` outside
+  that group, so its feet meet the same ground plane.
+- **Day → dusk → night.** A single per-frame block drives the background/fog
+  colour, key-light colour and intensity, hemisphere/ambient intensity and the
+  painted sky dome fade from `dayPhaseAt(p)` plus
+  `night = smoothstep(0.88, 0.99, p)`. The study sphere is a forward-only
+  opening window (`1 - smoothstep(0.09, 0.18, p)`), fixing its earlier
+  re-appearance at the campfire.
+- **Removals.** MEMENTOS building/section/navigation/presentation, the Work
+  page and index, plain mode, "Skip to MEMENTOS", previous/next arrows and the
+  dialogue cards are gone from the public surfaces. Chapters, Places and
+  Sketchbook remain. `PROFILE.work` filters out `mementos-os` so its deleted
+  `/work/mementos-os` route is never linked.
+- **New scene work.** `Terrace` (rear meadow, cobble apron and flagstone path)
+  and `MansionPois` (desk, window, globe, shelf, daybed hotspots gated by
+  `studioPresence`) were added and mounted; the registry keeps the matching
+  world positions.
+- **Audio and HUD.** `SoundControl` (`.sound-toggle`, `aria-pressed`) is wired
+  into the HUD; `useKingdomAudio` remains muted by default and creates its
+  context only on explicit press or a restored-preference gesture.
+- **Documentation.** `plan.md`, `rule.md`, `MASTER_SPEC.md` and `DECISIONS.md`
+  now state the 12/14 contract, six public landmarks, the removals, the
+  supersession of the 13/15 storyboard and the absence of a `/launch/[slug]`
+  route. `ASSETS.md` records the new set pieces.
+- **Verification actually run:** `npm run typecheck` → clean (`tsc --noEmit`,
+  exit 0); `npm run build` → success, routes `/`, `/_not-found`, `/icon.svg`,
+  `/sketchbook`. The full Playwright suite was started on the production
+  server; its result is recorded below when it completes. No visual capture
+  round has been claimed or completed yet.
+
+### Deferred / not yet verified
+
+- Checkpoint captures at all 16 values (desktop 1440×900 and Pixel 7) and the
+  visual comparison against `references/cozy-fantasy-master-board.png` and
+  `references/04-mini-khuslen/mini-khuslen-authoritative.webp`.
+- Full Playwright pass/fail result (running).
+- Dead CSS for removed surfaces (`.mementos*`, `.preview-*`, `.case-*`,
+  `.chapter-copy`, `.journey-controls`, `.journey-arrow`, `.chapters-notes`) is
+  confirmed unused in `src` but not yet deleted.
 
 ## P0 — Reconcile and baseline (2026-12-10)
 

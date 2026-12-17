@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
-import PlainModeToggle from "@/components/site/PlainModeToggle";
 import { SITE } from "@/lib/constants";
 import { readPlainMode } from "@/lib/preferences";
 import "./globals.css";
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
     template: "%s — KHUSLEN",
   },
   description: SITE.description,
-  applicationName: "Beyond the Sketchbook",
+  applicationName: "KHUSLEN'S KINGDOM",
   authors: [{ name: "KHUSLEN" }],
   robots: { index: false, follow: false },
 };
@@ -54,14 +53,13 @@ export default async function RootLayout({
         {plain ? (
           <div className="plain-banner">
             <p role="status">
-              Plain version is on. Motion, the 3D scene and the scroll journey
-              are paused; project links and the MEMENTOS walkthrough still work.
+              The motion-free version is on. The 3D scene and scroll journey
+              are paused; every chapter and project door still works.
             </p>
-            <PlainModeToggle plain={plain} />
           </div>
         ) : null}
         <main id="main">{children}</main>
-        <SiteFooter plain={plain} />
+        <SiteFooter />
       </body>
     </html>
   );

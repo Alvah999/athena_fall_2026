@@ -2,10 +2,12 @@ import {
   SNAPSHOT_KEY,
   SNAPSHOT_MAX_AGE_MS,
 } from "@/lib/constants";
-import { isMementosTab, type MementosTab } from "@/lib/mementos";
 
+/**
+ * Departure position for a project door. The kingdom tab stays exactly where
+ * it was, so returning is simply restoring this snapshot.
+ */
 export type JourneySnapshot = {
-  tab: MementosTab;
   scrollY: number;
   progress: number;
   savedAt: number;
@@ -31,11 +33,9 @@ export function readJourneySnapshot(): JourneySnapshot | null {
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== "object") return null;
     const candidate = parsed as Partial<JourneySnapshot>;
-    if (!isMementosTab(candidate.tab)) return null;
     if (typeof candidate.savedAt !== "number") return null;
     if (Date.now() - candidate.savedAt > SNAPSHOT_MAX_AGE_MS) return null;
     return {
-      tab: candidate.tab,
       scrollY:
         typeof candidate.scrollY === "number" ? candidate.scrollY : 0,
       progress:

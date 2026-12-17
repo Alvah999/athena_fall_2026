@@ -10,17 +10,17 @@ import type * as THREE from "three";
 import { clamp, smoothstep } from "@/lib/motion";
 import type { ProgressRef } from "@/types/journey";
 
-/** Garden: grown by p=.65, folded away as the closing shot begins. */
+/** Garden: rises through the cottage window, folds before the book closes. */
 export function gardenPresence(progress: number): number {
-  const rise = smoothstep(0.565, 0.65, progress);
-  const fall = 1 - smoothstep(0.895, 0.94, progress);
+  const rise = smoothstep(0.68, 0.74, progress);
+  const fall = 1 - smoothstep(0.88, 0.94, progress);
   return clamp(rise * fall);
 }
 
-/** Studio: fully present by p=.78, folded away with the garden. */
+/** Studio / cottage interior props: present inside the cottage window. */
 export function studioPresence(progress: number): number {
-  const rise = smoothstep(0.69, 0.775, progress);
-  const fall = 1 - smoothstep(0.9, 0.945, progress);
+  const rise = smoothstep(0.72, 0.8, progress);
+  const fall = 1 - smoothstep(0.88, 0.94, progress);
   return clamp(rise * fall);
 }
 
