@@ -1,13 +1,19 @@
 import { expect, test } from "@playwright/test";
-import { STAGE, horizontalOverflow, openExperience } from "./helpers";
+import {
+  STAGE,
+  horizontalOverflow,
+  openCapture,
+  openExperience,
+  setProgress,
+} from "./helpers";
 
 /**
- * Global chrome contract after the Round 3 simplification.
+ * Global chrome contract after the polish pass.
  *
  * The journey is full-bleed, so the global header is a wordmark only and is
  * CSS-suppressed while `.journey` is mounted. It returns, still navless, on
- * ordinary pages such as the 404. The footer is the single navigation surface
- * and carries no Work or plain-version control.
+ * ordinary pages such as the 404. The site footer is removed across all
+ * viewports; Chapters / Places / sound live in the journey HUD.
  */
 
 test.describe("homepage and global header", () => {
@@ -51,27 +57,15 @@ test.describe("homepage and global header", () => {
     await expect(page.locator(".site-header .plain-toggle")).toHaveCount(0);
   });
 
-  test("the footer is the only navigation surface", async ({ page }) => {
+  test("the site footer is removed from the journey", async ({ page }) => {
     await openExperience(page);
-    const footer = page.locator(".site-footer");
-    await footer.scrollIntoViewIfNeeded();
-    await expect(footer).toBeVisible();
-    await expect(footer).toContainText("KHUSLEN'S KINGDOM");
-
-    const nav = footer.getByRole("navigation", { name: "Footer" });
-    await expect(nav.getByRole("link")).toHaveCount(2);
-    await expect(
-      nav.getByRole("link", { name: "Sketchbook", exact: true }),
-    ).toHaveAttribute("href", "/");
-    await expect(
-      nav.getByRole("link", { name: "GitHub", exact: true }),
-    ).toHaveAttribute("href", "https://github.com/Alvah999");
-
-    await expect(footer.locator('a[href="/work"]')).toHaveCount(0);
-    await expect(footer.locator(".plain-toggle")).toHaveCount(0);
+    await expect(page.locator(".site-footer")).toHaveCount(0);
+    await expect(page.getByRole("navigation", { name: "Footer" })).toHaveCount(
+      0,
+    );
   });
 
-  test("320px keeps the HUD and footer inside the viewport", async ({
+  test("320px keeps the HUD inside the viewport without a footer", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 320, height: 640 });
@@ -80,9 +74,19 @@ test.describe("homepage and global header", () => {
       .poll(() => horizontalOverflow(page), { timeout: 10_000 })
       .toBeLessThanOrEqual(1);
 
-    const footer = page.locator(".site-footer");
-    await footer.scrollIntoViewIfNeeded();
-    await expect(footer).toBeInViewport();
-    await expect(footer.getByRole("link", { name: "Sketchbook" })).toBeVisible();
+    await expect(page.locator(".site-footer")).toHaveCount(0);
+    await expect(page.locator(".journey-wordmark")).toBeVisible();
+    await expect(
+      page.locator(".chapter-jump > summary[aria-label='Chapters']"),
+    ).toBeVisible();
+  });
+
+  test("Replay appears only at the ending", async ({ page }) => {
+    await openCapture(page);
+    await setProgress(page, 0.5);
+    await expect(page.locator(".journey-replay")).toHaveCount(0);
+
+    await setProgress(page, 0.96);
+    await expect(page.locator(".journey-replay")).toBeVisible();
   });
 });

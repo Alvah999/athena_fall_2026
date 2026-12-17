@@ -34,15 +34,20 @@ type Props = {
   onSelectPoi?: (id: HobbyPoiId) => void;
 };
 
+/** Replay appears only once the fold-close / farewell beat begins. */
+const REPLAY_SHOW = 0.95;
+/** Scroll hint fades after the visitor starts turning the page. */
+const SCROLL_CUE_FADE = 0.04;
+
 /**
  * The persistent overlay. It never covers the centre of the frame, where the
  * world lives; narration is spoken by the character bubble. Chrome is title,
- * Chapters, Places, sound, scroll cue and Replay only.
+ * Chapters, Places, sound, a fading scroll cue, and Replay only at the ending.
  */
 export default function JourneyHud({
   chapters,
   chapterIndex,
-  progress: _progress,
+  progress,
   onJump,
   onReplay,
   landmarks = LANDMARKS,
@@ -60,6 +65,11 @@ export default function JourneyHud({
   const focusedPoi = selectedPoiId
     ? pois.find((poi) => poi.id === selectedPoiId)
     : undefined;
+  const showReplay = progress >= REPLAY_SHOW;
+  const scrollCueOpacity = Math.max(
+    0,
+    1 - progress / SCROLL_CUE_FADE,
+  );
 
   /*
    * The focus chip must stay clickable while the focus card's scrim owns the
@@ -136,19 +146,29 @@ export default function JourneyHud({
       </div>
 
       <div className="journey-bottom">
-        <span className="scroll-cue desktop-only">
-          Scroll to turn the page
-          <span className="chevron" aria-hidden="true">
-            ↓
+        {scrollCueOpacity > 0.02 ? (
+          <span
+            className="scroll-cue desktop-only"
+            style={{ opacity: scrollCueOpacity }}
+            aria-hidden={scrollCueOpacity < 0.5 ? true : undefined}
+          >
+            Scroll to turn the page
+            <span className="chevron" aria-hidden="true">
+              ↓
+            </span>
           </span>
-        </span>
-        <button
-          type="button"
-          className="btn journey-replay"
-          onClick={onReplay}
-        >
-          {HUD_COPY.replay}
-        </button>
+        ) : (
+          <span />
+        )}
+        {showReplay ? (
+          <button
+            type="button"
+            className="btn journey-replay"
+            onClick={onReplay}
+          >
+            {HUD_COPY.replay}
+          </button>
+        ) : null}
       </div>
     </div>
   );

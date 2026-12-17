@@ -571,6 +571,8 @@ dd {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  transition: opacity 320ms ease;
+  pointer-events: none;
 }
 
 .chevron {
@@ -1803,46 +1805,17 @@ body:has(.journey) .site-header {
   color: var(--plum);
 }
 
-/* ---------- footer ---------- */
+/* Footer removed — journey is full-bleed across all viewports. */
 
-.site-footer {
-  border-top: 1px solid var(--line);
-  padding: 1.6rem 0 2rem;
-  position: relative;
-  z-index: 1;
-}
-
-.footer-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.82rem;
-  color: var(--ink-soft);
-}
-
-.footer-links {
-  display: flex;
-  gap: 1.1rem;
-  flex-wrap: wrap;
-}
-
-.footer-links a,
-.footer-links .plain-toggle {
-  font-weight: 650;
-  color: var(--plum);
-}
-
-.footer-links .plain-toggle {
-  font-size: 0.82rem;
-  text-align: left;
-}
-
+.site-footer,
+.footer-inner,
+.footer-links,
 .footer-note {
-  width: 100%;
-  font-size: 0.75rem;
-  opacity: 0.82;
+  display: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  height: 0 !important;
+  border: 0 !important;
 }
 
 /* ---------- not found ---------- */
@@ -3022,8 +2995,6 @@ html[data-plain="true"] .chevron {
     min-height: 48px;
   }
 
-  .footer-links a,
-  .footer-links .plain-toggle,
   .plain-banner .plain-toggle {
     display: inline-flex;
     align-items: center;

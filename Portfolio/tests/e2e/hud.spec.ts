@@ -59,16 +59,18 @@ test.describe("journey HUD", () => {
 
   test("Replay returns the journey to the first page", async ({ page }) => {
     await openExperience(page);
+    // Replay is only mounted at the fold-close / farewell beat (p >= .95).
     await page.evaluate(() => {
       const track = document.querySelector(".journey");
       if (!(track instanceof HTMLElement)) throw new Error("journey missing");
       const top = track.getBoundingClientRect().top + window.scrollY;
       const total = Math.max(1, track.offsetHeight - window.innerHeight);
-      window.scrollTo(0, top + total * 0.7);
+      window.scrollTo(0, top + total * 0.97);
     });
     await expect
       .poll(() => readProgress(page), { timeout: 15_000 })
-      .toBeGreaterThan(0.6);
+      .toBeGreaterThan(0.94);
+    await expect(page.getByRole("button", { name: "Replay" })).toBeVisible();
 
     await page.getByRole("button", { name: "Replay" }).click();
     await expect

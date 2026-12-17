@@ -30,6 +30,7 @@ export default defineConfig({
     command: "npm run build && npm run start -- -p 3100",
     url: "http://127.0.0.1:3100",
     timeout: 240_000,
-    reuseExistingServer: false,
+    // Local polish passes often keep a production server on :3100 for captures.
+    reuseExistingServer: !process.env.CI,
   },
 });

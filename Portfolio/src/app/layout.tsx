@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
 import { SITE } from "@/lib/constants";
 import { readPlainMode } from "@/lib/preferences";
@@ -59,7 +58,6 @@ export default async function RootLayout({
           </div>
         ) : null}
         <main id="main">{children}</main>
-        <SiteFooter />
       </body>
     </html>
   );

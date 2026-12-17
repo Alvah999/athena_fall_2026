@@ -108,10 +108,10 @@ export default function CameraDirector({
 
     // Only let a focus pose move the camera during the project tour, while
     // the village is actually present. The focus card may still open over the
-    // bedroom or mansion beats, but the camera stays on its pure-p pose there
+    // bedroom or cottage beats, but the camera stays on its pure-p pose there
     // instead of swinging to a retracted landmark and going dark.
     const focusPresence =
-      smoothstep(0.2, 0.24, p) * (1 - smoothstep(0.62, 0.66, p));
+      smoothstep(0.22, 0.26, p) * (1 - smoothstep(0.58, 0.62, p));
     // A POI additionally only exists while its set-piece has grown: selecting
     // the daybed at p=.35 or from the menu at p=0 must not swing the camera to
     // an object that is not in the scene yet. The card still opens.
@@ -153,8 +153,8 @@ export default function CameraDirector({
       !poi &&
       focusBlend.current === 0 &&
       !nearEndpoint &&
-      p > 0.3 &&
-      p < 0.62;
+      p > 0.28 &&
+      p < 0.58;
     const wantedX = parallaxAllowed ? pointer.x : 0;
     const wantedY = parallaxAllowed ? pointer.y : 0;
     pointerX.current = damp(pointerX.current, wantedX, 4, delta);

@@ -24,6 +24,7 @@ const checkpoints = [
   0, 0.04, 0.08, 0.12, 0.15, 0.2, 0.25, 0.31, 0.37, 0.43, 0.48, 0.54, 0.6,
   0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1,
 ];
+const cleanPoints = [0, 0.08, 0.15, 0.25, 0.37, 0.48, 0.6, 0.7, 0.85, 0.95, 1];
 
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const problems = [];
@@ -92,8 +93,24 @@ await capture({
   name: "desktop",
   viewport: { width: 1440, height: 900 },
   scale: 1,
-  points: [0, 0.08, 0.15, 0.25, 0.37, 0.48, 0.6, 0.7, 0.85, 0.95, 1],
+  points: cleanPoints,
   clean: true,
+});
+
+await capture({
+  name: "wide",
+  viewport: { width: 1920, height: 1080 },
+  scale: 1,
+  points: cleanPoints,
+  clean: false,
+});
+
+await capture({
+  name: "tablet",
+  viewport: { width: 768, height: 1024 },
+  scale: 1,
+  points: cleanPoints,
+  clean: false,
 });
 
 await capture({

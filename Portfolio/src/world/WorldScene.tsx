@@ -172,8 +172,10 @@ export default function WorldScene({
     }
     if (sky.current) sky.current.visible = skyLevel > 0.003;
 
-    // Soft-focus study sphere tracks the bedroom endpoints only.
-    const studyOpen = 1 - smoothstep(0.09, 0.18, p);
+    // Soft-focus study sphere tracks the bedroom endpoints only. Fade it out
+    // before the kingdom reveal aerial (p≈.15) so the dome does not read as a
+    // white slab behind the village.
+    const studyOpen = 1 - smoothstep(0.09, 0.145, p);
     const studyClose = smoothstep(0.96, 0.995, p);
     const studyAmount = Math.max(studyOpen, studyClose);
     const studyMat = studyMaterial.current;

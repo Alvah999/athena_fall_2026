@@ -2,6 +2,38 @@
 
 Newest decisions first.
 
+## 2026-12-17 — Cinematic polish on the live kingdom tree
+
+Owner polish brief applied without resetting storyboard, assets, dialogues,
+interactions or project links.
+
+1. **Stop holds** use proven clear view-rays pulled closer for ~50–65% façade
+   fill; automatic front-axis AABB fitting was rejected after roof-clip
+   captures in the dense courtyard.
+2. **Places focus** clones `LANDMARK_STOP_POSES` so menu framing matches scroll.
+3. **Footer removed** site-wide (including fallback); GitHub is off-chrome.
+4. **Replay** mounts only at p≥.95 (fold-close / farewell). Scroll cue fades
+   after initial progress.
+5. **Speech bubbles** prefer side/below during village stops so façades, signs
+   and faces stay readable.
+6. **Study sphere** fades out by p≈.145 so kingdom-reveal aerials do not show
+   the dome as a white slab.
+
+## 2026-12-16 — Full-adventure cinematic framing (not village-only)
+
+Owner asked to fix camera framing for the **entire** adventure. Decisions:
+
+1. **Desktop FOV** raised from the cramped ~32° path to ~42–48° with per-key
+   FOV on bedroom/aerial/stops/cottage/campfire.
+2. **Village tour** uses a high third-person chase (large back + height + side)
+   between stops; stop holds are authored wide façade poses, not landmark.focus
+   clones. Gaps stay on the elevated chase — stop-to-stop position lerps were
+   rejected after captures showed nadir roof shots.
+3. **Cottage/campfire** stay outside looking in; no interior wall-press shots.
+4. **Portrait** adaptation pulls farther outdoors so façades stay whole on
+   phones; Places focus poses match stop world-space (villageY baked in).
+5. Evidence lives in `docs/captures/framing/` and `docs/captures/kingdom/`.
+
 ## 2026-12-16 — Owner brief supersedes Round 3 campfire-end contract
 
 Safety checkpoint: `safety/pre-kingdom-2026-12-16` (pre-rebuild main at

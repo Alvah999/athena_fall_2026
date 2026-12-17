@@ -15,38 +15,35 @@ export function portraitWeight(aspect: number): number {
 /**
  * Portrait adjustment keyed by progress: a pull factor along the view ray and
  * an additive field-of-view widening, authored for a fully portrait frame
- * (weight 1). Round 3 endpoints are intentionally different views, so there is
- * no shared endpoint row; each phase is composed on its own.
+ * (weight 1).
  *
- * Indoors the pull stays close to 1 so the camera cannot retreat through a
- * bedroom or mansion wall — the wider field of view carries the room instead.
- * Outdoors on the tour the pull widens enough to keep the whole façade and
- * sign in a narrow frame while the character points.
+ * Indoors the pull stays modest so the camera cannot retreat through a wall —
+ * the wider FOV carries the room. Outdoors the pull opens further so façades,
+ * forest canopy and the campfire hill stay fully framed on a phone.
  */
 export const PORTRAIT_KEYS: Array<[number, number, number]> = [
-  // p, pull, fovAdd
-  [0, 1.08, 30],
-  [0.05, 1.06, 26],
-  [0.1, 1.05, 26],
-  [0.15, 1.15, 32],
-  [0.2, 1.2, 36],
-  [0.22, 1.35, 26],
-  [0.3, 1.4, 24],
-  [0.4, 1.4, 24],
-  [0.5, 1.4, 24],
-  [0.6, 1.4, 24],
-  [0.66, 1.3, 26],
-  // Mansion reveal and gate: stay outside the geometry, widen the frame.
-  [0.7, 1.2, 30],
-  [0.74, 1.15, 30],
-  // Interior rooms are small; a wide lens reads better than backing through
-  // a wall.
-  [0.8, 1.1, 30],
-  [0.86, 1.08, 30],
-  [0.92, 1.12, 28],
-  // Campfire: open the terrace and the sky.
-  [0.96, 1.3, 26],
-  [1, 1.35, 26],
+  // p, pull, fovAdd — outdoor keys pull farther so façades stay whole on phones.
+  // Building stops pull a touch more so 50–65% desktop fill still reads on 390px.
+  [0, 1.16, 18],
+  [0.04, 1.14, 16],
+  [0.08, 1.12, 15],
+  [0.12, 1.18, 17],
+  [0.15, 1.32, 18],
+  [0.2, 1.38, 17],
+  [0.25, 1.4, 15],
+  [0.31, 1.48, 14],
+  [0.37, 1.48, 14],
+  [0.43, 1.5, 14],
+  [0.48, 1.5, 14],
+  [0.54, 1.5, 14],
+  [0.6, 1.46, 16],
+  [0.7, 1.4, 16],
+  [0.76, 1.32, 16],
+  [0.82, 1.28, 16],
+  [0.85, 1.34, 15],
+  [0.9, 1.38, 15],
+  [0.95, 1.36, 16],
+  [1, 1.16, 18],
 ];
 
 export function portraitAdjust(p: number): { pull: number; fovAdd: number } {
@@ -71,8 +68,7 @@ export function portraitAdjust(p: number): { pull: number; fovAdd: number } {
 
 /**
  * Widen and pull the pose back along its own view ray for portrait screens.
- * The authored path stays untouched on desktop (portrait weight 0), and the
- * target keeps the subject composition, so only the field of view grows.
+ * The authored path stays untouched on desktop (portrait weight 0).
  */
 export function responsivePose(
   pose: CameraPose,

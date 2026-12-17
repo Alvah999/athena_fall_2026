@@ -1,25 +1,10 @@
-import Link from "next/link";
+/**
+ * Site footer retired — the kingdom journey is full-bleed and the previous
+ * footer chrome is removed across all viewports, including fallback mode.
+ * This module is kept empty so stale imports fail loudly at typecheck rather
+ * than silently rendering chrome.
+ */
 
-export default function SiteFooter() {
-  return (
-    <footer className="site-footer">
-      <div className="footer-inner container">
-        <span>KHUSLEN&apos;S KINGDOM · a sketchbook made world · prototype</span>
-        <nav className="footer-links" aria-label="Footer">
-          <Link href="/">Sketchbook</Link>
-          <a
-            href="https://github.com/Alvah999"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-        </nav>
-        <p className="footer-note">
-          Demo content is labelled. Live project links were checked on 8 Dec
-          2026.
-        </p>
-      </div>
-    </footer>
-  );
+export default function SiteFooter(): null {
+  return null;
 }

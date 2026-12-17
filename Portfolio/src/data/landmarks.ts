@@ -4,7 +4,12 @@
  * MEMENTOS OS is not part of the public kingdom. AKA OS and Virtual Gallery are
  * deliberately absent too: AKA OS is local-only and must never be exposed, and
  * Virtual Gallery waits for artwork permissions.
+ *
+ * Focus poses are cloned from `LANDMARK_STOP_POSES` so Places navigation
+ * matches the authored scroll stop framing.
  */
+
+import { LANDMARK_STOP_POSES } from "@/world/camera/landmarkFrames";
 
 export type LandmarkId =
   | "unana"
@@ -59,7 +64,10 @@ export const LANDMARKS: Landmark[] = [
     accent: "#6f5aa8",
     wall: "#efd4dc",
     roof: "#c08ba8",
-    focus: { position: [-16.1, 3.0, -3.9], target: [-19.2, 2.5, -8.4] },
+    focus: {
+      position: LANDMARK_STOP_POSES.unana.position,
+      target: LANDMARK_STOP_POSES.unana.target,
+    },
     lookAt: [-19.2, 2.3, -8.4],
     reaction: "She smooths her cardigan, pretending not to care about the fabric.",
   },
@@ -74,7 +82,10 @@ export const LANDMARKS: Landmark[] = [
     accent: "#491d29",
     wall: "#dcc4c7",
     roof: "#9a6273",
-    focus: { position: [-0.8, 2.9, 0.0], target: [-3.4, 2.4, -4.8] },
+    focus: {
+      position: LANDMARK_STOP_POSES.louve.position,
+      target: LANDMARK_STOP_POSES.louve.target,
+    },
     lookAt: [-3.4, 2.2, -4.8],
     reaction: "A small sniff. Rose and bergamot. She approves.",
   },
@@ -89,7 +100,10 @@ export const LANDMARKS: Landmark[] = [
     accent: "#795548",
     wall: "#e4d6c0",
     roof: "#7d9b7c",
-    focus: { position: [-0.4, 2.9, 5.6], target: [2.8, 2.4, 1.0] },
+    focus: {
+      position: LANDMARK_STOP_POSES.forma.position,
+      target: LANDMARK_STOP_POSES.forma.target,
+    },
     lookAt: [2.8, 2.2, 1.0],
     reaction: "She would like a coffee. She will not admit it.",
   },
@@ -104,7 +118,10 @@ export const LANDMARKS: Landmark[] = [
     accent: "#1f4d3f",
     wall: "#9b7a58",
     roof: "#728f79",
-    focus: { position: [-1.1, 3.2, -8.8], target: [-5.4, 2.7, -12.2] },
+    focus: {
+      position: LANDMARK_STOP_POSES.monad.position,
+      target: LANDMARK_STOP_POSES.monad.target,
+    },
     lookAt: [-5.4, 2.5, -12.2],
     reaction: "She reads the map upside down, then turns it around.",
   },
@@ -119,7 +136,10 @@ export const LANDMARKS: Landmark[] = [
     accent: "#22304f",
     wall: "#cfc6b8",
     roof: "#66789f",
-    focus: { position: [0.9, 3.9, -5.2], target: [4.0, 3.8, -9.8] },
+    focus: {
+      position: LANDMARK_STOP_POSES.solaris.position,
+      target: LANDMARK_STOP_POSES.solaris.target,
+    },
     lookAt: [4.0, 3.6, -9.8],
     reaction: "She counts the brass rings under her breath.",
   },
@@ -134,7 +154,10 @@ export const LANDMARKS: Landmark[] = [
     accent: "#5c6b3d",
     wall: "#a9825e",
     roof: "#87995f",
-    focus: { position: [-7.7, 3.0, -7.2], target: [-11.6, 2.3, -11.0] },
+    focus: {
+      position: LANDMARK_STOP_POSES.talyn.position,
+      target: LANDMARK_STOP_POSES.talyn.target,
+    },
     lookAt: [-11.6, 2.1, -11.0],
     reaction: "The horse likes her. She pretends this is a coincidence.",
   },

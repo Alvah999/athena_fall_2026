@@ -71,17 +71,17 @@ type Placement = "above" | "right" | "left" | "below";
 type Box = { w: number; h: number };
 
 /**
- * Places the bubble near the anchor without letting it cover the head, the
- * top HUD clusters or the screen edge. Above is the authorial default; a
- * desktop side placement keeps her visible once the camera closes in and the
- * head rises toward the top bar. Narrow screens fall below rather than
- * squeezing under the HUD.
+ * Places the bubble near the anchor without covering the face, entrances or
+ * signs. In the village tour, side placement is preferred so façade holds stay
+ * readable; the opening bedroom still prefers above. Narrow screens fall below
+ * rather than squeezing under the HUD.
  */
 function placeBubble(
   anchor: StagePoint,
   box: Box,
   bubble: Box,
   safeTop: number,
+  preferSide: boolean,
 ): { x: number; y: number; placement: Placement } {
   const ax = anchor.x * box.w;
   const ay = anchor.y * box.h;
@@ -90,30 +90,56 @@ function placeBubble(
   const maxX = Math.max(MARGIN, box.w - bw - MARGIN);
   const clampX = (x: number) => clamp(x, MARGIN, maxX);
 
-  const aboveY = ay - bh - GAP;
-  if (aboveY >= 12) {
+  const trySide = (): { x: number; y: number; placement: Placement } | null => {
+    if (box.w < 640) return null;
+    // Prefer the roomier horizontal side so façades stay clear.
+    const roomRight = box.w - (ax + GAP);
+    const roomLeft = ax - GAP;
+    if (roomRight >= roomLeft && ax + GAP + 12 + bw <= box.w - MARGIN) {
+      return {
+        x: ax + GAP + 12,
+        y: clamp(ay - bh * 0.65, safeTop, box.h - bh - MARGIN),
+        placement: "right",
+      };
+    }
+    if (ax - GAP - 12 - bw >= MARGIN) {
+      return {
+        x: ax - GAP - 12 - bw,
+        y: clamp(ay - bh * 0.65, safeTop, box.h - bh - MARGIN),
+        placement: "left",
+      };
+    }
+    return null;
+  };
+
+  if (preferSide) {
+    const side = trySide();
+    if (side) return side;
+    // Elevated village shots put the head low in frame; "above" then covers
+    // façades — fall to below before covering signs/entrances.
+    const belowY = ay + GAP + 16;
+    if (belowY + bh <= box.h - MARGIN) {
+      return { x: clampX(ax - bw / 2), y: belowY, placement: "below" };
+    }
+  }
+
+  // Keep a clear gap above the head so the face is never under the card.
+  const aboveY = ay - bh - GAP - 10;
+  if (aboveY >= safeTop) {
     return { x: clampX(ax - bw / 2), y: aboveY, placement: "above" };
   }
 
-  if (box.w >= 720) {
-    const middleY = clamp(ay - bh / 2, safeTop, box.h - bh - MARGIN);
-    const rightX = ax + GAP;
-    if (rightX + bw <= box.w - MARGIN) {
-      return { x: rightX, y: middleY, placement: "right" };
-    }
-    const leftX = ax - GAP - bw;
-    if (leftX >= MARGIN) {
-      return { x: leftX, y: middleY, placement: "left" };
-    }
+  if (!preferSide) {
+    const side = trySide();
+    if (side) return side;
   }
 
-  const belowY = ay + GAP;
+  const belowY = ay + GAP + 12;
   if (belowY + bh <= box.h - MARGIN) {
     return { x: clampX(ax - bw / 2), y: belowY, placement: "below" };
   }
 
-  // Last resort: keep it on screen above the head, overlapping the HUD only if
-  // the viewport is too short for any honest placement.
+  // Last resort: keep it on screen beside/above the head.
   return {
     x: clampX(ax - bw / 2),
     y: clamp(aboveY, 12, box.h - bh - MARGIN),
@@ -280,7 +306,16 @@ export default function SpeechBubble({ capture }: { capture: boolean }) {
       layer.style.visibility = "visible";
       layer.style.opacity = opacity.toFixed(3);
 
-      const { x, y, placement } = placeBubble(anchor, box, size, safeTop.current);
+      // Prefer side placement once the kingdom tour is framing buildings so
+      // the bubble does not cover faces, entrances or shop signs.
+      const preferSide = inJourney && p >= 0.25 && p < 0.85;
+      const { x, y, placement } = placeBubble(
+        anchor,
+        box,
+        size,
+        safeTop.current,
+        preferSide,
+      );
       bubble.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
       bubble.dataset.placement = placement;
       bubble.style.setProperty(

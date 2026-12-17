@@ -1,5 +1,38 @@
 # Progress log — Beyond the Sketchbook
 
+## 2026-12-17 — Cinematic polish (framing + HUD)
+
+Status: verified; ready to deploy.
+
+- Scene-specific camera polish on the existing kingdom tree (no reset): bedroom
+  establishing, jump follow, panoramic reveal, elevated village chase
+  (character ~15–25% height), six project-door façade holds pulled along
+  proven clear view-rays, forest tracking, cottage exterior/interior,
+  campfire farewell pullback, fold-close `p=0`/`p=1` parity.
+- New helpers: `framing.ts`, `landmarkFrames.ts`; Places focus clones
+  `LANDMARK_STOP_POSES`. Study-sphere fade ends by p≈.145 so aerials stay clear.
+- UI: site footer removed across viewports; Replay only at p≥.95; scroll cue
+  fades after first scroll; speech bubble prefers side/below on village stops.
+- Captures: `docs/captures/framing/` (+ synced `docs/captures/kingdom/`) at
+  1440×900, 1920×1080, 768×1024, 390×844.
+- Verification: `npm run typecheck` clean; `npm run build` routes `/`,
+  `/sketchbook`, `/icon.svg`, `/_not-found`. Playwright **84/84 passed**
+  (desktop + mobile).
+
+## 2026-12-16 — Full-adventure camera framing rework
+
+Status: superseded by 2026-12-17 polish (baseline preserved).
+
+- Reworked `cameraPath.ts` across bedroom → jump → aerial → six buildings →
+  forest → cottage → campfire → fold-close: FOV ~42–48°, elevated trail
+  (back 20–25, height 12–15), authored wide stop holds, gap chase stays high
+  instead of nadir roof lerps.
+- Updated `portrait.ts` outdoor pull/FOV for phones; widened Places-menu
+  landmark focus poses (world-space, villageY included).
+- Captures: `docs/captures/framing/` (+ synced into `docs/captures/kingdom/`)
+  at 21 checkpoints desktop/mobile + clean subset. Opening and fold-close
+  stay clear; village wall-clips eliminated; cottage/campfire stay outside.
+
 ## 2026-12-16 — KHUSLEN'S KINGDOM storyboard remap + fold-close
 
 Status: implementation + verification.
