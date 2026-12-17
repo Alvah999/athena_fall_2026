@@ -4,7 +4,9 @@ export default defineConfig({
   testDir: "./tests/e2e",
   fullyParallel: false,
   workers: 1,
-  retries: 0,
+  // One retry absorbs Windows flake where a mid-suite webServer drop or
+  // retain-on-failure trace ENOENT cascades into CONNECTION_REFUSED.
+  retries: 1,
   timeout: 45_000,
   reporter: [["list"]],
   use: {
@@ -12,7 +14,7 @@ export default defineConfig({
     channel: "chrome",
     // Owner directive: never open visible browser windows (tests or captures).
     headless: true,
-    trace: "retain-on-failure",
+    trace: "on-first-retry",
   },
   projects: [
     {

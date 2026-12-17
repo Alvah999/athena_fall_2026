@@ -6,7 +6,7 @@ import * as THREE from "three";
 import { RoundedBox } from "@react-three/drei";
 import type { Landmark } from "@/data/landmarks";
 import { clamp, damp, smoothstep } from "@/lib/motion";
-import type { ProgressRef } from "@/types/journey";
+import type { ActiveDialogue, ProgressRef } from "@/types/journey";
 import { BOOK } from "@/world/config";
 import {
   PATH_LENGTH,
@@ -21,6 +21,11 @@ export type MiniKhuslenProps = {
   focus: Landmark | null;
   /** Capture mode freezes blink, idle sway and gesture oscillation. */
   animateAmbient?: boolean;
+  /** Live conversation anchored above her head. */
+  dialogue?: ActiveDialogue | null;
+  onDialogueReply?: (replyId: string) => void;
+  /** Capture / plain: hide reply chips in the world bubble. */
+  hideDialogueReplies?: boolean;
 };
 type Props = MiniKhuslenProps;
 
@@ -865,6 +870,7 @@ export function MiniKhuslenProcedural({
   progressRef,
   focus,
   animateAmbient = true,
+  dialogue = null,
 }: Props) {
   const root = useRef<THREE.Group>(null);
   const body = useRef<THREE.Group>(null);
@@ -974,16 +980,24 @@ export function MiniKhuslenProcedural({
 
     /* --- story beats: look back on emergence, wave goodbye on exit --- */
     const lookBack =
-      smoothstep(0.252, 0.278, p) * (1 - smoothstep(0.36, 0.44, p));
+      smoothstep(0.155, 0.2, p) * (1 - smoothstep(0.3, 0.4, p));
     const exitLook =
       smoothstep(0.862, 0.895, p) * (1 - smoothstep(0.93, 0.958, p));
-    const look = clamp(lookBack + exitLook);
-    const waveTarget = storyWaveAt(p, Boolean(focus));
+    const gesture = dialogue?.gesture ?? "none";
+    const gestureLook =
+      gesture === "lookback" ? 0.85 : gesture === "tap" ? 0.35 : 0;
+    const look = clamp(lookBack + exitLook + gestureLook);
+    const waveTarget = Math.max(
+      storyWaveAt(p, Boolean(focus)),
+      gesture === "wave" ? 0.95 : 0,
+    );
     wave.current = animateAmbient
       ? damp(wave.current, waveTarget, 6, delta)
       : waveTarget;
     const wr = wave.current;
     const waveOsc = ambient * Math.sin(time * 7) * 0.22;
+    const tap =
+      gesture === "tap" ? (animateAmbient ? Math.abs(Math.sin(time * 6)) : 0.4) : 0;
 
     /* --- head / torso: look at the focus landmark, or back at the visitor --- */
     let focusYaw = 0;
@@ -1035,7 +1049,9 @@ export function MiniKhuslenProcedural({
 
     /* --- legs / body bob / skirt sway --- */
     if (legL.current) legL.current.rotation.x = swing + idle * 0.012;
-    if (legR.current) legR.current.rotation.x = -swing - idle * 0.012;
+    if (legR.current) {
+      legR.current.rotation.x = -swing - idle * 0.012 - tap * 0.35;
+    }
     if (body.current) {
       body.current.position.y =
         Math.abs(Math.sin(phase.current)) * 0.028 * w +

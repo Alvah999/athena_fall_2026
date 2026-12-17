@@ -12,7 +12,8 @@ export const OPEN_IN = [0.065, 0.185] as const;
 export const OPEN_OUT = [0.955, 0.998] as const;
 export const RISE_IN = [0.1, 0.19] as const;
 export const RISE_OUT = [0.9, 0.975] as const;
-export const CHARACTER_IN = [0.245, 0.3] as const;
+/** Emerges during the cover-open beat so “Oh. You're here.” has a speaker. */
+export const CHARACTER_IN = [0.12, 0.2] as const;
 export const CHARACTER_OUT = [0.9, 0.94] as const;
 
 /** Radians. 0 = closed, PI = cover lying open to the left of the spine. */

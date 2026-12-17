@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
 import type { Landmark, LandmarkId } from "@/data/landmarks";
 import type { HobbyPoiId } from "@/data/hobbies";
-import type { ProgressRef } from "@/types/journey";
+import type { ActiveDialogue, ProgressRef } from "@/types/journey";
 import {
   BOOK,
   PALETTE,
@@ -24,6 +24,7 @@ import Book from "@/world/book/Book";
 import Village from "@/world/village/Village";
 import MiniKhuslenAvatar from "@/world/character/MiniKhuslenAvatar";
 import CameraDirector from "@/world/camera/CameraDirector";
+import Campfire from "@/world/hobbies/Campfire";
 import HobbyGarden from "@/world/hobbies/HobbyGarden";
 import StudioCottage from "@/world/studio/StudioCottage";
 
@@ -37,6 +38,9 @@ type Props = {
   onPoiFocus?: (id: HobbyPoiId) => void;
   parallax?: boolean;
   animateAmbient?: boolean;
+  dialogue?: ActiveDialogue | null;
+  onDialogueReply?: (replyId: string) => void;
+  hideDialogueReplies?: boolean;
 };
 
 /**
@@ -53,6 +57,9 @@ export default function WorldScene({
   onPoiFocus,
   parallax = false,
   animateAmbient = true,
+  dialogue = null,
+  onDialogueReply,
+  hideDialogueReplies = false,
 }: Props) {
   const settings = QUALITY_SETTINGS[quality];
   const { scene, gl } = useThree();
@@ -220,11 +227,21 @@ export default function WorldScene({
             if (isPoiId(id)) onPoiFocus?.(id);
           }}
         />
+        {/* Independent presence so the farewell fire is not double-scaled by
+            the garden fold curve. */}
+        <Campfire
+          progressRef={progressRef}
+          quality={quality}
+          animateAmbient={animateAmbient}
+        />
       </group>
       <MiniKhuslenAvatar
         progressRef={progressRef}
         focus={focus}
         animateAmbient={animateAmbient}
+        dialogue={dialogue}
+        onDialogueReply={onDialogueReply}
+        hideDialogueReplies={hideDialogueReplies}
       />
     </>
   );

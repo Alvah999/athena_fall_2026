@@ -3,6 +3,8 @@
  *
  * Every value here is narrative data only. Scene structure is derived from the
  * normalized progress value in `src/world/timeline.ts`, never from timers.
+ * Spoken lines live in `src/data/dialogue.ts`; chapter cards keep the written
+ * beat for HUD / no-JS / plain mode.
  */
 
 export type JourneyState =
@@ -35,14 +37,14 @@ export const CHAPTERS: Chapter[] = [
   {
     id: "cover",
     threshold: 0,
-    kicker: "01 · The desk",
+    kicker: "01 · The bedroom",
     title: "A lavender book, closed.",
-    body: "Morning light on warm wood. Gold botanicals trace the cover; a plum ribbon marks a page nobody has opened yet.",
+    body: "Morning light on warm wood. Her desk, a plum ribbon, gold botanicals — and a sketchbook that has not decided to open yet.",
   },
   {
     id: "opening",
     threshold: 0.08,
-    kicker: "02 · The cover turns",
+    kicker: "02 · The magical book",
     title: "Oh. You're here.",
     body: "The spine creaks, the paper sighs, and a whole village folds itself upright out of the illustrations.",
     dialogue: "Oh. You're here.",
@@ -51,7 +53,7 @@ export const CHAPTERS: Chapter[] = [
   {
     id: "descent",
     threshold: 0.18,
-    kicker: "03 · The descent",
+    kicker: "03 · The kingdom",
     title: "Well? Follow me.",
     body: "The book edge slips out of frame. Roofs rise to shoulder height, cobbles grow underfoot, and the drawing becomes a street.",
     dialogue: "Well? Follow me.",
@@ -92,16 +94,16 @@ export const CHAPTERS: Chapter[] = [
     threshold: 0.78,
     kicker: "08 · The cottage",
     title: "Don't touch anything.",
-    body: "A warm inventor's cottage: desk, laptop, sketchbooks, plants, a brass globe. The personal work lives here — and so does she.",
+    body: "A warm inventor's cottage: desk, laptop, sketchbooks, plants, a brass globe. Look freely — invent nothing that is not already catalogued.",
     dialogue: "Don't touch anything.",
     speaker: "Mini KHUSLEN",
   },
   {
     id: "closing",
     threshold: 0.9,
-    kicker: "09 · Come back sometime",
+    kicker: "09 · Campfire goodbye",
     title: "Not that I care.",
-    body: "The village folds itself back into the drawings. The camera climbs, the desk returns, and the cover waits where it began.",
+    body: "A small fire by the path, a wave that pretends not to mean it, then the village folds back into the drawings.",
     dialogue: "Come back sometime. Not that I care.",
     speaker: "Mini KHUSLEN",
   },

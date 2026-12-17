@@ -6,6 +6,7 @@ import Compass from "@/components/journey/Compass";
 import DialogueCard from "@/components/journey/DialogueCard";
 import JourneyControls from "@/components/journey/JourneyControls";
 import PlacesMenu from "@/components/journey/PlacesMenu";
+import SpeechBubbleOverlay from "@/components/journey/SpeechBubbleOverlay";
 import type { Chapter } from "@/data/journey";
 import {
   LANDMARKS,
@@ -13,6 +14,7 @@ import {
   type LandmarkId,
 } from "@/data/landmarks";
 import type { HobbyPoiId } from "@/data/hobbies";
+import type { ActiveDialogue } from "@/types/journey";
 import type { WorldPoi } from "@/world/interactions/registry";
 
 type Props = {
@@ -38,6 +40,9 @@ type Props = {
   pois?: readonly WorldPoi[];
   selectedPoiId?: HobbyPoiId | null;
   onSelectPoi?: (id: HobbyPoiId) => void;
+  /** Live conversation (mirrored for a11y; world bubble is primary). */
+  dialogue?: ActiveDialogue | null;
+  onDialogueReply?: (replyId: string) => void;
 };
 
 /**
@@ -61,6 +66,8 @@ export default function JourneyHud({
   pois = [],
   selectedPoiId = null,
   onSelectPoi,
+  dialogue = null,
+  onDialogueReply,
 }: Props) {
   const chapter = chapters[chapterIndex];
   const focused = selectedId
@@ -69,6 +76,7 @@ export default function JourneyHud({
   const focusedPoi = selectedPoiId
     ? pois.find((poi) => poi.id === selectedPoiId)
     : undefined;
+  const voiceInWorld = Boolean(dialogue?.text);
 
   /*
    * The focus chip must stay clickable while the focus card's scrim owns the
@@ -143,10 +151,18 @@ export default function JourneyHud({
         document.body,
       ) : null}
 
+      <SpeechBubbleOverlay
+        dialogue={dialogue}
+        progress={progress}
+        onReply={onDialogueReply}
+      />
+
       <div className="journey-lower">
-        <DialogueCard chapter={chapter} />
+        <DialogueCard chapter={chapter} voiceInWorld={voiceInWorld} />
         <p className="visually-hidden" aria-live="polite">
-          {chapter.kicker}. {chapter.title}
+          {dialogue?.text
+            ? `Mini KHUSLEN says: ${dialogue.text}`
+            : `${chapter.kicker}. ${chapter.title}`}
         </p>
       </div>
 

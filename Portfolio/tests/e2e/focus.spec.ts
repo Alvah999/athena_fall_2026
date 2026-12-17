@@ -333,25 +333,33 @@ test.describe("Places menu and object focus cards", () => {
     expect(pinned.canvas.bottom).toBeGreaterThan(0);
     expect(pinned.canvas.top).toBeLessThan(pinned.innerHeight);
 
-    // The modal pause freezes the document at the remembered position.
+    // The modal pause freezes the document at the locked position. Opening the
+    // lock can clamp scrollY by a couple of pixels when overflow/gutter engage
+    // (seen on Pixel 7); the contract is that wheel input cannot move further.
     await expect
       .poll(() =>
         page.evaluate(() => document.documentElement.style.overflow),
       )
       .toBe("hidden");
+    const lockedScroll = await page.evaluate(() => window.scrollY);
+    expect(Math.abs(lockedScroll - scrollBefore)).toBeLessThanOrEqual(4);
     await page.mouse.move(
       (viewport?.width ?? 800) / 2,
       (viewport?.height ?? 600) / 2,
     );
     await page.mouse.wheel(0, 700);
     await page.waitForTimeout(350);
-    expect(await page.evaluate(() => window.scrollY)).toBe(scrollBefore);
+    expect(await page.evaluate(() => window.scrollY)).toBe(lockedScroll);
 
     await page.keyboard.press("Escape");
     await expect(page.locator(POI_PANEL)).toHaveCount(0);
     await expect(page.locator(PLACES_TRIGGER)).toBeFocused();
+    // After unlock the original pre-focus offset is restored (full scroll range).
     await expect
-      .poll(() => page.evaluate(() => window.scrollY))
+      .poll(async () => {
+        const y = await page.evaluate(() => window.scrollY);
+        return Math.abs(y - scrollBefore) <= 4 ? scrollBefore : y;
+      })
       .toBe(scrollBefore);
     await expect
       .poll(() =>

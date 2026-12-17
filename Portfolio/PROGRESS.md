@@ -1,5 +1,20 @@
 # Progress log — Beyond the Sketchbook
 
+## 2026-12-16 — Scroll narrative: dialogue, bubbles, campfire
+
+Status: implementation complete; verification in progress.
+
+- Added `src/data/dialogue.ts` (story / landmark / idle beats + visitor replies).
+- Character-anchored `SpeechBubble` via `SpeechBubbleAnchor` (drei Html);
+  HUD reply chips + accessible live region.
+- Idle glance/tap/wave driven by dialogue gesture + scroll-settle cooldown.
+- Campfire farewell set-piece (`src/world/hobbies/Campfire.tsx`) with progress
+  presence; chapters reframed (bedroom → book → kingdom → village → hobbies →
+  campfire goodbye → fold-close).
+- Preserved landmark launches, Places, Chapters, Replay, plain/reduced/WebGL
+  fallbacks. Playwright: new `tests/e2e/dialogue.spec.ts`.
+- Pending: production build, full Playwright suite, capture/endpoint parity.
+
 ## P0 — Reconcile and baseline (2026-12-10)
 
 Status: in progress.

@@ -2,6 +2,41 @@
 
 Newest decisions first.
 
+## 2026-12-16 — Reconcile main + dialogue WIP; park Round 3 redesign
+
+Safety branches: `safety/wip-dialogue-2026-12-16` (this narrative pass) and
+`safety/round-3-khuslens-kingdom` (tracks `origin/round-3-khuslens-kingdom`).
+
+Round 3 is **not** merged into `main`. It replaces the village journey with a
+bedroom→mansion→campfire redesign, retires endpoint parity, and removes Work /
+MEMENTOS / plain-mode surfaces and their tests. That conflicts with
+"no redesign or scope expansion" and "never overwrite working features."
+
+Shipped line stays: main cozy-fantasy village + additive dialogue bubbles,
+campfire farewell before fold-close, landmark project doors, Places/Chapters/
+Replay, plain/reduced/WebGL fallbacks. Round 3 remains available on its branch
+for a future explicit redesign approval.
+
+## 2026-12-16 — Scroll-driven conversation; campfire farewell; HUD replies
+
+Owner approved a narrative polish pass on the existing journey (no rebuild):
+
+1. **Dialogue is data.** `src/data/dialogue.ts` owns progress windows, landmark
+   intros, idle quips and optional visitor replies. Catalog facts stay in
+   `projects.ts`; dialogue never invents bio/contact/education.
+2. **Voice floats above the guide, inside the stage.** `SpeechBubbleOverlay`
+   projects her path sample into `.journey-stage` percentages. A drei `Html`
+   portal was tried and rejected: it widened document layout and broke Places
+   / focus viewport metrics. Before she is present the bubble pins near the
+   chapter card so bedroom/opening lines are never silent.
+3. **Visitor reply chips live in the same bubble.** They stay inside the
+   overflow-hidden stage so touch/keyboard targets cannot expand the page.
+4. **Campfire is additive.** A small procedural fire near the path terminus
+   (presence ~0.80–0.94) is the goodbye beat before fold-close. Endpoints and
+   Replay still recover the closed book; the cottage is unchanged.
+5. **Character emerges earlier.** `CHARACTER_IN` moved to 0.12–0.20 so the
+   cover-open line has a visible speaker, matching the master sequence.
+
 ## 2026-12-10 — Landmarks are project doors; chrome is one wordmark
 
 The owner asked for the village to behave as the portfolio's front door. Three

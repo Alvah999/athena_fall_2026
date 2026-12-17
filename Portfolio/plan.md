@@ -22,14 +22,18 @@ The experience is served at `/` with `/sketchbook` as an alias. `/work`, the pro
 
 | p | Beat |
 | --- | --- |
-| 0–.08 | Closed book on desk, slow approach |
-| .08–.18 | Cover turns on spine; pages open; village pops up; “Oh. You're here.” |
-| .18–.35 | Continuous camera descent to street level; “Well? Follow me.” |
-| .35–.65 | Third-person guided walk through project district; seven landmarks |
+| 0–.08 | Bedroom desk; closed book, slow approach; optional early aside |
+| .08–.18 | Magical book opens; Mini KHUSLEN emerges; “Oh. You're here.” |
+| .18–.35 | Kingdom aerial → street; “Well? Follow me.” |
+| .35–.65 | Project village tour; landmark dialogue invites clicking buildings |
 | .65–.78 | Hobby garden; “I do have a life outside coding, you know.” |
-| .78–.90 | Inventor's cottage; “Don't touch anything.” |
-| .90–.96 | Ascent, village retracts; “Come back sometime. Not that I care.” |
+| .78–.86 | Inventor's cottage; “Don't touch anything.” |
+| .86–.90 | Campfire farewell; “Sit… Not that I care.” |
+| .90–.96 | Ascent, village retracts; goodbye wave |
 | .96–1 | Cover closes; exact opening composition; replay without reload |
+
+Spoken lines and optional visitor replies live in `src/data/dialogue.ts`. The
+chapter card keeps written beats; the floating bubble carries her voice.
 
 ## Architecture
 

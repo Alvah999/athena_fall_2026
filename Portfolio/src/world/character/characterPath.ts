@@ -38,7 +38,8 @@ export const WAYPOINTS: Array<[number, number]> = [
 
 /** Progress anchors → normalized path parameter. */
 const ANCHORS: Array<[number, number]> = [
-  [0.24, 0],
+  [0.16, 0],
+  [0.24, 0.04],
   [0.35, 0.17],
   [0.45, 0.33],
   [0.52, 0.46],
