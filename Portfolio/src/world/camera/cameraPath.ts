@@ -1,22 +1,15 @@
 /**
  * Camera director data.
  *
- * `sampleCamera(p)` is a pure function of normalized progress. Round 3 has
- * four phases:
+ * `sampleCamera(p)` is a pure function of normalized progress. Phases follow
+ * the KHUSLEN'S KINGDOM storyboard:
  *
- * - Bedroom (0 → .22): a real room, wide establishing shot, approach to the
- *   desk, close two-shot on the book, then a rise as the book opens and the
- *   camera dives into the spreading page.
- * - Tour (.22 → .66): a third-person camera that trails the guide along the
- *   lane. At each mid-chapter stop it eases to that building's authored pose
- *   so the whole façade and its sign are in frame while she turns and points.
- * - Mansion (.66 → .92): a wide reveal of the manor, the gate and front door,
- *   then interior keys through the entrance hall, hobby room and study.
- * - Campfire (.92 → 1): out through the rear terrace to the fire, where the
- *   final pose holds. `p=1` is intentionally a different view from `p=0`.
- *
- * All phase boundaries are keyed to the same pose on both sides, so forward
- * and reverse traversal render identically.
+ * - Bedroom (0 → .25): desk approach, jump, aerial descent into the village.
+ * - Tour (.25 → .60): third-person trail with per-building stop poses.
+ * - Forest (.60 → .70): wider outdoor tracking through wildlife country.
+ * - Cottage (.70 → .85): garden / cottage framing (reuses mansion set).
+ * - Campfire (.85 → .95): hilltop farewell.
+ * - Closing (.95 → 1): aerial ascent and return to the exact opening pose.
  */
 
 import { clamp, mix, smoothstep } from "@/lib/motion";
@@ -43,9 +36,13 @@ type Key = {
 
 const FOV = 32;
 
-export const TOUR_START = 0.22;
-export const MANSION_START = 0.66;
-export const CAMPFIRE_START = 0.92;
+export const TOUR_START = 0.25;
+export const FOREST_START = 0.6;
+export const COTTAGE_START = 0.7;
+export const CAMPFIRE_START = 0.85;
+export const CLOSE_START = 0.95;
+/** @deprecated alias retained for older imports */
+export const MANSION_START = COTTAGE_START;
 
 function hermite(
   a: [number, number, number],
@@ -124,37 +121,27 @@ function sampleKeys(keys: Key[], p: number): CameraPose {
   };
 }
 
-/* ------------------------------------------------------------------ */
-/* Trailing rig                                                        */
-/* ------------------------------------------------------------------ */
-
 type TrailingRig = {
   back: number;
   height: number;
   lead: number;
   side: number;
-  /** Lateral aim offset (world space) added to the look target only. */
   aimX: number;
   aimZ: number;
 };
 
-/**
- * Tour rig. `back` is measured *along the lane* from the guide. The camera
- * lifts slightly on the long western run so the mansion can enter the frame
- * before the authored reveal takes over at .66.
- */
 function trailingSettings(p: number): TrailingRig {
   const keys: Array<
     [number, number, number, number, number, number, number]
   > = [
     // p, back, height, lead, side, aimX, aimZ
-    [0.22, 8.4, 4.5, 2.0, -0.3, 0, 0],
-    [0.3, 8.0, 3.3, 2.2, -0.4, 0, 0],
+    [0.25, 9.2, 5.2, 2.2, -0.3, 0, 0],
+    [0.31, 8.0, 3.4, 2.2, -0.4, 0, 0],
     [0.4, 7.8, 3.1, 2.2, -0.3, 0, 0],
     [0.5, 7.8, 3.1, 2.2, -0.2, 0, 0],
-    [0.58, 8.0, 3.2, 2.2, -0.3, 0, 0],
-    [0.64, 8.8, 3.8, 2.4, -0.2, 0, 0],
-    [0.66, 9.4, 4.3, 2.5, -0.1, 0, 0],
+    [0.56, 8.0, 3.2, 2.2, -0.3, 0, 0],
+    [0.6, 9.4, 4.8, 2.6, -0.2, 0, 0],
+    [0.7, 9.0, 4.2, 2.4, -0.1, 0, 0],
   ];
   if (p <= keys[0][0]) {
     const [, back, height, lead, side, aimX, aimZ] = keys[0];
@@ -186,11 +173,6 @@ function trailingSettings(p: number): TrailingRig {
   };
 }
 
-/**
- * Third-person camera that stays on the lane. The camera anchor is sampled
- * `back` metres behind the guide *along the path arc length*, so bends are
- * anticipated instead of corner-cut through buildings.
- */
 function trailingCamera(p: number): CameraPose {
   const character = sampleCharacter(p);
   const { back, height, lead, side, aimX, aimZ } = trailingSettings(p);
@@ -214,8 +196,6 @@ function trailingCamera(p: number): CameraPose {
     anchorTz = anchor.tz;
   }
 
-  // Right of travel is (-tz, tx). A negative side places the camera slightly
-  // left of the guide, leaving the character on the right third.
   const rx = -anchorTz;
   const rz = anchorTx;
   const groundY = BOOK.villageY;
@@ -232,33 +212,23 @@ function trailingCamera(p: number): CameraPose {
   return { position, target, fov: FOV };
 }
 
-/* ------------------------------------------------------------------ */
-/* Per-building stop poses                                             */
-/* ------------------------------------------------------------------ */
-
 type StopPose = {
   id: LandmarkId;
-  /** Hold window, matching the character's anchor holds. */
   start: number;
   end: number;
   pose: { position: [number, number, number]; target: [number, number, number] };
 };
 
-/**
- * Each landmark already carries an authored shot that frames the whole
- * façade and sign. Converting it to world space (the village group sits at
- * `BOOK.villageY`) reuses that composition; only the blend-in/out is new.
- */
 const STOP_POSES: StopPose[] = LANDMARKS.map((landmark) => {
   const window: [number, number] =
     (
       {
-        unana: [0.295, 0.325],
-        louve: [0.355, 0.385],
-        forma: [0.415, 0.445],
-        monad: [0.475, 0.505],
-        solaris: [0.535, 0.565],
-        talyn: [0.595, 0.625],
+        unana: [0.26, 0.3],
+        louve: [0.32, 0.36],
+        forma: [0.38, 0.42],
+        monad: [0.44, 0.47],
+        solaris: [0.49, 0.53],
+        talyn: [0.55, 0.59],
       } as Record<LandmarkId, [number, number]>
     )[landmark.id] ?? [0, 0];
   return {
@@ -280,7 +250,6 @@ const STOP_POSES: StopPose[] = LANDMARKS.map((landmark) => {
   };
 });
 
-/** 0..1 stop-presence weight; peaks at 1 across the whole hold. */
 function stopWeight(p: number, start: number, end: number): number {
   const fade = 0.012;
   return (
@@ -316,48 +285,48 @@ function tourCamera(p: number): CameraPose {
   };
 }
 
-/* ------------------------------------------------------------------ */
-/* Authored phase keys                                                 */
-/* ------------------------------------------------------------------ */
-
 const TRAIL_START = trailingCamera(TOUR_START);
-const MANSION_OPEN = trailingCamera(MANSION_START);
+const COTTAGE_OPEN = trailingCamera(COTTAGE_START);
 
-/**
- * Bedroom at human scale: the room, the desk and the lavender book are a small
- * physical set near the origin. The final key hands over to the trailing rig
- * in kingdom coordinates; the dive through the page hides the scale change.
- * Coordinates are provisional until the bedroom set lands (M2).
- */
+const OPENING_POSE: CameraPose = {
+  position: [3.4, 2.1, 4.2],
+  target: [0, 1.0, -1.4],
+  fov: FOV,
+};
+
 const BEDROOM_KEYS: Key[] = [
-  { t: 0, position: [3.4, 2.1, 4.2], target: [0, 1.0, -1.4] },
-  { t: 0.03, position: [2.9, 1.85, 3.5], target: [-0.1, 1.02, -1.45] },
-  { t: 0.05, position: [2.3, 1.55, 2.6], target: [-0.2, 1.05, -1.5] },
+  { t: 0, position: OPENING_POSE.position, target: OPENING_POSE.target },
+  { t: 0.04, position: [2.9, 1.85, 3.5], target: [-0.1, 1.02, -1.45] },
   { t: 0.08, position: [1.9, 1.45, 2.2], target: [-0.2, 1.05, -1.5] },
   { t: 0.1, position: [2.0, 1.5, 2.3], target: [-0.25, 1.1, -1.5] },
-  { t: 0.13, position: [2.6, 2.0, 2.9], target: [-0.3, 1.05, -1.5] },
-  { t: 0.16, position: [2.2, 3.4, 3.8], target: [-0.4, 0.8, -1.5] },
-  { t: 0.19, position: [0.8, 6.5, 8], target: [-3.0, 0.9, -1.0] },
+  { t: 0.12, position: [2.6, 2.0, 2.9], target: [-0.3, 1.05, -1.5] },
+  { t: 0.15, position: [2.2, 3.8, 4.2], target: [-0.4, 0.8, -1.5] },
+  { t: 0.18, position: [0.8, 8.5, 10], target: [-3.0, 1.2, -1.0] },
+  { t: 0.22, position: [-4.0, 14.0, 18], target: [-8.0, 2.0, 4.0] },
   { t: TOUR_START, position: TRAIL_START.position, target: TRAIL_START.target },
 ];
 
-/**
- * Mansion: a reveal over the western meadow, the gate, the front door, then
- * interior keys. Interior coordinates assume the manor footprint
- * x ∈ [-32, -22], z ∈ [11, 19] (M5 builds to this contract).
- */
-const MANSION_KEYS: Key[] = [
-  { t: MANSION_START, position: MANSION_OPEN.position, target: MANSION_OPEN.target },
-  { t: 0.685, position: [-13, 13, 16], target: [-26, 5.0, 9] },
-  { t: 0.71, position: [-19, 8.5, 15], target: [-27.4, 4.4, 9.6] },
-  { t: 0.735, position: [-25.2, 5.8, 15.0], target: [-27.8, 4.2, 10.4] },
-  { t: 0.755, position: [-27.4, 5.2, 14.4], target: [-27.2, 4.2, 11.2] },
-  { t: 0.785, position: [-27.6, 5.2, 15.8], target: [-27.0, 4.0, 13.8] },
-  { t: 0.81, position: [-24.6, 5.0, 16.0], target: [-28.4, 3.9, 14.2] },
-  { t: 0.835, position: [-27.8, 5.0, 18.0], target: [-24.8, 3.9, 14.8] },
-  { t: 0.86, position: [-25.6, 5.0, 18.4], target: [-27.8, 4.2, 17.0] },
-  { t: 0.885, position: [-25.2, 4.8, 18.6], target: [-27.9, 4.3, 17.6] },
-  { t: 0.905, position: [-25.6, 4.9, 19.2], target: [-27.6, 4.2, 18.4] },
+const FOREST_KEYS: Key[] = [
+  {
+    t: FOREST_START,
+    position: trailingCamera(FOREST_START).position,
+    target: trailingCamera(FOREST_START).target,
+  },
+  { t: 0.63, position: [-18, 7.5, -6], target: [-14, 2.2, -8] },
+  { t: 0.66, position: [-22, 6.8, -2], target: [-20, 2.0, -6] },
+  {
+    t: COTTAGE_START,
+    position: COTTAGE_OPEN.position,
+    target: COTTAGE_OPEN.target,
+  },
+];
+
+const COTTAGE_KEYS: Key[] = [
+  { t: COTTAGE_START, position: COTTAGE_OPEN.position, target: COTTAGE_OPEN.target },
+  { t: 0.735, position: [-19, 8.5, 15], target: [-27.4, 4.4, 9.6] },
+  { t: 0.76, position: [-25.2, 5.8, 15.0], target: [-27.8, 4.2, 10.4] },
+  { t: 0.79, position: [-27.4, 5.2, 14.4], target: [-27.2, 4.2, 11.2] },
+  { t: 0.82, position: [-27.6, 5.2, 15.8], target: [-27.0, 4.0, 13.8] },
   {
     t: CAMPFIRE_START,
     position: [-26.8, 5.0, 20.8],
@@ -365,7 +334,7 @@ const MANSION_KEYS: Key[] = [
   },
 ];
 
-const CAMPFIRE_OPEN = MANSION_KEYS[MANSION_KEYS.length - 1];
+const CAMPFIRE_OPEN = COTTAGE_KEYS[COTTAGE_KEYS.length - 1];
 
 const CAMPFIRE_KEYS: Key[] = [
   {
@@ -373,21 +342,37 @@ const CAMPFIRE_KEYS: Key[] = [
     position: CAMPFIRE_OPEN.position,
     target: CAMPFIRE_OPEN.target,
   },
-  { t: 0.95, position: [-26.6, 4.6, 23.6], target: [-27.0, 3.8, 21.2] },
-  { t: 1, position: [-29.4, 4.2, 28.4], target: [-27.0, 3.2, 24.9] },
+  { t: 0.9, position: [-26.6, 4.6, 23.6], target: [-27.0, 3.8, 21.2] },
+  { t: 0.94, position: [-29.4, 5.2, 28.4], target: [-27.0, 3.2, 24.9] },
 ];
 
-/** The one pure camera pose used everywhere. */
+const CLOSE_KEYS: Key[] = [
+  {
+    t: CLOSE_START,
+    position: CAMPFIRE_KEYS[CAMPFIRE_KEYS.length - 1].position,
+    target: CAMPFIRE_KEYS[CAMPFIRE_KEYS.length - 1].target,
+  },
+  { t: 0.97, position: [-8, 18, 22], target: [-12, 2, 4] },
+  { t: 0.985, position: [2.2, 3.8, 4.2], target: [-0.3, 1.0, -1.4] },
+  {
+    t: 1,
+    position: OPENING_POSE.position,
+    target: OPENING_POSE.target,
+  },
+];
+
 export function sampleCamera(progress: number): CameraPose {
   const p = clamp(progress);
 
   if (p < TOUR_START) return sampleKeys(BEDROOM_KEYS, p);
-  if (p < MANSION_START) return tourCamera(p);
-  if (p < CAMPFIRE_START) return sampleKeys(MANSION_KEYS, p);
-  return sampleKeys(CAMPFIRE_KEYS, p);
+  if (p < FOREST_START) return tourCamera(p);
+  if (p < COTTAGE_START) return sampleKeys(FOREST_KEYS, p);
+  if (p < CAMPFIRE_START) return sampleKeys(COTTAGE_KEYS, p);
+  if (p < CLOSE_START) return sampleKeys(CAMPFIRE_KEYS, p);
+  return sampleKeys(CLOSE_KEYS, p);
 }
 
-/** Round 3: the two endpoints are intentionally different views. */
+/** Endpoints match: fold-close restores the opening composition. */
 export const CAMERA_ENDPOINTS = {
   start: sampleCamera(0),
   end: sampleCamera(1),

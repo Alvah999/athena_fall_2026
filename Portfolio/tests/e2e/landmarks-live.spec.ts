@@ -114,7 +114,8 @@ test.describe("landmark launches and live project links", () => {
     }
 
     // The kingdom tab never navigates away from the journey.
-    await expect(page).toHaveURL(new RegExp(`${EXPERIENCE_PATH.replace("?", "\\?")}$`));
+    await expect(page).toHaveURL(/\/(?:\?.*)?$/);
+    expect(page.url()).toContain("quality=high");
   });
 
   test("opens a live landmark without moving the village", async ({
@@ -173,15 +174,26 @@ test.describe("landmark launches and live project links", () => {
     await expect(returnButton).toBeVisible();
 
     // Move the village away from the saved offset while the notice is shown.
-    await page.evaluate(() => {
+    // Stay inside the document's max scroll so Chrome does not clamp the jump.
+    await page.evaluate((from) => {
       const html = document.documentElement;
+      const max = Math.max(
+        0,
+        document.documentElement.scrollHeight - window.innerHeight,
+      );
+      const target =
+        from + 600 <= max ? from + 600 : Math.max(0, from - 600);
       html.style.scrollBehavior = "auto";
-      window.scrollTo(0, window.scrollY + 600);
+      window.scrollTo(0, target);
       html.style.scrollBehavior = "";
-    });
+    }, departureScrollY);
     await expect
-      .poll(() => page.evaluate(() => window.scrollY))
-      .toBeGreaterThan(departureScrollY + 200);
+      .poll(async () =>
+        Math.abs(
+          (await page.evaluate(() => window.scrollY)) - departureScrollY,
+        ),
+      )
+      .toBeGreaterThan(200);
 
     await returnButton.click();
 

@@ -2,7 +2,6 @@
 
 import { createPortal } from "react-dom";
 import ChapterJump from "@/components/journey/ChapterJump";
-import Compass from "@/components/journey/Compass";
 import PlacesMenu from "@/components/journey/PlacesMenu";
 import SoundControl from "@/components/journey/SoundControl";
 import { HUD_COPY } from "@/content/copy";
@@ -37,13 +36,13 @@ type Props = {
 
 /**
  * The persistent overlay. It never covers the centre of the frame, where the
- * world lives; narration is spoken by the character bubble, and the chapter
- * chips, places menu and compass sit in the margins.
+ * world lives; narration is spoken by the character bubble. Chrome is title,
+ * Chapters, Places, sound, scroll cue and Replay only.
  */
 export default function JourneyHud({
   chapters,
   chapterIndex,
-  progress,
+  progress: _progress,
   onJump,
   onReplay,
   landmarks = LANDMARKS,
@@ -121,12 +120,6 @@ export default function JourneyHud({
               onSelectPoi={onSelectPoi}
             />
           ) : null}
-          <Compass
-            progress={progress}
-            chapters={chapters}
-            landmarks={landmarks}
-            activeId={selectedId}
-          />
           <SoundControl />
         </div>
       </div>

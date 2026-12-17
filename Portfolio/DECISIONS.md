@@ -2,6 +2,31 @@
 
 Newest decisions first.
 
+## 2026-12-16 — Owner brief supersedes Round 3 campfire-end contract
+
+Safety checkpoint: `safety/pre-kingdom-2026-12-16` (pre-rebuild main at
+`42433f1`). Working branch built from Round 3 kingdom assets, then remapped.
+
+The 2026-12-16 brief **Beyond the Sketchbook — KHUSLEN'S KINGDOM** supersedes
+conflicting Round 3 creative decisions:
+
+1. **Storyboard windows** remapped to bedroom 0–8%, jump 8–15%, aerial
+   descent 15–25%, six project doors 25–60%, forest 60–70%, cottage/garden
+   70–85%, campfire 85–95%, fold-close 95–100%.
+2. **Endpoint parity restored.** `p=0` and `p=1` return the opening bedroom
+   composition after the kingdom folds into the book. Replay still resets
+   without reload. Round 3's "campfire is the permanent end" is retired.
+3. **Thirteen navigable chapters / thirteen timed segments** with the brief's
+   21 capture checkpoints. Cottage/garden copy replaces the mansion/study
+   chapter labels; mansion geometry remains as the cottage set for now.
+4. **HUD chrome** is title, Chapters, Places, sound, scroll cue, Return and
+   Replay only. Compass removed.
+5. **Preserved from Round 3 + main:** Mini KHUSLEN GLB, bedroom, alpine/
+   waterfall/flowers/wildlife, six live project doors with new-tab launch +
+   Return-to-Village restore, character-anchored speech + optional session
+   name, WebAudio muted-by-default, reduced-motion / WebGL / no-JS fallbacks,
+   MEMENTOS/Work/plain public removals, AKA OS withheld.
+
 ## 2026-12-11 (later) — Final Round 3 directive supersedes the storyboard details
 
 The owner issued a final directive after the Round 3 plan was approved. It

@@ -95,33 +95,35 @@ export const WAYPOINTS: Array<[number, number]> = [
  */
 const ANCHORS: Array<[number, number]> = [
   [0, 0],
-  [0.22, 0],
+  [0.25, 0],
   // Унана hold
-  [0.295, 0.1534],
-  [0.325, 0.1534],
+  [0.26, 0.1534],
+  [0.3, 0.1534],
   // LOUVE hold
-  [0.355, 0.2419],
-  [0.385, 0.2419],
+  [0.32, 0.2419],
+  [0.36, 0.2419],
   // FORMA hold
-  [0.415, 0.3171],
-  [0.445, 0.3171],
+  [0.38, 0.3171],
+  [0.42, 0.3171],
   // MONAD hold
-  [0.475, 0.3967],
-  [0.505, 0.3967],
+  [0.44, 0.3967],
+  [0.47, 0.3967],
   // SOLARIS hold
-  [0.535, 0.4247],
-  [0.565, 0.4247],
+  [0.49, 0.4247],
+  [0.53, 0.4247],
   // ТАЛЫН ТУУРАЙ hold
-  [0.595, 0.4872],
-  [0.625, 0.4872],
-  // The long western run to the mansion, then the interior.
-  [0.74, 0.7489],
-  [0.8, 0.8271],
-  // Study desk hold
-  [0.86, 0.9463],
-  [0.92, 0.9463],
+  [0.55, 0.4872],
+  [0.59, 0.4872],
+  // Forest run toward the western meadow.
+  [0.6, 0.55],
+  [0.7, 0.72],
+  // Cottage / garden interior.
+  [0.74, 0.8],
+  [0.82, 0.9],
   // Campfire
-  [0.965, 1],
+  [0.85, 0.96],
+  [0.94, 1],
+  // Closing: she holds the farewell pose as the book folds.
   [1, 1],
 ];
 

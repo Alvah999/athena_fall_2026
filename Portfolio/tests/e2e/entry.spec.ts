@@ -104,8 +104,8 @@ test.describe("entry", () => {
       if (!(track instanceof HTMLElement)) return 0;
       return track.offsetHeight / window.innerHeight;
     });
-    // 520vh scroll track: long enough for twelve chapters, short enough to
-    // reach the campfire with normal scrolling.
+    // Desktop 520vh / mobile 480vh: long enough for thirteen chapters,
+    // short enough to finish with normal scrolling.
     expect(ratio).toBeGreaterThan(4);
     expect(ratio).toBeLessThan(6);
   });

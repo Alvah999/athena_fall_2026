@@ -1,5 +1,20 @@
 # Progress log — Beyond the Sketchbook
 
+## 2026-12-16 — KHUSLEN'S KINGDOM storyboard remap + fold-close
+
+Status: implementation + verification.
+
+- Checkpoint branch: `safety/pre-kingdom-2026-12-16` (recoverable pre-rebuild).
+- Working from Round 3 kingdom assets; remapped to owner brief windows;
+  restored fold-close endpoint parity; 13 chapters; HUD compass removed.
+- Preserved: GLB avatar, six live landmark launches + return chip, speech
+  name flow, audio toggle, fallbacks, alpine/forest/cottage/campfire sets.
+- Verification: `npm run typecheck` clean; `npm run build` routes `/`,
+  `/sketchbook`, `/icon.svg`, `/_not-found`. Playwright **82/82 passed**
+  (desktop + mobile). Visual captures in `docs/captures/kingdom/` at the
+  21 brief checkpoints (desktop 1440×900 + mobile 390×844 + clean subset).
+  Fold-close desk book + bedroom avatar restore fixed so p=1 matches p=0.
+
 ## Round 3 — KHUSLEN'S KINGDOM (2026-12-11, in progress)
 
 Round 3 is the final creative approval round. The approved plan supersedes the

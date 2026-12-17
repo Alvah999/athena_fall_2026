@@ -74,7 +74,10 @@ function GlbModel({
     const p = progressRef.current;
     const presence = bedroomAvatarAt(p);
     const jump = jumpAt(p);
-    const dive = smoothstep(DIVE_START, DIVE_END, p);
+    // Dive into the page on the way in; undo on fold-close so she sits again.
+    const dive =
+      smoothstep(DIVE_START, DIVE_END, p) *
+      (1 - smoothstep(0.95, 0.995, p));
     const wave = waveAt(p);
 
     // Clip weights first, then pose overrides: the mixer writes bone rotations

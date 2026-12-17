@@ -439,7 +439,9 @@ function DeskBook({ progressRef }: { progressRef: ProgressRef }) {
   useFrame(() => {
     const p = progressRef.current;
     // She leaps first, then the cover sweeps up and back beneath her feet.
-    const open = smoothstep(0.112, 0.152, p);
+    // Fold-close restores the closed cover so p=1 matches the opening.
+    const open =
+      smoothstep(0.112, 0.152, p) * (1 - smoothstep(0.95, 0.995, p));
     if (hinge.current) hinge.current.rotation.x = -1.98 * open;
     const presence = bookOnDeskAt(p) * bedroomAt(p);
     if (rune.current) rune.current.opacity = open * presence * 0.9;

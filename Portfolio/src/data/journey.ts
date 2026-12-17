@@ -1,44 +1,42 @@
 /**
  * Single source of truth for the scroll timeline.
  *
- * Round 3: twelve navigable chapters grouped from fourteen timed segments.
- * Every value here is narrative data only. Scene structure is derived from the
- * normalized progress value in `src/world/timeline.ts`, never from timers.
+ * KHUSLEN'S KINGDOM storyboard (owner brief 2026-12-16): bedroom → jump →
+ * aerial descent → six project doors → forest → cottage/garden → campfire →
+ * fold-close with exact opening composition restored.
  *
- * Chapter copy lives in `src/content/copy.ts` so a future locale can replace it
- * without touching progress logic.
+ * Chapter copy lives in `src/content/copy.ts`.
  */
 
 import { CHAPTER_COPY, type ChapterCopy } from "@/content/copy";
 
 /**
- * Progress states. The Round 3 names are used by the journey; the older names
- * are kept as aliases until their last importers move, so no consumer breaks
- * mid-migration.
+ * Progress states. Older Round 2/3 names remain as aliases so mid-migration
+ * importers keep typechecking.
  */
 export type JourneyState =
   | "LOADING"
   | "HOME"
   | "DESCENT"
   | "PROJECT_TOUR"
+  | "FOREST"
+  | "COTTAGE"
+  | "CAMPFIRE"
+  | "CLOSING"
+  | "PLAIN"
+  | "FALLBACK"
   | "MANSION"
   | "HOBBY"
   | "STUDY"
-  | "CAMPFIRE"
-  | "PLAIN"
-  | "FALLBACK"
-  // Deprecated Round 2 aliases, retained for type compatibility.
   | "OPENING"
   | "ENTERING"
   | "GUIDED_TOUR"
   | "FOCUS"
   | "STUDIO"
-  | "CLOSING"
   | "COMPLETED";
 
 export type Chapter = ChapterCopy;
 
-/** Fourteen timed segments. Chapters group these; see CHAPTERS. */
 export type Segment = {
   id: string;
   /** Inclusive start. */
@@ -49,25 +47,25 @@ export type Segment = {
 };
 
 export const SEGMENTS: Segment[] = [
-  { id: "bedroom", start: 0, end: 0.05, label: "The bedroom" },
-  { id: "book", start: 0.05, end: 0.1, label: "The book and a name" },
-  { id: "jump", start: 0.1, end: 0.15, label: "The jump and the assembly" },
-  { id: "fall", start: 0.15, end: 0.28, label: "Into the kingdom" },
-  { id: "unana", start: 0.28, end: 0.34, label: "Унана" },
-  { id: "louve", start: 0.34, end: 0.4, label: "LOUVE" },
-  { id: "forma", start: 0.4, end: 0.46, label: "FORMA" },
-  { id: "monad", start: 0.46, end: 0.52, label: "MONAD" },
-  { id: "solaris", start: 0.52, end: 0.58, label: "SOLARIS" },
-  { id: "talyn", start: 0.58, end: 0.64, label: "ТАЛЫН ТУУРАЙ" },
-  { id: "mansion", start: 0.64, end: 0.72, label: "The mansion" },
-  { id: "hobbies", start: 0.72, end: 0.85, label: "The hobby room" },
-  { id: "study", start: 0.85, end: 0.92, label: "The study" },
-  { id: "campfire", start: 0.92, end: 1, label: "The campfire" },
+  { id: "bedroom", start: 0, end: 0.08, label: "The bedroom" },
+  { id: "jump", start: 0.08, end: 0.15, label: "Into the book" },
+  { id: "descent", start: 0.15, end: 0.25, label: "Aerial descent" },
+  { id: "unana", start: 0.25, end: 0.31, label: "Унана" },
+  { id: "louve", start: 0.31, end: 0.37, label: "LOUVE" },
+  { id: "forma", start: 0.37, end: 0.43, label: "FORMA" },
+  { id: "monad", start: 0.43, end: 0.48, label: "MONAD" },
+  { id: "solaris", start: 0.48, end: 0.54, label: "SOLARIS" },
+  { id: "talyn", start: 0.54, end: 0.6, label: "ТАЛЫН ТУУРАЙ" },
+  { id: "forest", start: 0.6, end: 0.7, label: "Forest adventure" },
+  { id: "cottage", start: 0.7, end: 0.85, label: "Cottage and garden" },
+  { id: "campfire", start: 0.85, end: 0.95, label: "Campfire farewell" },
+  { id: "closing", start: 0.95, end: 1, label: "The book closes" },
 ];
 
-/** Percentages captured for visual review (16 checkpoints). */
+/** Visual QA checkpoints from the owner brief. */
 export const CHECKPOINTS = [
-  0, 0.05, 0.1, 0.15, 0.22, 0.28, 0.34, 0.4, 0.46, 0.52, 0.58, 0.64, 0.72, 0.85, 0.92, 1,
+  0, 0.04, 0.08, 0.12, 0.15, 0.2, 0.25, 0.31, 0.37, 0.43, 0.48, 0.54, 0.6,
+  0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1,
 ] as const;
 
 export const CHAPTERS: Chapter[] = CHAPTER_COPY;
@@ -80,7 +78,6 @@ export function chapterIndexForProgress(progress: number): number {
   return index;
 }
 
-/** Index into SEGMENTS for a normalized progress value. */
 export function segmentIndexForProgress(progress: number): number {
   let index = 0;
   for (let i = 0; i < SEGMENTS.length; i += 1) {
@@ -94,11 +91,11 @@ export function segmentForProgress(progress: number): Segment {
 }
 
 export function stateForProgress(progress: number): JourneyState {
-  if (progress < 0.1) return "HOME";
-  if (progress < 0.22) return "DESCENT";
-  if (progress < 0.64) return "PROJECT_TOUR";
-  if (progress < 0.72) return "MANSION";
-  if (progress < 0.85) return "HOBBY";
-  if (progress < 0.92) return "STUDY";
-  return "CAMPFIRE";
+  if (progress < 0.08) return "HOME";
+  if (progress < 0.25) return "DESCENT";
+  if (progress < 0.6) return "PROJECT_TOUR";
+  if (progress < 0.7) return "FOREST";
+  if (progress < 0.85) return "COTTAGE";
+  if (progress < 0.95) return "CAMPFIRE";
+  return "CLOSING";
 }

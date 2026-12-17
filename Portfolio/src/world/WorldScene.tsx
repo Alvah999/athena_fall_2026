@@ -133,23 +133,19 @@ export default function WorldScene({
 
   useFrame(() => {
     const p = progressRef.current;
-    if (kingdom.current) kingdom.current.visible = p >= 0.18;
-    const level = fogLevelAt(p);
-    // Fog stays beyond the village's own footprint and only closes in to the
-    // far hills. Measured at the 18% aerial: the portrait camera sits 72.6
-    // units from the village centre, so a full-level near of 35 fogged 33% of
-    // the frame and washed the mobile opening to cream. The full-level pair is
-    // now 65 / 225, which leaves ~5% haze at the centre on portrait and none
-    // on desktop while the hills past 65 units still read as distant. The
-    // endpoints (level 0) keep 120 / 260 unchanged, so parity is untouched.
+    // Kingdom is hidden in the bedroom endpoints and during the final fold.
+    const kingdomLevel = fogLevelAt(p);
+    if (kingdom.current) kingdom.current.visible = kingdomLevel > 0.004;
+    const level = kingdomLevel;
+    // Fog stays beyond the village footprint and only closes in to the far
+    // hills. Endpoints (level 0) keep 120 / 260 so opening and closing match.
     fog.near = 120 - level * 55;
     fog.far = 260 - level * 35;
 
-    // Morning → evening → night. `dayPhaseAt` warms the key light through the
-    // journey; `night` is the late, steeper turn that lets the painted sky dome
-    // hand over to the star field and the deep background.
+    // Morning → dusk → night, then soft return to morning as the book closes.
     const dayPhase = dayPhaseAt(p);
-    const night = smoothstep(0.88, 0.99, p);
+    const night =
+      smoothstep(0.86, 0.93, p) * (1 - smoothstep(0.95, 0.995, p));
 
     tint.bg.copy(tint.bgDay).lerp(tint.bgDusk, dayPhase * 0.55);
     tint.bg.lerp(tint.bgNight, night);
@@ -167,9 +163,8 @@ export default function WorldScene({
       ambientLight.current.intensity = 0.22 - night * 0.07;
     }
 
-    // The painted dome arrives with the kingdom and dissolves into the stars
-    // at the campfire.
-    const skyLevel = smoothstep(0.1, 0.19, p) * (1 - night);
+    // Painted dome arrives with the kingdom and dissolves for stars / close.
+    const skyLevel = level * (1 - night);
     const material = skyMaterial.current;
     if (material) {
       material.opacity = skyLevel;
@@ -177,16 +172,16 @@ export default function WorldScene({
     }
     if (sky.current) sky.current.visible = skyLevel > 0.003;
 
-    // The soft-focus study texture belongs only to the opening descent. It
-    // must not return at the campfire: the ending shows real geometry and the
-    // star field, not the painted interior.
-    const studyLevel = 1 - smoothstep(0.09, 0.18, p);
+    // Soft-focus study sphere tracks the bedroom endpoints only.
+    const studyOpen = 1 - smoothstep(0.09, 0.18, p);
+    const studyClose = smoothstep(0.96, 0.995, p);
+    const studyAmount = Math.max(studyOpen, studyClose);
     const studyMat = studyMaterial.current;
     if (studyMat) {
-      studyMat.opacity = studyLevel;
+      studyMat.opacity = studyAmount;
       studyMat.depthWrite = false;
     }
-    if (study.current) study.current.visible = studyLevel > 0.003;
+    if (study.current) study.current.visible = studyAmount > 0.003;
   });
 
   return (

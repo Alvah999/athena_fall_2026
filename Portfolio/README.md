@@ -1,19 +1,18 @@
 # Beyond the Sketchbook — KHUSLEN'S KINGDOM
 
-An immersive, scroll-driven cozy-fantasy portfolio. One persistent React Three
-Fiber canvas carries a single normalized scroll journey: a real 3D bedroom, the
-lavender book **KHUSLEN'S KINGDOM**, a fall into an alpine kingdom, seven
-project landmarks, a fantasy mansion with hobby and study rooms, and a campfire
-ending the visitor may stay at.
+A continuous 3D cinematic scrollytelling adventure — not a conventional
+portfolio or dashboard. One persistent React Three Fiber canvas carries a
+normalized scroll journey: cozy bedroom → opening book → alpine descent → six
+live project doors → forest → cottage garden → campfire farewell → fold-close
+that restores the exact opening composition.
 
-The site name remains **Beyond the Sketchbook**; the in-world book is
-**KHUSLEN'S KINGDOM**. This is Round 3 production in progress — check
-`PROGRESS.md` for what is actually finished and verified versus deferred.
+The site name is **Beyond the Sketchbook**; the in-world book is
+**KHUSLEN'S KINGDOM**. See `PROGRESS.md` and `DECISIONS.md` for verified vs
+deferred work.
 
 ## Requirements
 
-- Node.js 22. This machine's system Node is broken; use:
-  `export PATH="$HOME/.nvm/versions/node/v22.23.5/bin:$PATH"`
+- Node.js 22+
 
 ## Commands
 
@@ -27,23 +26,18 @@ npm test
 npm run test:install
 ```
 
-Private preview: `http://localhost:3000` (Playwright uses a production server on
-`127.0.0.1:3100`).
+Local preview: `http://localhost:3000` (Playwright uses production on
+`127.0.0.1:3100`). Live: https://athenafall2026.vercel.app/
 
 ## Honesty notes
 
-- Project links in `src/data/projects.ts` were verified on 2026-12-08; evidence
-  labels are shown in the index. Do not invent durations, proficiency
-  percentages, certifications or contact details.
-- MEMENTOS OS is a prototype walkthrough with sample data, not a live product.
-  Its credits and placeholder labels stay intact.
-- Browser captures live in `docs/captures/`; concept art in `references/` is a
-  target, never evidence of implementation.
-- The Mini KHUSLEN avatar is the local Blender-authored
-  `public/models/mini-khuslen.glb`; the procedural figure is only a
-  load-failure fallback, never a substitute likeness.
-- AKA OS is source-only local infrastructure and is not publicly exposed.
-  Virtual Gallery and Virtual Dog remain withheld.
+- Project links in `src/data/projects.ts` were verified on 2026-12-08. Do not
+  invent durations, proficiency percentages, certifications or contact details.
+- Six public landmarks only. MEMENTOS OS, AKA OS and Virtual Gallery are not
+  public kingdom surfaces.
+- Browser captures live in `docs/captures/`; concept art in `references/` is
+  direction only, never evidence of shipped geometry.
+- The Mini KHUSLEN avatar is the Blender-authored GLB in
+  `public/models/mini-khuslen.glb`; likeness still needs owner visual signoff
+  against the authoritative T-pose reference.
 - Audio is original WebAudio synthesis, muted by default.
-- No paid assets, external asset services or public deployment without owner
-  approval.

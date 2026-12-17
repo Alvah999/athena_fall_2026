@@ -3,48 +3,22 @@ import {
   EXPERIENCE_PATH,
   STAGE,
   horizontalOverflow,
-  openCapture,
   openExperience,
   readProgress,
-  setProgress,
 } from "./helpers";
 
 /**
- * HUD contract for Round 3.
+ * HUD contract for KHUSLEN'S KINGDOM.
  *
- * The overlay is deliberately minimal: wordmark, chapter index, places menu
- * and compass. The old previous/next arrows, fixed dialogue card and plain
- * version control are gone. The compass is the only progress readout, and it
- * must track the same `data-progress` the world uses.
+ * Chrome is deliberately minimal: title, Chapters, Places, sound, scroll cue
+ * and Replay. Compass, previous/next arrows, fixed dialogue cards and plain
+ * toggles stay gone.
  */
 
-const CHAPTER_COUNT = 12;
+const CHAPTER_COUNT = 13;
 
 test.describe("journey HUD", () => {
-  test("the compass follows progress from start to campfire", async ({
-    page,
-  }) => {
-    await openCapture(page);
-    const compass = page.getByRole("img", { name: /Journey progress/ });
-    await expect(compass).toHaveAttribute(
-      "aria-label",
-      "Journey progress: 0 percent",
-    );
-
-    await setProgress(page, 0.5);
-    await expect(compass).toHaveAttribute(
-      "aria-label",
-      "Journey progress: 50 percent",
-    );
-
-    await setProgress(page, 1);
-    await expect(compass).toHaveAttribute(
-      "aria-label",
-      "Journey progress: 100 percent",
-    );
-  });
-
-  test("the chapter index lists twelve chapters and marks exactly one current", async ({
+  test("the chapter index lists thirteen chapters and marks exactly one current", async ({
     page,
   }) => {
     await openExperience(page);
@@ -58,12 +32,11 @@ test.describe("journey HUD", () => {
       nav.locator('[aria-current="step"]'),
     ).toContainText("The book on the desk");
 
-    // The first chapter is the bedroom; the last is the campfire.
     await expect(nav.getByRole("button").first()).toContainText(
       "The book on the desk",
     );
     await expect(nav.getByRole("button").last()).toContainText(
-      "The campfire",
+      "The book closes",
     );
   });
 
@@ -72,7 +45,7 @@ test.describe("journey HUD", () => {
     await page.locator(".chapter-jump > summary").click();
     await page
       .getByRole("navigation", { name: "Journey chapters" })
-      .getByRole("button", { name: /The hobby room/ })
+      .getByRole("button", { name: /Cottage and garden/ })
       .click();
 
     await expect
@@ -80,12 +53,11 @@ test.describe("journey HUD", () => {
       .toBeGreaterThan(0.69);
     await expect
       .poll(() => readProgress(page), { timeout: 15_000 })
-      .toBeLessThan(0.74);
-    // Choosing a chapter closes the disclosure.
+      .toBeLessThan(0.76);
     await expect(page.locator(".chapter-jump")).not.toHaveAttribute("open", "");
   });
 
-  test("Begin again returns the journey to the first page", async ({ page }) => {
+  test("Replay returns the journey to the first page", async ({ page }) => {
     await openExperience(page);
     await page.evaluate(() => {
       const track = document.querySelector(".journey");
@@ -98,7 +70,7 @@ test.describe("journey HUD", () => {
       .poll(() => readProgress(page), { timeout: 15_000 })
       .toBeGreaterThan(0.6);
 
-    await page.getByRole("button", { name: "Begin again" }).click();
+    await page.getByRole("button", { name: "Replay" }).click();
     await expect
       .poll(() => readProgress(page), { timeout: 15_000 })
       .toBeLessThanOrEqual(0.02);
@@ -107,6 +79,7 @@ test.describe("journey HUD", () => {
   test("the old navigation controls are absent", async ({ page }) => {
     await openExperience(page);
     await expect(page.locator(".journey-arrow")).toHaveCount(0);
+    await expect(page.locator(".compass")).toHaveCount(0);
     await expect(page.locator(".plain-toggle")).toHaveCount(0);
     await expect(page.locator('[data-testid="chapter-copy"]')).toHaveCount(0);
     await expect(
@@ -130,7 +103,7 @@ test.describe("journey HUD", () => {
       ".journey-wordmark",
       ".chapter-jump > summary",
       ".places-menu-trigger",
-      ".compass",
+      ".sound-toggle",
     ];
     for (const selector of controls) {
       const box = await page.locator(selector).boundingBox();

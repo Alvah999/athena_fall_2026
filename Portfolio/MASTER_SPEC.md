@@ -14,41 +14,28 @@ One enchanted storybook world, premium handcrafted 3D collectible aesthetic. All
 ## Character lock
 The exact user-provided reference references/04-mini-khuslen/mini-khuslen-authoritative.webp is authoritative. Match the cute poker-faced tsundere: very long voluminous center-parted wavy brown hair, no bangs, pink bow accents, gold hoop earrings, half-lidded brown eyes, tiny neutral mouth, subtle blush, oversized chibi head, textured pink cardigan with gold buttons, cream collared blouse, pink neck bow, pleated pink skirt with cream hem, cream scrunched socks, brown buckle loafers. Keep silhouette, proportions, expression and outfit. No substituted avatar. The image is a T-pose concept, NOT an existing mesh or rig. Identify a feasible Blender or approved asset workflow; obtain visual signoff on actual model, mesh, rig and animations. Do not claim conversion before validation. Hair/earring secondary motion should be lightweight and restrained. Facial blendshapes: blink, blush, frown, subtle proud smile. Clips: idle, walk, run, turn, wave, point, crossed arms, foot tap, sit/read/chess/computer, look back, goodbye. No constant grin or bouncing.
 
-## Cinematic sequence (Round 3 — owner-approved 2026-12-11)
+## Cinematic sequence (owner brief 2026-12-16)
 
-Round 3 replaces the desk opening and ten-chapter sequence. The site/nav remains
-Beyond the Sketchbook; the physical book cover reads KHUSLEN'S KINGDOM. The
-brief's 15 timed segments group into 13 navigable chapters.
+Site/nav: **Beyond the Sketchbook**. Book cover: **KHUSLEN'S KINGDOM**. This
+brief supersedes Round 3's campfire-end and mansion chapter labels.
 
-> **Supersession (2026-12-11, final directive).** The implementation is now
-> authoritative: **14 timed segments in 12 navigable chapters**, and MEMENTOS is
-> removed from the public kingdom (building, section, navigation, project
-> presentation and case-study link). The MEMENTOS row below is retained only as
-> historical storyboard context and is **not implemented**. Dialogue cards are
-> replaced by a character-anchored speech bubble above Mini KHUSLEN's head; the
-> Work page, plain-version toggle, "Story in words" section and previous/next
-> arrow buttons are removed. Chapters, Places, the Sketchbook, sound control and
-> the automatic reduced-motion, WebGL-failure and no-JS fallbacks remain.
+> Public surface: thirteen chapters, six project doors, character-anchored
+> speech (optional session name), Chapters / Places / sound / Return / Replay.
+> MEMENTOS, Work index, plain toggle and previous/next arrows stay removed.
+> Live projects open in a new tab; the kingdom tab keeps scroll/progress.
 
 | Timeline | Scene and interaction |
 |---|---|
-| 0–5% | A real 3D bedroom: curtains, moving sunlight and dust, swaying flowers. Mini KHUSLEN sits on the edge of the lavender book "KHUSLEN'S KINGDOM", legs swinging, blinking, hair moving. |
-| 5–10% | Close two-shot on the book; rounded speech bubble: “Oh, a visitor? I wasn't expecting anyone today.” / “What's your name?” Optional name stored locally for the session only; never required. |
-| 10–15% | She stands and jumps; the book opens; magic particles assemble the kingdom. |
-| 15–22% | Camera follows the fall through the book into alpine mountains, waterfalls, flower fields and the town. |
-| ~~22–28%~~ | ~~MEMENTOS OS guild HQ.~~ **Removed by the final directive.** This window is absorbed into the fall/arrival at 15–28%, leaving six public landmark stops from 28%. |
-| 28–34% | УНАНА tailor; rose-petal/mist transition. |
-| 34–40% | LOUVE apothecary; pink-fabric transition. |
-| 40–46% | FORMA café; coffee-steam transition. |
-| 46–52% | MONAD lodge; map/compass transition. |
-| 52–58% | SOLARIS observatory; star-field transition. |
-| 58–64% | ТАЛЫН ТУУРАЙ stable; horse/dust transition. |
-| 64–72% | Approach the fantasy mansion. |
-| 72–85% | Large zoned hobby room: chess, boxing, dancing, badminton, series, running, reading, music, dogs. |
-| 85–92% | Study and personal computer "KHUSLEN.exe" (About / Skills / Work) with owner-approved education, skills and project facts only. |
-| 92–100% | Campfire under a purple starry sky; she sits; the visitor may remain indefinitely. Replay restarts from the bedroom. |
+| 0–8% | Cozy bedroom; Mini KHUSLEN sits on the lavender book swinging her legs; optional name ask. |
+| 8–15% | She stands, jumps into the physically opening book; particles assemble the kingdom. “Come on!” |
+| 15–25% | Aerial descent over alpine mountains, waterfalls, forests and flower fields. |
+| 25–60% | Guided tour of six themed, clickable project buildings (Унана → LOUVE → FORMA → MONAD → SOLARIS → ТАЛЫН ТУУРАЙ). |
+| 60–70% | Forest adventure: running, butterflies, bridge, wildlife, stream, hidden waterfall. |
+| 70–85% | Cozy cottage/garden; hobbies through her actions and conversations. |
+| 85–95% | Sunset hilltop campfire overlooking the glowing kingdom; farewell. |
+| 95–100% | Goodbye wave, aerial ascent, kingdom folds into the book, cover closes, exact opening composition restored; Replay without reload. |
 
-No hard cuts, independent canvases, route changes, normal hero, or stacked homepage sections in the immersive journey. External projects open through a same-origin `/launch/[slug]` transition in a new tab; the kingdom tab keeps its exact position. Keep the accessible project index outside the world.
+No hard cuts, independent canvases, route changes, normal hero, or stacked homepage sections in the immersive journey.
 
 ## Landmarks
 Use existing projects.ts as canonical factual data, not hardcoded duplicate claims. Six public landmarks remain: Унана fairytale tailor; LOUVE rose/burgundy beauty apothecary; FORMA forest café; MONAD adventurer lodge with maps and fantasy travel props; SOLARIS celestial tower; ТАЛЫН ТУУРАЙ horse meadow/stable. MEMENTOS is removed from the public kingdom entirely by the final directive; its catalog entry is historical data, filtered out of public work surfaces, and its retired `/work/mementos-os` route is not linked. Virtual Gallery only after artwork permissions and release approval; AKA OS must not be publicly exposed; Virtual Dog withheld pending evidence. Maintain exact verified links, evidence labels and restrictions. Audit personal facts; never invent contact details or credits.

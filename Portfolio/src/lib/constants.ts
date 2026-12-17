@@ -6,5 +6,5 @@ export const SITE = {
   name: "KHUSLEN",
   title: "KHUSLEN'S KINGDOM",
   description:
-    "A lavender sketchbook portfolio: a small 3D companion, a scroll-driven cozy-fantasy kingdom, six project doors and a campfire at the end.",
+    "Beyond the Sketchbook — KHUSLEN'S KINGDOM: a continuous 3D cinematic scrollytelling adventure with six live project doors, a cottage garden and a fold-close ending.",
 } as const;

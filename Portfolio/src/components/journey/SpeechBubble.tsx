@@ -48,13 +48,13 @@ const HEAD: readonly [number, number, number] = [
 ];
 
 /** The opening conversation dissolves as she stands and the page opens. */
-const FADE_START = 0.09;
-const FADE_END = 0.108;
-const OPENING_HIDE = 0.112;
+const FADE_START = 0.075;
+const FADE_END = 0.1;
+const OPENING_HIDE = 0.105;
 
 /** Chapter speech returns once the dive has handed over to the tour camera. */
-const JOURNEY_SHOW = 0.215;
-const JOURNEY_FADE = 0.225;
+const JOURNEY_SHOW = 0.2;
+const JOURNEY_FADE = 0.22;
 
 /** Head height above the kingdom ground, matching the camera's aim. */
 const JOURNEY_HEAD_Y = BOOK.villageY + 1.62;

@@ -32,10 +32,10 @@ test.describe("fallbacks", () => {
         "Reduced motion is on. The 3D scene and scroll animation are paused; the written story is below.",
       );
       await expect(page.locator(".journey")).toHaveCount(0);
-      await expect(page.locator(STATIC_CHAPTERS)).toHaveCount(12);
+      await expect(page.locator(STATIC_CHAPTERS)).toHaveCount(13);
       await expect(page.locator(PROJECT_DOORS)).toHaveCount(6);
       await expect(
-        page.getByRole("heading", { level: 3, name: "The campfire" }),
+        page.getByRole("heading", { level: 3, name: "Hilltop campfire" }),
       ).toBeVisible();
     });
   });
@@ -85,7 +85,7 @@ test.describe("fallbacks", () => {
     await expect(page.locator(".notice")).toContainText(
       "JavaScript is off. The animated journey cannot run, so the chapters and project doors are here in words.",
     );
-    await expect(page.locator(STATIC_CHAPTERS)).toHaveCount(12);
+    await expect(page.locator(STATIC_CHAPTERS)).toHaveCount(13);
     await expect(page.locator(PROJECT_DOORS)).toHaveCount(6);
 
     const unana = page.getByRole("link", { name: "Унана ↗" });

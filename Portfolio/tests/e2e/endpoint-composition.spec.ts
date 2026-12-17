@@ -6,35 +6,32 @@ import {
 } from "./helpers";
 
 /**
- * Timeline determinism after endpoint parity was retired.
+ * Timeline determinism with restored endpoint parity.
  *
- * The bedroom (p=0) and the campfire (p=1) are intentionally different views,
- * so "p=0 equals p=1" is no longer a contract. What must hold is that the
- * timeline is a pure, reversible function of progress: every checkpoint shows
- * the same chapter when approached forward or backward, intermediate values
- * stay inside their chapter, and replay returns the real scroll to the start.
+ * `p=0` and `p=1` both announce the opening / closing bedroom composition.
+ * Every checkpoint must read identically forward and reverse; Replay returns
+ * the real scroll to the start.
  */
 
-/** 12 chapter starts, in the order CHAPTER_COPY declares them. */
 const CHAPTER_STARTS = [
   { threshold: 0, label: "Prologue. The book on the desk" },
-  { threshold: 0.15, label: "The cover opens. A kingdom, assembled" },
-  { threshold: 0.28, label: "Chapter one. Унана" },
-  { threshold: 0.34, label: "Chapter two. LOUVE" },
-  { threshold: 0.4, label: "Chapter three. FORMA" },
-  { threshold: 0.46, label: "Chapter four. MONAD" },
-  { threshold: 0.52, label: "Chapter five. SOLARIS" },
-  { threshold: 0.58, label: "Chapter six. ТАЛЫН ТУУРАЙ" },
-  { threshold: 0.64, label: "Chapter seven. The mansion door" },
-  { threshold: 0.72, label: "Inside. The hobby room" },
-  { threshold: 0.85, label: "The study. KHUSLEN.exe" },
-  { threshold: 0.92, label: "Afterward. The campfire" },
+  { threshold: 0.08, label: "The cover opens. Come on!" },
+  { threshold: 0.15, label: "Arrival. Over the alpine ridge" },
+  { threshold: 0.25, label: "Chapter one. Унана" },
+  { threshold: 0.31, label: "Chapter two. LOUVE" },
+  { threshold: 0.37, label: "Chapter three. FORMA" },
+  { threshold: 0.43, label: "Chapter four. MONAD" },
+  { threshold: 0.48, label: "Chapter five. SOLARIS" },
+  { threshold: 0.54, label: "Chapter six. ТАЛЫН ТУУРАЙ" },
+  { threshold: 0.6, label: "Detour. Forest adventure" },
+  { threshold: 0.7, label: "Home stretch. Cottage and garden" },
+  { threshold: 0.85, label: "Farewell. Hilltop campfire" },
+  { threshold: 0.95, label: "Epilogue. The book closes" },
 ] as const;
 
-/** The 16 capture checkpoints used by tools/capture.mjs. */
 const CHECKPOINTS = [
-  0, 0.05, 0.1, 0.15, 0.22, 0.28, 0.34, 0.4, 0.46, 0.52, 0.58, 0.64, 0.72,
-  0.85, 0.92, 1,
+  0, 0.04, 0.08, 0.12, 0.15, 0.2, 0.25, 0.31, 0.37, 0.43, 0.48, 0.54, 0.6,
+  0.65, 0.7, 0.75, 0.8, 0.85, 0.9, 0.95, 1,
 ] as const;
 
 function chapterLabelFor(progress: number): string {
@@ -80,9 +77,6 @@ test.describe("deterministic timeline traversal", () => {
       });
     }
 
-    // The same checkpoints approached from the end. A reversible timeline
-    // must land on the same progress and announce the same chapter; no
-    // window is allowed to depend on the direction of travel.
     for (let index = CHECKPOINTS.length - 1; index >= 0; index -= 1) {
       const value = CHECKPOINTS[index];
       await setProgress(page, value);
@@ -102,9 +96,6 @@ test.describe("deterministic timeline traversal", () => {
   }) => {
     await openCapture(page);
 
-    // Between consecutive checkpoint pairs, sample the middle. These values
-    // are not render captures, but the chapter announcement must still agree
-    // with the timeline's own thresholds.
     for (let index = 0; index < CHECKPOINTS.length - 1; index += 1) {
       const start = CHECKPOINTS[index];
       const end = CHECKPOINTS[index + 1];
@@ -117,16 +108,26 @@ test.describe("deterministic timeline traversal", () => {
     }
   });
 
-  test("replay from the campfire returns the real scroll to the opening", async ({
+  test("endpoints announce bedroom composition (open and closed book)", async ({
+    page,
+  }) => {
+    await openCapture(page);
+    await setProgress(page, 0);
+    expect(await readLabel(page)).toBe("Prologue. The book on the desk");
+    await setProgress(page, 1);
+    expect(await readLabel(page)).toBe("Epilogue. The book closes");
+  });
+
+  test("replay from the end returns the real scroll to the opening", async ({
     page,
   }) => {
     await scrollToProgress(page, 1);
     await expect(page.locator(".journey-lower [aria-live]")).toContainText(
-      "The campfire",
+      "The book closes",
     );
     expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
 
-    await page.getByRole("button", { name: "Begin again", exact: true }).click();
+    await page.getByRole("button", { name: "Replay", exact: true }).click();
 
     await expect
       .poll(async () =>
